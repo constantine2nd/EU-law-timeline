@@ -5,6 +5,7 @@ The page embeds its data, so it opens from disk with no server. Standard library
 Run from anywhere:  python3 tools/build_timeline.py
 """
 import json
+import re
 import os
 import pathlib
 import sys
@@ -16,6 +17,59 @@ TEMPLATE = pathlib.Path(__file__).resolve().with_name("timeline.template.html")
 # dates, and the page's texts by their English text. English is the page itself and has no file.
 LANGUAGES = pathlib.Path(__file__).resolve().with_name("lang")
 OUT = ROOT / "timeline.html"
+# The documents' titles in the other languages. Too much for the page itself: one script file a language, beside the
+# page, which the page loads when that language is chosen. (A page opened from disk may load a script, not a JSON file.)
+TITLES = ROOT / "data" / "titles.json"
+TITLES_OUT = ROOT / "timeline-titles"
+
+
+def problems(language, data, template):
+    """What is wrong with one language file, as a list of sentences. None of it stops the build: the page then shows
+    the English text, and a wrong date format shows as it is."""
+    found = []
+    about, texts = language.get("language", {}), language.get("texts", {})
+    if not about.get("name"):
+        found.append("no name for the list of languages")
+    if len(about.get("months", [])) != 12:
+        found.append("months: 12 are needed")
+    if not all(part in about.get("date", "") for part in ("{d}", "{mon}", "{y}")):
+        found.append("date: needs {d}, {mon} and {y}")
+    for act in data["acts"]:
+        if act["short_name"] not in texts:
+            found.append(f"no name for the act: {act['short_name']}")
+    # the texts the page can show: its own (some run over two lines there), the acts' names and the kinds of act
+    page = " ".join(template.split())
+    names = {act["short_name"] for act in data["acts"]} | {"Regulation", "Directive", "Decision"}
+    for english, translation in texts.items():
+        if english not in page and english not in names:
+            found.append(f"a text the page does not have: {english!r}")
+        # a value the page fills in, such as {date}, must be in the translation too
+        for value in re.findall(r"\{\w+\}", english):
+            if value not in translation:
+                found.append(f"{value} is missing in the translation of {english!r}")
+    return found
+
+
+def write_titles():
+    """Write timeline-titles/<language>.js from data/titles.json and return the languages that have one."""
+    try:
+        titles = json.loads(TITLES.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        # Not fetched yet, or not readable: the files that are there stay, and the page uses them.
+        existing = sorted(path.stem for path in TITLES_OUT.glob("*.js"))
+        print(f"{TITLES.relative_to(ROOT)} could not be read ({error}); {TITLES_OUT.name}/ was left as it is, "
+              f"with titles in {len(existing)} languages. Run tools/refresh.py to fetch them.", file=sys.stderr)
+        return existing
+    TITLES_OUT.mkdir(exist_ok=True)
+    for code, of_language in titles.items():
+        text = "timelineTitles(" + json.dumps(code) + "," + json.dumps(of_language, ensure_ascii=False, separators=(",", ":")) + ");\n"
+        temporary = TITLES_OUT / (code + ".js.tmp")
+        temporary.write_text(text, encoding="utf-8")
+        os.replace(temporary, TITLES_OUT / (code + ".js"))
+    for old in TITLES_OUT.glob("*.js"):  # a language the data no longer has
+        if old.stem not in titles:
+            old.unlink()
+    return sorted(titles)
 
 
 def build():
@@ -24,15 +78,19 @@ def build():
     # "</" must not appear inside a script element: a title could contain it.
     embedded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     languages = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in sorted(LANGUAGES.glob("*.json"))}
-    # An act on the list without a name in a language shows its English one: say so, it is easy to miss.
-    for code, language in languages.items():
-        for act in data["acts"]:
-            if act["short_name"] not in language["texts"]:
-                print(f"No name in lang/{code}.json for: {act['short_name']}", file=sys.stderr)
+    template = TEMPLATE.read_text(encoding="utf-8")
+    for code, language in list(languages.items()):
+        for problem in problems(language, data, template):
+            print(f"lang/{code}.json: {problem}", file=sys.stderr)
+        # The page reads both parts of every language without asking: a file without one would break it for all.
+        if not all(isinstance(language.get(part), dict) for part in ("language", "texts")):
+            print(f"lang/{code}.json: \"language\" or \"texts\" is missing; the language was left out of the page", file=sys.stderr)
+            del languages[code]
+    with_titles = write_titles()
     translated = json.dumps(languages, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     # Written beside the page and then moved over it, so the page is never half of the new one.
     temporary = OUT.with_name(OUT.name + ".tmp")
-    page = TEMPLATE.read_text(encoding="utf-8").replace("__LANGS__", translated).replace("__DATA__", embedded)
+    page = template.replace("__LANGS__", translated).replace("__TITLE_LANGS__", json.dumps(with_titles)).replace("__DATA__", embedded)
     temporary.write_text(page, encoding="utf-8")
     os.replace(temporary, OUT)
     return OUT

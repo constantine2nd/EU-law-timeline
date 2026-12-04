@@ -107,6 +107,7 @@
   .deadline { stroke: var(--c-neutral); stroke-width: 2; stroke-dasharray: 2 4; }
   .actname { cursor: pointer; }
   .actname text { fill: var(--text-primary); font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  svg text.actname-text { font-size: 15px; font-weight: 700; }   /* only measured, to see whether a name fits */
   .actname .badge { font-size: 12px; font-weight: 400; fill: var(--text-secondary); text-decoration: none; }
   .mark { cursor: pointer; }
   .mark .shape { transition: transform .08s; transform-box: fill-box; transform-origin: center; }
@@ -133,6 +134,14 @@
   #panel h2 svg { flex: none; }
   #panel .meta { color: var(--text-secondary); font-size: .875rem; margin-top: .15rem; }
   #panel .title { margin-top: .6rem; }
+  /* The title is in another language than the page: a notice that cannot be missed, with a sign and a border as well
+     as its colour. It pulses twice when it appears, slowly, and not at all for a reader who asked for less motion. */
+  #panel .notice { display: flex; gap: .55rem; align-items: flex-start; margin-top: .7rem; padding: .6rem .75rem;
+    border: 1px solid var(--c-proposal); border-left-width: 5px; border-radius: 8px;
+    background: color-mix(in srgb, var(--c-proposal) 12%, var(--surface-1)); color: var(--text-primary); font-weight: 600; }
+  #panel .notice svg { flex: none; margin-top: .15rem; }
+  @keyframes notice-pulse { 50% { background: color-mix(in srgb, var(--c-proposal) 38%, var(--surface-1)); } }
+  @media (prefers-reduced-motion: no-preference) { #panel .notice { animation: notice-pulse 1s ease-in-out 2; } }
   .chartnote { margin-top: .6rem; color: var(--text-secondary); font-size: .9375rem; }
   #panel .note { margin-top: .6rem; color: var(--text-secondary); font-size: .9375rem; }
   #panel h3 { font-size: .875rem; font-weight: 700; margin-top: 1rem; }
@@ -163,7 +172,8 @@
   th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--grid); vertical-align: top; }
   th { color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
   td.date, td.id { white-space: nowrap; font-variant-numeric: tabular-nums; }
-  td.kind span { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+  td.kind span { display: inline-flex; align-items: center; gap: .4rem; }
+  td.kind span svg { flex: none; }
   tr.selected td { background: var(--hover); }
   tr.selected td:first-child { box-shadow: inset 4px 0 0 var(--ink); }
   td.show { width: 1%; white-space: nowrap; }
@@ -248,8 +258,47 @@
   // Titles of documents are not translated: they come from Cellar, in an official language of the EU.
   var LANGS = __LANGS__;
   var ENGLISH = { name: "English", code: "en", months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    date: "{d} {mon} {y}", flag_width: 80 };
+    date: "{d} {mon} {y}" };
   var LANG = "en";
+  // The documents' titles in the other languages are too much for the page: one file a language beside it, in
+  // timeline-titles/, loaded when the language is chosen. Until it is there, and where it has no title for a
+  // document, the title the data holds is shown (English, where Cellar has one).
+  var TITLE_LANGS = __TITLE_LANGS__, TITLES = {}, titlesAsked = {};
+  window.timelineTitles = function (lang, titles) {
+    TITLES[lang] = titles;
+    if (lang !== LANG) return;
+    // The table and the details are drawn again with the titles: the reader's place in them must survive that.
+    var active = document.activeElement, panel = document.getElementById("panel"), rows = document.getElementById("rows");
+    var inPanel = panel.contains(active) ? [].indexOf.call(panel.querySelectorAll("button, a"), active) : -1;
+    var inRow = rows.contains(active) && active.closest("tr"), rowId = inRow && inRow.getAttribute("data-id");
+    var rowControl = inRow ? [].indexOf.call(inRow.querySelectorAll("button, a"), active) : -1;
+    drawTable(); drawPanel(); showSelection();
+    var again = inPanel >= 0 ? panel.querySelectorAll("button, a")[inPanel] :
+      rowId && rowControl >= 0 ? (rows.querySelector('tr[data-id="' + rowId + '"]') || rows).querySelectorAll("button, a")[rowControl] : null;
+    if (again) again.focus({ preventScroll: true });
+  };
+  function loadTitles() {
+    if (TITLE_LANGS.indexOf(LANG) < 0 || titlesAsked[LANG]) return;
+    titlesAsked[LANG] = true;
+    var file = document.createElement("script"), lang = LANG;
+    file.src = "timeline-titles/" + lang + ".js";
+    file.onerror = function () { titlesAsked[lang] = false; };   // the page was copied without its folder: titles stay as they are
+    document.head.appendChild(file);
+  }
+  // A document's title in the language of the page, with the language it is really in.
+  function titleOf(celex, title, lang) {
+    var own = TITLES[LANG] && TITLES[LANG][celex];
+    if (own) return { text: own, lang: language().code || LANG };
+    // A consolidated version often has a title in a few languages only, and the data then holds whichever it found
+    // (Czech, say). It is the act's own text, so it takes the act's title: in the language of the page, else English.
+    var act = /^0/.test(celex) && lang !== LANG ? actOf("3" + celex.slice(1).split("-")[0]) : null;
+    return act ? titleOf(act.celex, act.title, act.title_language) : { text: title, lang: lang };
+  }
+  // The document on EUR-Lex in the language of the page, where it exists in it.
+  function linkOf(url, languages) {
+    return LANG !== "en" && languages && languages.indexOf(LANG) >= 0 ?
+      url.replace(/\/legal-content\/[A-Z]{2}\//, "/legal-content/" + LANG.toUpperCase() + "/") : url;
+  }
   function language() { return LANGS[LANG] ? LANGS[LANG].language : ENGLISH; }
   function known(lang) { return lang === "en" || Object.prototype.hasOwnProperty.call(LANGS, lang); }
   // T("Valid from "), or with values: T("{n} of {all}", { n: 9, all: 24 })
@@ -316,6 +365,28 @@
     var p = iso.split("-"), l = language();
     return (l.date || ENGLISH.date).replace("{d}", +p[2]).replace("{mon}", (l.months || ENGLISH.months)[+p[1] - 1]).replace("{y}", p[0]);
   }
+  // The width a text takes on the timeline, in the style of the class given. Languages differ: the drawing measures
+  // its labels instead of trusting the English ones.
+  var measured = {};
+  function widthOf(text, cls) {
+    var key = cls + "|" + text;
+    if (measured[key] == null) {
+      var holder = svg("svg", { width: 0, height: 0, style: "position:absolute;visibility:hidden" }), node = svg("text", { "class": cls }, text);
+      // the styles of the drawing's texts hang on #chart
+      holder.appendChild(node); document.getElementById("chart").appendChild(holder);
+      measured[key] = node.getComputedTextLength();
+      document.getElementById("chart").removeChild(holder);
+    }
+    return measured[key];
+  }
+  // The room a flag and its date need, for the longest date the language can write ("2. avg 2027." is longer than
+  // "2 Aug 2027"). Never less than the 80 px of an English date.
+  function flagWidth() {
+    var longest = 0;
+    for (var month = 1; month <= 12; month++) longest = Math.max(longest, widthOf(nice("2028-" + (month < 10 ? "0" : "") + month + "-28"), "flag"));
+    return Math.max(80, Math.ceil(longest) + 12);
+  }
+  function rowLabelWidth(row) { return Math.ceil(widthOf(T(row.label), "row")); }
   // Today by the reader's clock, so the page stays right when it is opened after the day the data was checked.
   // Never before that day: a clock set wrong must not turn known dates back into dates ahead.
   function isoToday() {
@@ -405,7 +476,7 @@
       DATA.acts.forEach(function (b) {
         b.changes.forEach(function (c) {
           if (!text && c.celex === a.celex && c.date)
-            text = T(": the {a} is an act of its own and also the {kind} of the {b}", { a: actName(a), kind: T(KINDS[c.kind].label).toLowerCase(), b: actName(b) });
+            text = T(": the {a} is an act of its own and also the {kind} of the {b}", { a: actName(a), kind: language().keep_case ? T(KINDS[c.kind].label) : T(KINDS[c.kind].label).toLowerCase(), b: actName(b) });
         });
       });
     });
@@ -432,8 +503,10 @@
     var act = shownAct(), own = items.filter(function (i) { return i.act === act; });
     // Without the proposal stage the timeline starts with the year in which the act was adopted.
     var recent = (act.date || TODAY).slice(0, 4);
-    var left = 76, right = 22, top = 46, headH = 34, rowH = 46, gap = 16, laneH = 14;
-    var flagW = language().flag_width || 80;   // room for a flag and its date: "2. avg 2027." is longer than "2 Aug 2027"
+    var right = 22, top = 46, headH = 34, rowH = 46, gap = 16, laneH = 14;
+    // the names of the rows stand before the axis: it starts after the longest of them
+    var left = Math.max(76, 12 + Math.max.apply(null, ROWS.map(rowLabelWidth)) + 12);
+    var flagW = flagWidth();
 
     // From the first of January of the first year shown to the first of January after the last date shown.
     var first = state.range === "recent" ? recent + "-01-01" :
@@ -549,7 +622,8 @@
             if (i.until && day(i.until) < t0) return;   // ended before the range shown
             var bar = svg("rect", { x: x1, y: mid - 9, width: Math.max(6, x2 - x1), height: 18, rx: 4, "class": "versionbar shape" + (i.scheduled ? " scheduled" : "") });
             g.appendChild(bar);
-            if (x2 - x1 > 150) g.appendChild(svg("text", { x: x1 + 8, y: mid + 4, "class": "flag" }, T("Text as of {date}", { date: nice(i.date) })));
+            var asOf = T("Text as of {date}", { date: nice(i.date) });
+            if (x2 - x1 > Math.max(150, widthOf(asOf, "flag") + 20)) g.appendChild(svg("text", { x: x1 + 8, y: mid + 4, "class": "flag" }, asOf));
             where[i.id] = { x: Math.min(x1 + 12, (x1 + x2) / 2), y: mid, bar: true };
           } else {
             // The click area is as big as the neighbours allow (at most 26 by 26) and never overlaps one of theirs.
@@ -593,13 +667,16 @@
   function drawDown(act, own, t0, t1, shown, avail, finish) {
     var gutter = 36, laneW = 14, flagH = 16;
     // Life and Versions need little width, a date flag with its text a fixed one; Changes takes the rest.
-    var colW = { life: 34, applies: (language().flag_width || 80) + 10, versions: 56 }, colX = {}, nextX = gutter;
+    var colW = { life: 34, applies: flagWidth() + 10, versions: 56 }, colX = {}, nextX = gutter;
     colW.changes = Math.max(48, avail - gutter - 6 - colW.life - colW.applies - colW.versions);
     ROWS.forEach(function (row) { colX[row.key] = nextX; nextX += colW[row.key]; });
     function lineX(key) { return colX[key] + (key === "versions" ? colW.versions / 2 : key === "applies" ? 8 : 12); }
     var years = (t1 - t0) / (365.25 * 864e5);
     var nameLines = wrapName(actName(act), Math.floor((avail - 20 - 44) / 8.8));   // 44: the order button beside the name
-    var headH = 10 + nameLines.length * 20 + 20, axisTop = headH + 34;
+    // The names of the columns stand in one line where each fits its column. Where a language's are too long they
+    // stand in two lines, every second one lower, and the last one ends at the right edge.
+    var twoLines = ROWS.some(function (row) { return rowLabelWidth(row) + 6 > colW[row.key]; });
+    var headH = 10 + nameLines.length * 20 + 20, axisTop = headH + 34 + (twoLines ? 14 : 0);
     var lists = {};
     ROWS.forEach(function (row) {
       lists[row.key] = own.filter(function (i) { return i.row === row.key; }).sort(function (p, q) { return day(p.date) - day(q.date); });
@@ -658,7 +735,9 @@
       if (Date.UTC(year, 0, 1) < t1) back.appendChild(svg("text", { x: 6, y: (newestOnTop ? plan.at(Date.UTC(year + 1, 0, 1)) : gy) + 14, "class": "tick" }, String(year)));
     }
     ROWS.forEach(function (row) {
-      back.appendChild(svg("text", { x: colX[row.key] + 4, y: headH + 16, "class": "row" }, T(row.label)));
+      var lower = twoLines && (row.key === "applies" || row.key === "changes"), atEdge = twoLines && row.key === "changes";
+      back.appendChild(svg("text", atEdge ? { x: width - 6, y: headH + 30, "class": "row", "text-anchor": "end" } :
+        { x: colX[row.key] + 4, y: headH + (lower ? 30 : 16), "class": "row" }, T(row.label)));
       back.appendChild(svg("line", { x1: lineX(row.key), x2: lineX(row.key), y1: axisTop - 6, y2: height - 8, "class": "rowline" }));
       if (!lists[row.key].length) back.appendChild(svg("text", { x: colX[row.key] + 4, y: axisTop + 12, "class": "none" }, T("none")));
     });
@@ -669,7 +748,12 @@
 
     var head = svg("g", { "class": "actname", role: "button", tabindex: "0", "data-key": "act " + act.celex, "aria-label": actName(act) + T(": overview of the act") });
     var name = svg("text", { x: 10, y: 6 });
-    nameLines.forEach(function (text) { name.appendChild(svg("tspan", { x: 10, dy: 20 }, text)); });
+    nameLines.forEach(function (text) {
+      // a line wider than its room (one long German word, or letters wider than reckoned) is pressed together to fit
+      var line = svg("tspan", { x: 10, dy: 20 }, text), room = avail - 20 - 44;
+      if (widthOf(text, "actname-text") > room) { line.setAttribute("textLength", room); line.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
+      name.appendChild(line);
+    });
     head.appendChild(name);
     head.appendChild(svg("text", { x: 10, y: 6 + nameLines.length * 20 + 18, "class": "badge" }, T(act.type) + " " + act.celex + " · " + inForceText(act)));
     head.addEventListener("click", function () { selectAct(act); });
@@ -822,10 +906,11 @@
     return a;
   }
   function docLine(d) {
-    var li = el("li"), a = el("a", { href: d.url, target: "_blank", rel: "noopener" }, d.celex);
+    var li = el("li"), a = el("a", { href: linkOf(d.url, d.languages), target: "_blank", rel: "noopener" }, d.celex);
+    var title = titleOf(d.celex, d.title, d.title_language).text;
     a.appendChild(el("span", { "class": "sr-only" }, T(" (new tab)")));
     li.appendChild(a);
-    if (d.title) li.appendChild(document.createTextNode(": " + (d.title.length > 150 ? d.title.slice(0, 147) + "…" : d.title)));
+    if (title) li.appendChild(document.createTextNode(": " + (title.length > 150 ? title.slice(0, 147) + "…" : title)));
     return li;
   }
   function pair(dl, term, value) { if (value) { dl.appendChild(el("dt", {}, T(term))); dl.appendChild(el("dd", {}, value)); } }
@@ -849,8 +934,26 @@
         T(item.scheduled ? "Scheduled: valid from " : "Valid from ") + nice(item.date) + (item.until ? T(" until ") + nice(item.until) + (item.last ? T(", when the act ended") : "") : T(", the latest version"))));
       if (item.doc) panel.appendChild(el("p", { "class": "meta" }, T("Languages: ") + languagesOf(item.languages)));
       if (item.kind === "adopted" && item.act.published) panel.appendChild(el("p", { "class": "meta" }, T("Published in the Official Journal on ") + nice(item.act.published)));
-      if (item.title) panel.appendChild(el("p", { "class": "title", lang: item.titleLanguage }, item.title));
-      else if (item.doc) panel.appendChild(el("p", { "class": "title" }, T("Cellar holds no title for this document.")));
+      var itemTitle = item.doc ? titleOf(item.celex, item.title, item.titleLanguage) : { text: null };
+      if (itemTitle.text) panel.appendChild(el("p", { "class": "title", lang: itemTitle.lang }, itemTitle.text));
+      // A title in another language looks like a mistake: say that the document (a corrigendum to one language's
+      // text, mostly) does not exist in the language of the page. Not for a page in a language Cellar does not have.
+      var inCellar = LANG === "en" || TITLE_LANGS.indexOf(LANG) >= 0, titleIn = itemTitle.lang;
+      // A consolidated version that is not in the language of the page has the act's title in it: the notice then
+      // does not name a language.
+      var borrowed = titleIn === (language().code || LANG);
+      if (itemTitle.text && inCellar && item.languages && item.languages.indexOf(LANG) < 0) {
+        var notice = el("p", { "class": "notice" }), sign = svg("svg", { width: 18, height: 18, viewBox: "0 0 18 18", "aria-hidden": "true" });
+        sign.appendChild(svg("path", { d: "M9 1.5L17 16H1Z", fill: "var(--c-proposal)" }));
+        sign.appendChild(svg("path", { d: "M9 6.5v4.5M9 13.2v.6", stroke: "var(--surface-1)", "stroke-width": 1.8, "stroke-linecap": "round" }));
+        notice.appendChild(sign);
+        notice.appendChild(el("span", {}, borrowed ? T("This document does not exist in the language of this page.") :
+          T("This document does not exist in the language of this page. Its title is shown in: {language}.",
+            { language: titleIn === "en" ? ENGLISH.name : LANGS[titleIn] ? LANGS[titleIn].language.name : titleIn.toUpperCase() })));
+        // above the title it is about
+        panel.insertBefore(notice, panel.querySelector("p.title"));
+      }
+      if (!itemTitle.text && item.doc) panel.appendChild(el("p", { "class": "title" }, T("Cellar holds no title for this document.")));
       panel.appendChild(el("p", { "class": "note" }, T(KINDS[item.kind].note) + (item.date > TODAY ? T(" This date is still ahead.") : "")));
       var others = sameDoc(item);
       if (others.length) {
@@ -864,7 +967,7 @@
         panel.appendChild(ul);
       }
       var actions = el("div", { "class": "actions" });
-      actions.appendChild(eurlex(item.url, T(item.doc ? "Open on EUR-Lex" : "Open the act on EUR-Lex")));
+      actions.appendChild(eurlex(linkOf(item.url, item.languages || item.act.languages), T(item.doc ? "Open on EUR-Lex" : "Open the act on EUR-Lex")));
       var about = el("button", { type: "button", "class": "btn" }, T("About {act}", { act: actName(item.act) }));
       about.addEventListener("click", function () {
         selectAct(item.act);
@@ -879,7 +982,8 @@
     if (act) {
       panel.appendChild(el("h2", { id: "panel-title" }, actName(act)));
       panel.appendChild(el("p", { "class": "meta" }, T(act.type) + " · " + act.celex + " · " + inForceText(act)));
-      panel.appendChild(el("p", { "class": "title", lang: act.title_language }, act.title));
+      var actTitle = titleOf(act.celex, act.title, act.title_language);
+      panel.appendChild(el("p", { "class": "title", lang: actTitle.lang }, actTitle.text));
       var dl = el("dl");
       pair(dl, "Proposed", act.proposal && act.proposal.date && nice(act.proposal.date));
       pair(dl, "Adopted", act.date && nice(act.date));
@@ -900,7 +1004,7 @@
         panel.appendChild(list);
       });
       var actActions = el("div", { "class": "actions" });
-      actActions.appendChild(eurlex(act.url));
+      actActions.appendChild(eurlex(linkOf(act.url, act.languages)));
       panel.appendChild(actActions);
       return;
     }
@@ -921,12 +1025,13 @@
       kind.appendChild(span); tr.appendChild(kind);
       var id = el("td", { "class": i.doc ? "id" : "id nodoc" });
       if (i.doc) {
-        var a = el("a", { href: i.url, target: "_blank", rel: "noopener" }, i.celex);
+        var a = el("a", { href: linkOf(i.url, i.languages), target: "_blank", rel: "noopener" }, i.celex);
         a.appendChild(el("span", { "class": "sr-only" }, T(" (new tab)")));
         id.appendChild(a);
       } else id.textContent = "–";
       tr.appendChild(id);
-      tr.appendChild(el("td", i.title ? { "class": "title", lang: i.titleLanguage } : { "class": "title" }, i.title || (i.doc ? T("No title in Cellar · languages: ") + languagesOf(i.languages) : "")));
+      var rowTitle = i.doc ? titleOf(i.celex, i.title, i.titleLanguage) : { text: null };
+      tr.appendChild(el("td", rowTitle.text ? { "class": "title", lang: rowTitle.lang } : { "class": "title" }, rowTitle.text || (i.doc ? T("No title in Cellar · languages: ") + languagesOf(i.languages) : "")));
       last.setAttribute("class", "show");
       tr.appendChild(last);
       body.appendChild(tr);
@@ -1004,21 +1109,23 @@
   function setLang(lang) {
     LANG = known(lang) ? lang : "en";
     try { localStorage.setItem("timeline-lang", LANG); } catch (e) { /* a browser that keeps nothing: the address still has it */ }
-    writeAddress();
+    writeAddress(); loadTitles();
     drawStatic(); drawActList(); drawTexts(); drawLegend(); drawTable(); drawPanel(); draw();
   }
   // The list of languages: each under its own name, in its own language.
   (function () {
     var list = document.getElementById("lang");
-    list.appendChild(el("option", { value: "en", lang: "en" }, ENGLISH.name));
-    Object.keys(LANGS).forEach(function (lang) {
-      list.appendChild(el("option", { value: lang, lang: LANGS[lang].language.code || lang }, LANGS[lang].language.name || lang));
-    });
+    var all = [{ lang: "en", name: ENGLISH.name, code: "en" }].concat(Object.keys(LANGS).map(function (lang) {
+      return { lang: lang, name: LANGS[lang].language.name || lang, code: LANGS[lang].language.code || lang };
+    }));
+    // by code, the way the EU lists its languages: the same order whatever the language of the page
+    all.sort(function (a, b) { return a.lang < b.lang ? -1 : a.lang > b.lang ? 1 : 0; });
+    all.forEach(function (one) { list.appendChild(el("option", { value: one.lang, lang: one.code }, one.name + " (" + one.lang + ")")); });
     list.addEventListener("change", function () { setLang(list.value); });
   })();
   state.act = actInAddress() || state.act;
   LANG = langInAddress() || remembered() || ofBrowser();
-  drawStatic(); drawActList();
+  drawStatic(); drawActList(); loadTitles();
   // A skip link moves the focus itself: followed as a link it would put its own target in the address, in the place
   // of the act shown.
   Array.prototype.forEach.call(document.querySelectorAll("a.skip"), function (link) {

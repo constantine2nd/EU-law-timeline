@@ -16,8 +16,7 @@
    "nov",
    "dec"
   ],
-  "date": "{d}. {mon} {y}.",
-  "flag_width": 92
+  "date": "{d}. {mon} {y}."
  },
  "texts": {
   "Proposal": "Predlog",
@@ -153,6 +152,8 @@
   "Racial Equality Directive": "Direktiva o rasnoj jednakosti",
   "Unfair Commercial Practices Directive": "Direktiva o nepoštenoj poslovnoj praksi",
   "Whistleblower Protection Directive": "Direktiva o zaštiti uzbunjivača",
-  "Language": "Jezik"
+  "Language": "Jezik",
+  "This document does not exist in the language of this page. Its title is shown in: {language}.": "Ovaj dokument ne postoji na jeziku ove stranice. Naslov je prikazan na jeziku: {language}.",
+  "This document does not exist in the language of this page.": "Ovaj dokument ne postoji na jeziku ove stranice."
  }
 }

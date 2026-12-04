@@ -22,6 +22,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "ai-acts.json"
+TITLES = ROOT / "data" / "titles.json"  # the documents' titles in the other languages: {"de": {celex: title}}
 ENDPOINT = "https://publications.europa.eu/webapi/rdf/sparql"
 USER_AGENT = "legal-text-research-client/0.1"
 # Cellar fills a date it does not know with a placeholder: 9999-12-31 for "no end of validity", 1001-01-01 and the
@@ -273,6 +274,29 @@ def losses(old_acts, new_acts):
     return found
 
 
+def other_titles(acts, languages):
+    """The titles of the acts and their linked documents in every language but English, which the acts carry."""
+    used = {linked["celex"] for act in acts for linked in [act, *documents(act)]}
+    titles = {}
+    for celex in sorted(used):
+        for code, title in languages.get(celex, {}).items():
+            if title and code != "en":
+                titles.setdefault(code, {})[celex] = title
+    return dict(sorted(titles.items()))
+
+
+def title_losses(old_titles, new_titles, still):
+    """Per language, the documents that had a title before and have none now. `still`: the CELEX numbers of the
+    documents the new data has; a document that is gone from the data (an act taken off the list) is not a loss.
+    Document by document, so that the titles of new documents cannot hide lost ones."""
+    found = []
+    for code, old in sorted(old_titles.items()):
+        gone = sorted(celex for celex in old if celex in still and celex not in new_titles.get(code, ()))
+        if gone:
+            found.append(f"titles in {code}: {len(gone)} gone ({', '.join(gone[:3])}{', ...' if len(gone) > 3 else ''})")
+    return found
+
+
 def main(arguments=None):
     force = "--force" in (sys.argv[1:] if arguments is None else arguments)
     celex_numbers = [celex for celex, _, _ in ACTS]
@@ -345,6 +369,12 @@ def main(arguments=None):
         lost = []  # cut off, or of another shape than this script writes: nothing to compare with either
         print(f"{OUT.relative_to(ROOT)} could not be read as stored data; the new data was not compared with it.",
               file=sys.stderr)
+    titles = other_titles(acts, languages)
+    try:
+        still = {linked["celex"] for act in acts for linked in [act, *documents(act)]}
+        lost += title_losses(json.loads(TITLES.read_text(encoding="utf-8")), titles, still)
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass  # no stored titles, or not as this script writes them: nothing to compare with
     if lost and not force:
         print(f"Cellar's reply holds less than {OUT.relative_to(ROOT)}; nothing was written:", file=sys.stderr)
         for line in lost:
@@ -353,12 +383,14 @@ def main(arguments=None):
         return 1
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    write_whole(TITLES, json.dumps(titles, ensure_ascii=False, indent=0, sort_keys=True) + "\n")
     write_whole(OUT, json.dumps({"checked_on": today, "source": ENDPOINT, "acts": acts}, ensure_ascii=False, indent=1) + "\n")
     for act in acts:
         print(f"{act['short_name']}: proposal {act['proposal']['celex'] if act['proposal'] else 'none'}"
               f"{' and %d later' % len(act['later_proposals']) if act['later_proposals'] else ''}, "
               f"{len(act['application_dates'])} application dates, {len(act['versions'])} consolidated versions, "
               f"{len(act['changes'])} changes, amends {len(act['amends'])}, repeals {len(act['repeals'])}")
+    print(f"Titles in {len(titles)} other languages: {TITLES.relative_to(ROOT)}")
     print(OUT.relative_to(ROOT))
     return 0
 

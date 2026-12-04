@@ -28,20 +28,33 @@ details to the other timeline. The table under the timeline lists the same docum
 
 ## Languages
 
-The page is in English and in every language that has a file in `tools/lang`: today Serbian (Latin script). The list
-"Language" at the top right chooses one. The page opens in the language of the address
-(`timeline.html#act=32016R0679&lang=sr`), else in the one chosen last time, else in the browser's language if the page
-has it, else in English. Titles of documents are not translated: they come from Cellar, in an official language of the
-EU.
+The page is in the 24 official languages of the EU and in Serbian (Latin script). The list "Language" at the top right
+chooses one. The page opens in the language of the address (`timeline.html#act=32016R0679&lang=de`), else in the one
+chosen last time, else in the browser's language if the page has it, else in English.
 
-To add a language, copy `tools/lang/sr.json` to `tools/lang/<code>.json` (the code is what the address uses, for
-example `de`), translate it and run `python3 tools/build_timeline.py`. The file has two parts:
+Titles of documents are shown in the language chosen, as Cellar holds them, and the links to EUR-Lex open the document
+in that language where it exists in it. All titles in 23 languages are too much for the page itself (about 2.8 MB), so
+they are in the folder `timeline-titles`, one file a language, which the page loads when the language is chosen.
+**Keep that folder beside `timeline.html`**: without it, and for a document Cellar has no title for in that language
+(and for Serbian, which Cellar does not have), the page shows the English title.
 
-- `language`: its own name for the list (`name`), the code for the page's `lang` attribute (`code`), the twelve short
-  month names (`months`), how a date is written (`date`, with `{d}`, `{mon}` and `{y}`), and the width in pixels that a
-  date needs beside its flag on the timeline (`flag_width`; 80 for "2 Aug 2027", 92 for "2. avg 2027.").
+English is the page itself. Every other language is one file in `tools/lang`, named after its code in the address
+(`de.json`). To add a language, copy one of them, translate it and run `python3 tools/build_timeline.py`. A file has two
+parts:
+
+- `language`: its own name for the list (`name`), the code for the page's `lang` attribute (`code`), twelve short
+  month names (`months`; numbers where the language writes dates in numbers) and how a date is written (`date`, with
+  `{d}`, `{mon}` and `{y}`). `keep_case: true` stops the page from putting a noun in lower case inside a sentence
+  (German).
 - `texts`: each text of the page under its English text, the names of the acts included. A text that is missing shows
-  in English; the build says so when an act has no name.
+  in English.
+
+The build checks every file and says what is wrong: a missing act name, a value such as `{date}` that the translation
+lost, a text the page no longer has. The drawing measures its labels, so a language with longer dates or row names gets
+the room it needs.
+
+The translations were written by an AI model from its knowledge of EU terminology and have not been checked by native
+speakers or against EUR-Lex.
 
 ## Refresh the data
 
@@ -60,7 +73,9 @@ If Cellar really dropped the documents, run `python3 tools/refresh.py --force`.
 |---|---|
 | `tools/fetch_ai_acts.py` | Fetches the metadata from Cellar into `data/ai-acts.json` |
 | `tools/build_timeline.py` | Builds `timeline.html` from the data, `tools/timeline.template.html` and `tools/lang/*.json` |
-| `tools/lang/sr.json` | The page's texts in Serbian, and the Serbian names of the acts; one such file a language |
+| `data/titles.json` | The documents' titles in the 23 other languages, from the same refresh |
+| `timeline-titles/*.js` | Built from it: the titles of one language, loaded by the page when it is chosen |
+| `tools/lang/*.json` | One file a language: the page's texts and the names of the acts in it |
 | `tools/refresh.py` | Both, in that order |
 
 To add or remove an act, change the `ACTS` list in `tools/fetch_ai_acts.py`: its CELEX number, the name for the list
