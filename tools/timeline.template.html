@@ -52,6 +52,10 @@
   .hero :focus-visible { outline-color: #ffffff; }
   .hero h1 { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); line-height: 1.2; font-weight: 700; margin-bottom: .4rem; letter-spacing: -.01em; }
   .hero .sub { color: var(--hero-soft); max-width: 75ch; }
+  /* the language: a list, each language under its own name */
+  .lang { float: right; margin: 0 0 .5rem 1rem; }
+  .lang select { min-height: 2.5rem; padding: 0 .6rem; border: 1px solid var(--hero-soft); border-radius: 10px;
+    background: var(--hero-2); color: var(--hero-text); font: inherit; font-size: .9375rem; }
 
   .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 1rem; }
   .card h2 { font-size: 1.125rem; }
@@ -188,11 +192,12 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#chart-title">Skip to the timeline</a>
-<a class="skip" href="#table-title">Skip to the table</a>
+<a class="skip" href="#chart-title" data-t>Skip to the timeline</a>
+<a class="skip" href="#table-title" data-t>Skip to the table</a>
 <header class="hero">
   <div class="wrap">
-    <h1>EU law timeline</h1>
+    <div class="lang"><label for="lang" class="sr-only" data-t>Language</label><select id="lang"></select></div>
+    <h1 data-t>EU law timeline</h1>
     <p class="sub"><span id="intro">The life of an EU act: where it came from, from when it applies, which version of its text
       is valid, and what changed it.</span> <span id="checked"></span></p>
   </div>
@@ -202,13 +207,13 @@
   <div class="layout">
     <section class="card" aria-labelledby="chart-title">
       <div class="bar">
-        <h2 id="chart-title" tabindex="-1">Timeline</h2>
-        <div class="pick"><label for="act">Act</label><select id="act"></select></div>
+        <h2 id="chart-title" tabindex="-1" data-t>Timeline</h2>
+        <div class="pick"><label for="act" data-t>Act</label><select id="act"></select></div>
         <!-- off: the timeline starts with the year in which the act was adopted -->
-        <label class="pill"><input type="checkbox" id="stage" checked>Proposal stage</label>
+        <label class="pill"><input type="checkbox" id="stage" checked><span data-t>Proposal stage</span></label>
 
       </div>
-      <p class="sr-only">The timeline shows one act at a time, chosen in the list "Act". It has four rows (on a narrow screen
+      <p class="sr-only" data-t>The timeline shows one act at a time, chosen in the list "Act". It has four rows (on a narrow screen
         four columns, with time running down the page): the act's life from proposal to adoption, the dates from which it
         applies, its consolidated versions and the documents that changed it.
         Every mark is a button that shows its details. The table after the timeline lists the same documents.</p>
@@ -219,16 +224,16 @@
     <section class="card" id="panel" aria-live="polite" aria-labelledby="panel-title"></section>
   </div>
   <section class="card" aria-labelledby="table-title">
-    <h2 id="table-title" tabindex="-1">All documents and dates</h2>
+    <h2 id="table-title" tabindex="-1" data-t>All documents and dates</h2>
     <div class="tablewrap">
       <table>
-        <thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Document</th><th scope="col">Title</th><th scope="col">Timeline</th></tr></thead>
+        <thead><tr><th scope="col" data-t>Date</th><th scope="col" data-t>What</th><th scope="col" data-t>Document</th><th scope="col" data-t>Title</th><th scope="col" data-t>Timeline</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
   </section>
   <footer>
-    <p>Source: EU Publications Office (Cellar), metadata only. Dates and links are as Cellar records them; the authentic texts are
+    <p data-t>Source: EU Publications Office (Cellar), metadata only. Dates and links are as Cellar records them; the authentic texts are
       on EUR-Lex. Consolidated versions are documentation tools with no legal effect.</p>
   </footer>
 </main>
@@ -237,7 +242,24 @@
   "use strict";
   var DATA = __DATA__;
   var NS = "http://www.w3.org/2000/svg";
-  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  // ---- language ----
+  // The page is written in English. LANGS holds every other language by its code in the address: its own name, how
+  // it writes a date, and the page's texts by their English text. A text that a language lacks shows in English.
+  // Titles of documents are not translated: they come from Cellar, in an official language of the EU.
+  var LANGS = __LANGS__;
+  var ENGLISH = { name: "English", code: "en", months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    date: "{d} {mon} {y}", flag_width: 80 };
+  var LANG = "en";
+  function language() { return LANGS[LANG] ? LANGS[LANG].language : ENGLISH; }
+  function known(lang) { return lang === "en" || Object.prototype.hasOwnProperty.call(LANGS, lang); }
+  // T("Valid from "), or with values: T("{n} of {all}", { n: 9, all: 24 })
+  function T(text, values) {
+    var texts = LANGS[LANG] ? LANGS[LANG].texts : {};
+    var out = Object.prototype.hasOwnProperty.call(texts, text) ? texts[text] : text;
+    Object.keys(values || {}).forEach(function (k) { out = out.replace("{" + k + "}", values[k]); });
+    return out;
+  }
+  function actName(act) { return T(act.short_name); }
   var ALL_LANGUAGES = 24;
 
   // Kinds of mark: label, colour, shape, and one sentence on what it means.
@@ -290,7 +312,10 @@
     return node;
   }
   function day(iso) { var p = iso.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
-  function nice(iso) { var p = iso.split("-"); return +p[2] + " " + MONTHS[+p[1] - 1] + " " + p[0]; }
+  function nice(iso) {
+    var p = iso.split("-"), l = language();
+    return (l.date || ENGLISH.date).replace("{d}", +p[2]).replace("{mon}", (l.months || ENGLISH.months)[+p[1] - 1]).replace("{y}", p[0]);
+  }
   // Today by the reader's clock, so the page stays right when it is opened after the day the data was checked.
   // Never before that day: a clock set wrong must not turn known dates back into dates ahead.
   function isoToday() {
@@ -299,11 +324,11 @@
     return iso < DATA.checked_on ? DATA.checked_on : iso;
   }
   var TODAY = isoToday();
-  function inForceText(act) { return act.in_force == null ? "in force: not known" : act.in_force ? "in force" : "not in force"; }
+  function inForceText(act) { return T(act.in_force == null ? "in force: not known" : act.in_force ? "in force" : "not in force"); }
   function languagesOf(list) {
-    if (!list || !list.length) return "unknown";
-    if (list.length === ALL_LANGUAGES) return "all " + ALL_LANGUAGES;
-    if (list.length > 8) return list.length + " of " + ALL_LANGUAGES;
+    if (!list || !list.length) return T("unknown");
+    if (list.length === ALL_LANGUAGES) return T("all {all}", { all: ALL_LANGUAGES });
+    if (list.length > 8) return T("{n} of {all}", { n: list.length, all: ALL_LANGUAGES });
     return list.join(", ").toUpperCase();
   }
 
@@ -348,7 +373,7 @@
     return item.doc ? items.filter(function (o) { return o !== item && o.doc === item.doc; }) : [];
   }
   function describe(item) {
-    return KINDS[item.kind].label + ", " + nice(item.date) + ", " + item.act.short_name + (item.doc ? ", " + item.celex : "");
+    return T(KINDS[item.kind].label) + ", " + nice(item.date) + ", " + actName(item.act) + (item.doc ? ", " + item.celex : "");
   }
 
   // ---- shapes ----
@@ -380,7 +405,7 @@
       DATA.acts.forEach(function (b) {
         b.changes.forEach(function (c) {
           if (!text && c.celex === a.celex && c.date)
-            text = ": the " + a.short_name + " is an act of its own and also the " + KINDS[c.kind].label.toLowerCase() + " of the " + b.short_name;
+            text = T(": the {a} is an act of its own and also the {kind} of the {b}", { a: actName(a), kind: T(KINDS[c.kind].label).toLowerCase(), b: actName(b) });
         });
       });
     });
@@ -408,6 +433,7 @@
     // Without the proposal stage the timeline starts with the year in which the act was adopted.
     var recent = (act.date || TODAY).slice(0, 4);
     var left = 76, right = 22, top = 46, headH = 34, rowH = 46, gap = 16, laneH = 14;
+    var flagW = language().flag_width || 80;   // room for a flag and its date: "2. avg 2027." is longer than "2 Aug 2027"
 
     // From the first of January of the first year shown to the first of January after the last date shown.
     var first = state.range === "recent" ? recent + "-01-01" :
@@ -443,8 +469,8 @@
           var px = x(i.date), lane = 0;
           if (row.key === "versions") return { item: i, px: px, offset: 0 };
           // A date flag carries its date as text: after the flag, or before it where the drawing ends.
-          var flip = row.key === "applies" && px + 82 > width;
-          var start = flip ? px - 74 : px - 7, end = row.key === "applies" ? (flip ? px + 12 : px + 80) : px + 8;
+          var flip = row.key === "applies" && px + flagW + 2 > width;
+          var start = flip ? px - flagW + 6 : px - 7, end = row.key === "applies" ? (flip ? px + 12 : px + flagW) : px + 8;
           while (lane < lastX.length && start < lastX[lane]) lane++;
           lastX[lane] = end;
           lanes = Math.max(lanes, lane);
@@ -480,15 +506,15 @@
     var tx = x(TODAY);
     back.appendChild(svg("line", { x1: tx, x2: tx, y1: top - 6, y2: height - 6, "class": "todayline" }));
     // on its own line under the years, so it never lies over a year
-    back.appendChild(svg("text", { x: tx, y: 34, "class": "today", "text-anchor": "middle" }, "Today"));
+    back.appendChild(svg("text", { x: tx, y: 34, "class": "today", "text-anchor": "middle" }, T("Today")));
 
     var where = {};   // id -> where its mark is, for the rings
     bands.forEach(function (band) {
       var a = band.act, y0 = band.y, bandH = band.h;
-      var head = svg("g", { "class": "actname", role: "button", tabindex: "0", "data-key": "act " + a.celex, "aria-label": a.short_name + ": overview of the act" });
-      var name = svg("text", { x: 12, y: y0 + 22 }, a.short_name);
+      var head = svg("g", { "class": "actname", role: "button", tabindex: "0", "data-key": "act " + a.celex, "aria-label": actName(a) + T(": overview of the act") });
+      var name = svg("text", { x: 12, y: y0 + 22 }, actName(a));
       name.appendChild(svg("tspan", { "class": "badge", dx: 10 },
-        a.type + " " + a.celex + " · " + inForceText(a)));
+        T(a.type) + " " + a.celex + " · " + inForceText(a)));
       head.appendChild(name);
       head.addEventListener("click", function () { selectAct(a); });
       head.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectAct(a); } });
@@ -497,8 +523,8 @@
       band.rows.forEach(function (cell) {
         var row = cell.row, mid = cell.mid, list = cell.list, visible = cell.visible, placed = cell.placed;
         back.appendChild(svg("line", { x1: left - 6, x2: width - right + 8, y1: mid, y2: mid, "class": "rowline" }));
-        back.appendChild(svg("text", { x: 12, y: mid + 4, "class": "row" }, row.label));
-        if (!list.length) back.appendChild(svg("text", { x: left + 6, y: mid - 6, "class": "none" }, "none"));
+        back.appendChild(svg("text", { x: 12, y: mid + 4, "class": "row" }, T(row.label)));
+        if (!list.length) back.appendChild(svg("text", { x: left + 6, y: mid - 6, "class": "none" }, T("none")));
 
         if (row.key === "life") {
           // the legislative procedure: a dashed line from the proposal to the adoption
@@ -516,14 +542,14 @@
 
         placed.forEach(function (m) {
           var i = m.item, kind = KINDS[i.kind], py = mid + m.offset;
-          var g = svg("g", { "class": "mark" + (i.kind === "version" ? " version" : ""), role: "button", tabindex: "0", "data-key": i.id, "aria-label": describe(i) + ". Shows its details." });
+          var g = svg("g", { "class": "mark" + (i.kind === "version" ? " version" : ""), role: "button", tabindex: "0", "data-key": i.id, "aria-label": describe(i) + T(". Shows its details.") });
           g.appendChild(svg("title", {}, describe(i)));
           if (i.kind === "version") {
             var x1 = Math.max(left - 6, m.px), x2 = (i.until && shown(i.until) ? x(i.until) : width - right + 8) - 3;
             if (i.until && day(i.until) < t0) return;   // ended before the range shown
             var bar = svg("rect", { x: x1, y: mid - 9, width: Math.max(6, x2 - x1), height: 18, rx: 4, "class": "versionbar shape" + (i.scheduled ? " scheduled" : "") });
             g.appendChild(bar);
-            if (x2 - x1 > 150) g.appendChild(svg("text", { x: x1 + 8, y: mid + 4, "class": "flag" }, "Text as of " + nice(i.date)));
+            if (x2 - x1 > 150) g.appendChild(svg("text", { x: x1 + 8, y: mid + 4, "class": "flag" }, T("Text as of {date}", { date: nice(i.date) })));
             where[i.id] = { x: Math.min(x1 + 12, (x1 + x2) / 2), y: mid, bar: true };
           } else {
             // The click area is as big as the neighbours allow (at most 26 by 26) and never overlaps one of theirs.
@@ -567,12 +593,12 @@
   function drawDown(act, own, t0, t1, shown, avail, finish) {
     var gutter = 36, laneW = 14, flagH = 16;
     // Life and Versions need little width, a date flag with its text a fixed one; Changes takes the rest.
-    var colW = { life: 34, applies: 92, versions: 56 }, colX = {}, nextX = gutter;
+    var colW = { life: 34, applies: (language().flag_width || 80) + 10, versions: 56 }, colX = {}, nextX = gutter;
     colW.changes = Math.max(48, avail - gutter - 6 - colW.life - colW.applies - colW.versions);
     ROWS.forEach(function (row) { colX[row.key] = nextX; nextX += colW[row.key]; });
     function lineX(key) { return colX[key] + (key === "versions" ? colW.versions / 2 : key === "applies" ? 8 : 12); }
     var years = (t1 - t0) / (365.25 * 864e5);
-    var nameLines = wrapName(act.short_name, Math.floor((avail - 20 - 44) / 8.8));   // 44: the order button beside the name
+    var nameLines = wrapName(actName(act), Math.floor((avail - 20 - 44) / 8.8));   // 44: the order button beside the name
     var headH = 10 + nameLines.length * 20 + 20, axisTop = headH + 34;
     var lists = {};
     ROWS.forEach(function (row) {
@@ -632,28 +658,28 @@
       if (Date.UTC(year, 0, 1) < t1) back.appendChild(svg("text", { x: 6, y: (newestOnTop ? plan.at(Date.UTC(year + 1, 0, 1)) : gy) + 14, "class": "tick" }, String(year)));
     }
     ROWS.forEach(function (row) {
-      back.appendChild(svg("text", { x: colX[row.key] + 4, y: headH + 16, "class": "row" }, row.label));
+      back.appendChild(svg("text", { x: colX[row.key] + 4, y: headH + 16, "class": "row" }, T(row.label)));
       back.appendChild(svg("line", { x1: lineX(row.key), x2: lineX(row.key), y1: axisTop - 6, y2: height - 8, "class": "rowline" }));
-      if (!lists[row.key].length) back.appendChild(svg("text", { x: colX[row.key] + 4, y: axisTop + 12, "class": "none" }, "none"));
+      if (!lists[row.key].length) back.appendChild(svg("text", { x: colX[row.key] + 4, y: axisTop + 12, "class": "none" }, T("none")));
     });
     var ty = y(TODAY);
     // it starts to the right of the year labels, so it never runs through one
     back.appendChild(svg("line", { x1: gutter + 4, x2: width - 4, y1: ty, y2: ty, "class": "todayline" }));
-    back.appendChild(svg("text", { x: width - 8, y: ty - 5, "class": "today halo", "text-anchor": "end" }, "Today"));
+    back.appendChild(svg("text", { x: width - 8, y: ty - 5, "class": "today halo", "text-anchor": "end" }, T("Today")));
 
-    var head = svg("g", { "class": "actname", role: "button", tabindex: "0", "data-key": "act " + act.celex, "aria-label": act.short_name + ": overview of the act" });
+    var head = svg("g", { "class": "actname", role: "button", tabindex: "0", "data-key": "act " + act.celex, "aria-label": actName(act) + T(": overview of the act") });
     var name = svg("text", { x: 10, y: 6 });
     nameLines.forEach(function (text) { name.appendChild(svg("tspan", { x: 10, dy: 20 }, text)); });
     head.appendChild(name);
-    head.appendChild(svg("text", { x: 10, y: 6 + nameLines.length * 20 + 18, "class": "badge" }, act.type + " " + act.celex + " · " + inForceText(act)));
+    head.appendChild(svg("text", { x: 10, y: 6 + nameLines.length * 20 + 18, "class": "badge" }, T(act.type) + " " + act.celex + " · " + inForceText(act)));
     head.addEventListener("click", function () { selectAct(act); });
     head.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectAct(act); } });
     front.appendChild(head);
 
     // The order button, beside the act's name: an arrow in the direction in which time runs, which turns the axis round.
     var turn = svg("g", { "class": "orderbtn", role: "button", tabindex: "0", "data-key": "order",
-      "aria-label": (newestOnTop ? "Today is on top, time runs up the page." : "The oldest date is on top, time runs down the page.") + " Turns the timeline round." });
-    turn.appendChild(svg("title", {}, newestOnTop ? "Today on top. Turn round: oldest on top" : "Oldest on top. Turn round: today on top"));
+      "aria-label": T(newestOnTop ? "Today is on top, time runs up the page." : "The oldest date is on top, time runs down the page.") + T(" Turns the timeline round.") });
+    turn.appendChild(svg("title", {}, T(newestOnTop ? "Today on top. Turn round: oldest on top" : "Oldest on top. Turn round: today on top")));
     var bx = width - 26, by = 26, tip = newestOnTop ? -1 : 1;
     turn.appendChild(svg("rect", { x: bx - 22, y: by - 22, width: 44, height: 44, "class": "hit" }));
     turn.appendChild(svg("rect", { x: bx - 16, y: by - 16, width: 32, height: 32, rx: 9, "class": "face" }));
@@ -682,7 +708,7 @@
       var placed = plan.cols[row.key];
       placed.forEach(function (m) {
         var i = m.item;
-        var g = svg("g", { "class": "mark" + (i.kind === "version" ? " version" : ""), role: "button", tabindex: "0", "data-key": i.id, "aria-label": describe(i) + ". Shows its details." });
+        var g = svg("g", { "class": "mark" + (i.kind === "version" ? " version" : ""), role: "button", tabindex: "0", "data-key": i.id, "aria-label": describe(i) + T(". Shows its details.") });
         g.appendChild(svg("title", {}, describe(i)));
         if (i.kind === "version") {
           if (i.until && day(i.until) < t0) return;   // ended before the range shown
@@ -763,8 +789,13 @@
     if (!actOf(celex)) return;
     state.act = celex; state.selected = null; state.selectedAct = null;
     document.getElementById("act").value = celex;
-    try { history.replaceState(null, "", "#act=" + encodeURIComponent(celex)); } catch (e) { location.hash = "act=" + encodeURIComponent(celex); }
+    writeAddress();
     drawTexts(); draw(); drawTable(); drawPanel();
+  }
+  // The address keeps the act and, when it is not English, the language.
+  function writeAddress() {
+    var hash = "act=" + encodeURIComponent(state.act) + (LANG === "en" ? "" : "&lang=" + LANG);
+    try { history.replaceState(null, "", "#" + hash); } catch (e) { location.hash = hash; }
   }
   function actInAddress() {
     var found = /[#&]act=([^&]+)/.exec(location.hash), celex = null;
@@ -786,55 +817,55 @@
 
   // ---- details panel ----
   function eurlex(url, text) {
-    var a = el("a", { "class": "btn", href: url, target: "_blank", rel: "noopener" }, text || "Open on EUR-Lex");
-    a.appendChild(el("span", { "class": "sr-only" }, " (new tab)"));
+    var a = el("a", { "class": "btn", href: url, target: "_blank", rel: "noopener" }, text || T("Open on EUR-Lex"));
+    a.appendChild(el("span", { "class": "sr-only" }, T(" (new tab)")));
     return a;
   }
   function docLine(d) {
     var li = el("li"), a = el("a", { href: d.url, target: "_blank", rel: "noopener" }, d.celex);
-    a.appendChild(el("span", { "class": "sr-only" }, " (new tab)"));
+    a.appendChild(el("span", { "class": "sr-only" }, T(" (new tab)")));
     li.appendChild(a);
     if (d.title) li.appendChild(document.createTextNode(": " + (d.title.length > 150 ? d.title.slice(0, 147) + "…" : d.title)));
     return li;
   }
-  function pair(dl, term, value) { if (value) { dl.appendChild(el("dt", {}, term)); dl.appendChild(el("dd", {}, value)); } }
+  function pair(dl, term, value) { if (value) { dl.appendChild(el("dt", {}, T(term))); dl.appendChild(el("dd", {}, value)); } }
   function drawPanel() {
     var panel = document.getElementById("panel"), item = state.selected && byId[state.selected];
     var act = state.selectedAct && actOf(state.selectedAct);
     panel.textContent = "";
     panel.classList.toggle("sheet", !!(item || act));
     if (item || act) {
-      var close = el("button", { type: "button", "class": "btn close" }, "Close");
-      close.appendChild(el("span", { "class": "sr-only" }, " the details"));
+      var close = el("button", { type: "button", "class": "btn close" }, T("Close"));
+      close.appendChild(el("span", { "class": "sr-only" }, T(" the details")));
       close.addEventListener("click", deselect);
       panel.appendChild(close);
     }
     if (item) {
       var h = el("h2", { id: "panel-title" });
-      h.appendChild(swatch(item.kind)); h.appendChild(document.createTextNode(KINDS[item.kind].label + " · " + nice(item.date)));
+      h.appendChild(swatch(item.kind)); h.appendChild(document.createTextNode(T(KINDS[item.kind].label) + " · " + nice(item.date)));
       panel.appendChild(h);
-      panel.appendChild(el("p", { "class": "meta" }, (item.doc ? item.celex + " · " : "") + "for " + item.act.short_name));
+      panel.appendChild(el("p", { "class": "meta" }, (item.doc ? item.celex + " · " : "") + T("for {act}", { act: actName(item.act) })));
       if (item.kind === "version") panel.appendChild(el("p", { "class": "meta" },
-        (item.scheduled ? "Scheduled: valid from " : "Valid from ") + nice(item.date) + (item.until ? " until " + nice(item.until) + (item.last ? ", when the act ended" : "") : ", the latest version")));
-      if (item.doc) panel.appendChild(el("p", { "class": "meta" }, "Languages: " + languagesOf(item.languages)));
-      if (item.kind === "adopted" && item.act.published) panel.appendChild(el("p", { "class": "meta" }, "Published in the Official Journal on " + nice(item.act.published)));
+        T(item.scheduled ? "Scheduled: valid from " : "Valid from ") + nice(item.date) + (item.until ? T(" until ") + nice(item.until) + (item.last ? T(", when the act ended") : "") : T(", the latest version"))));
+      if (item.doc) panel.appendChild(el("p", { "class": "meta" }, T("Languages: ") + languagesOf(item.languages)));
+      if (item.kind === "adopted" && item.act.published) panel.appendChild(el("p", { "class": "meta" }, T("Published in the Official Journal on ") + nice(item.act.published)));
       if (item.title) panel.appendChild(el("p", { "class": "title", lang: item.titleLanguage }, item.title));
-      else if (item.doc) panel.appendChild(el("p", { "class": "title" }, "Cellar holds no title for this document."));
-      panel.appendChild(el("p", { "class": "note" }, KINDS[item.kind].note + (item.date > TODAY ? " This date is still ahead." : "")));
+      else if (item.doc) panel.appendChild(el("p", { "class": "title" }, T("Cellar holds no title for this document.")));
+      panel.appendChild(el("p", { "class": "note" }, T(KINDS[item.kind].note) + (item.date > TODAY ? T(" This date is still ahead.") : "")));
       var others = sameDoc(item);
       if (others.length) {
-        panel.appendChild(el("h3", {}, "The same document on another timeline"));
+        panel.appendChild(el("h3", {}, T("The same document on another timeline")));
         var ul = el("ul");
         others.forEach(function (o) {
-          var li = el("li"), b = el("button", { type: "button", "class": "linklike" }, KINDS[o.kind].label + " for " + o.act.short_name);
+          var li = el("li"), b = el("button", { type: "button", "class": "linklike" }, T("{kind} for {act}", { kind: T(KINDS[o.kind].label), act: actName(o.act) }));
           b.addEventListener("click", function () { goTo(o); });
           li.appendChild(b); ul.appendChild(li);
         });
         panel.appendChild(ul);
       }
       var actions = el("div", { "class": "actions" });
-      actions.appendChild(eurlex(item.url, item.doc ? "Open on EUR-Lex" : "Open the act on EUR-Lex"));
-      var about = el("button", { type: "button", "class": "btn" }, "About " + item.act.short_name);
+      actions.appendChild(eurlex(item.url, T(item.doc ? "Open on EUR-Lex" : "Open the act on EUR-Lex")));
+      var about = el("button", { type: "button", "class": "btn" }, T("About {act}", { act: actName(item.act) }));
       about.addEventListener("click", function () {
         selectAct(item.act);
         // this button is gone with the old panel: put the focus on the new panel's heading, not at the top of the page
@@ -846,8 +877,8 @@
       return;
     }
     if (act) {
-      panel.appendChild(el("h2", { id: "panel-title" }, act.short_name));
-      panel.appendChild(el("p", { "class": "meta" }, act.type + " · " + act.celex + " · " + inForceText(act)));
+      panel.appendChild(el("h2", { id: "panel-title" }, actName(act)));
+      panel.appendChild(el("p", { "class": "meta" }, T(act.type) + " · " + act.celex + " · " + inForceText(act)));
       panel.appendChild(el("p", { "class": "title", lang: act.title_language }, act.title));
       var dl = el("dl");
       pair(dl, "Proposed", act.proposal && act.proposal.date && nice(act.proposal.date));
@@ -860,10 +891,10 @@
       pair(dl, "Languages", languagesOf(act.languages));
       panel.appendChild(dl);
       if (act.deadlines.length) panel.appendChild(el("p", { "class": "note" },
-        "Deadlines are dates the act sets for something to be done, as Cellar lists them, without saying for what. They are not drawn on the timeline."));
+        T("Deadlines are dates the act sets for something to be done, as Cellar lists them, without saying for what. They are not drawn on the timeline.")));
       [["It amends", act.amends], ["It repeals", act.repeals]].forEach(function (part) {
         if (!part[1].length) return;
-        panel.appendChild(el("h3", {}, part[0] + " (" + part[1].length + ")"));
+        panel.appendChild(el("h3", {}, T(part[0]) + " (" + part[1].length + ")"));
         var list = el("ul");
         part[1].forEach(function (d) { list.appendChild(docLine(d)); });
         panel.appendChild(list);
@@ -873,9 +904,9 @@
       panel.appendChild(actActions);
       return;
     }
-    panel.appendChild(el("h2", { id: "panel-title" }, "Details"));
-    panel.appendChild(el("p", { "class": "note" }, "Select a mark on the timeline to see what it is and to open the document on EUR-Lex. Select an act's name for an overview of the act."));
-    panel.appendChild(el("p", { "class": "note" }, "A document can be on the timeline of two acts" + sharedExample() + ". Its details then have a link to the other timeline."));
+    panel.appendChild(el("h2", { id: "panel-title" }, T("Details")));
+    panel.appendChild(el("p", { "class": "note" }, T("Select a mark on the timeline to see what it is and to open the document on EUR-Lex. Select an act's name for an overview of the act.")));
+    panel.appendChild(el("p", { "class": "note" }, T("A document can be on the timeline of two acts") + sharedExample() + T(". Its details then have a link to the other timeline.")));
   }
 
   // ---- table ----
@@ -886,40 +917,41 @@
       var tr = el("tr", i.id ? { "data-id": i.id } : {});
       tr.appendChild(el("td", { "class": "date" }, dateText));
       var kind = el("td", { "class": "kind" }), span = el("span");
-      span.appendChild(swatch(i.kind)); span.appendChild(document.createTextNode(KINDS[i.kind].label));
+      span.appendChild(swatch(i.kind)); span.appendChild(document.createTextNode(T(KINDS[i.kind].label)));
       kind.appendChild(span); tr.appendChild(kind);
       var id = el("td", { "class": i.doc ? "id" : "id nodoc" });
       if (i.doc) {
         var a = el("a", { href: i.url, target: "_blank", rel: "noopener" }, i.celex);
-        a.appendChild(el("span", { "class": "sr-only" }, " (new tab)"));
+        a.appendChild(el("span", { "class": "sr-only" }, T(" (new tab)")));
         id.appendChild(a);
       } else id.textContent = "–";
       tr.appendChild(id);
-      tr.appendChild(el("td", i.title ? { "class": "title", lang: i.titleLanguage } : { "class": "title" }, i.title || (i.doc ? "No title in Cellar · languages: " + languagesOf(i.languages) : "")));
+      tr.appendChild(el("td", i.title ? { "class": "title", lang: i.titleLanguage } : { "class": "title" }, i.title || (i.doc ? T("No title in Cellar · languages: ") + languagesOf(i.languages) : "")));
       last.setAttribute("class", "show");
       tr.appendChild(last);
       body.appendChild(tr);
     }
     var act = shownAct();
     items.filter(function (i) { return i.act === act; }).sort(function (p, q) { return day(p.date) - day(q.date); }).forEach(function (i) {
-      var show = el("td"), b = el("button", { type: "button", "class": "btn" }, "Show");
-      b.appendChild(el("span", { "class": "sr-only" }, " " + describe(i) + " on the timeline"));
+      var show = el("td"), b = el("button", { type: "button", "class": "btn" }, T("Show"));
+      b.appendChild(el("span", { "class": "sr-only" }, " " + describe(i) + T(" on the timeline")));
       b.addEventListener("click", function () { goTo(i); });
       show.appendChild(b);
       line(i, nice(i.date), show);
     });
-    undated.forEach(function (u) { if (u.act === act) line(u, "no date", el("td", {}, "Not drawn")); });
+    undated.forEach(function (u) { if (u.act === act) line(u, T("no date"), el("td", {}, T("Not drawn"))); });
   }
 
   // ---- legend ----
   function drawLegend() {
     var list = document.getElementById("legend");
+    list.textContent = "";
     [["proposal", "Proposal"], ["adopted", "Adopted"], ["force", "Applies from (dashed line: still ahead)"], ["transposition", "Transposition deadline"],
       ["version", "Consolidated version"], ["amendment", "Amendment"], ["corrigendum", "Corrigendum"], ["repeal", "Repeal, also implicit"]]
       // only where an act on the list has ended
       .concat(DATA.acts.some(function (a) { return a.end_of_validity; }) ? [["ended", "End of validity"]] : []).forEach(function (entry) {
       var li = el("li");
-      li.appendChild(swatch(entry[0])); li.appendChild(document.createTextNode(entry[1]));
+      li.appendChild(swatch(entry[0])); li.appendChild(document.createTextNode(T(entry[1])));
       list.appendChild(li);
     });
   }
@@ -928,30 +960,65 @@
   // The texts that name the act shown.
   function drawTexts() {
     var act = shownAct(), missing = undated.filter(function (u) { return u.act === act; }).length;
-    document.title = "EU law timeline: " + act.short_name;
-    document.getElementById("intro").textContent = act.short_name +
-      ": where it came from, from when it applies, which version of its text is valid, and what changed it.";
+    document.title = T("EU law timeline") + ": " + actName(act);
+    document.getElementById("intro").textContent =
+      T("{act}: where it came from, from when it applies, which version of its text is valid, and what changed it.", { act: actName(act) });
+    document.getElementById("checked").textContent = T("Checked against Cellar on {date}.", { date: nice(DATA.checked_on) });
     var note = document.getElementById("undated");
     note.textContent = missing === 1 ?
-      "1 document has no date in Cellar and is not drawn. It is at the end of the table." :
-      missing + " documents have no date in Cellar and are not drawn. They are at the end of the table.";
+      T("1 document has no date in Cellar and is not drawn. It is at the end of the table.") :
+      T("{n} documents have no date in Cellar and are not drawn. They are at the end of the table.", { n: missing });
     note.hidden = !missing;
   }
   // The list of acts, under a heading for each priority where the data has priorities.
-  (function () {
+  function drawActList() {
     var list = document.getElementById("act"), groups = {};
+    list.textContent = "";
     DATA.acts.forEach(function (a) {
       var into = list;
       if (a.priority) {
         into = groups[a.priority];
-        if (!into) { into = groups[a.priority] = el("optgroup", { label: "Priority " + a.priority }); list.appendChild(into); }
+        if (!into) { into = groups[a.priority] = el("optgroup", { label: T("Priority {n}", { n: a.priority }) }); list.appendChild(into); }
       }
-      into.appendChild(el("option", { value: a.celex }, a.short_name));
+      into.appendChild(el("option", { value: a.celex }, actName(a)));
     });
-    list.addEventListener("change", function () { showAct(list.value); });
-    state.act = actInAddress() || state.act;
     list.value = state.act;
+  }
+  document.getElementById("act").addEventListener("change", function () { showAct(this.value); });
+  // The texts that are written in the page itself: each keeps its English text and shows it in the language chosen.
+  function drawStatic() {
+    document.documentElement.lang = language().code || LANG;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (node) {
+      if (!node.getAttribute("data-t")) node.setAttribute("data-t", node.textContent.replace(/\s+/g, " ").trim());
+      node.textContent = T(node.getAttribute("data-t"));
+    });
+    document.getElementById("lang").value = LANG;
+  }
+  // The language: as the address says, else as chosen last time, else the browser's if the page has it, else English.
+  function langInAddress() { var found = /[#&]lang=([\w-]+)/.exec(location.hash); return found && known(found[1]) ? found[1] : null; }
+  function remembered() { try { var lang = localStorage.getItem("timeline-lang"); return known(lang) ? lang : null; } catch (e) { return null; } }
+  function ofBrowser() {
+    var wanted = (navigator.language || "").toLowerCase();
+    return Object.keys(LANGS).filter(function (lang) { return wanted === lang || wanted.indexOf(lang + "-") === 0; })[0] || "en";
+  }
+  function setLang(lang) {
+    LANG = known(lang) ? lang : "en";
+    try { localStorage.setItem("timeline-lang", LANG); } catch (e) { /* a browser that keeps nothing: the address still has it */ }
+    writeAddress();
+    drawStatic(); drawActList(); drawTexts(); drawLegend(); drawTable(); drawPanel(); draw();
+  }
+  // The list of languages: each under its own name, in its own language.
+  (function () {
+    var list = document.getElementById("lang");
+    list.appendChild(el("option", { value: "en", lang: "en" }, ENGLISH.name));
+    Object.keys(LANGS).forEach(function (lang) {
+      list.appendChild(el("option", { value: lang, lang: LANGS[lang].language.code || lang }, LANGS[lang].language.name || lang));
+    });
+    list.addEventListener("change", function () { setLang(list.value); });
   })();
+  state.act = actInAddress() || state.act;
+  LANG = langInAddress() || remembered() || ofBrowser();
+  drawStatic(); drawActList();
   // A skip link moves the focus itself: followed as a link it would put its own target in the address, in the place
   // of the act shown.
   Array.prototype.forEach.call(document.querySelectorAll("a.skip"), function (link) {
@@ -964,11 +1031,11 @@
     });
   });
   window.addEventListener("hashchange", function () {
-    var celex = actInAddress();
+    var celex = actInAddress(), lang = langInAddress();
+    if (lang && lang !== LANG) setLang(lang);
     if (celex && celex !== state.act) showAct(celex);
   });
   drawTexts();
-  document.getElementById("checked").textContent = "Checked against Cellar on " + nice(DATA.checked_on) + ".";
   document.getElementById("stage").addEventListener("change", function () { state.range = this.checked ? "all" : "recent"; draw(); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") deselect(); });
   var resizeTimer;

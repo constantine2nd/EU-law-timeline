@@ -26,6 +26,23 @@ Selecting a mark shows its details and a link to EUR-Lex; selecting the act's na
 document that is on the timeline of two acts (the Digital Omnibus on AI is also the AI Act's amendment) has a link in its
 details to the other timeline. The table under the timeline lists the same documents.
 
+## Languages
+
+The page is in English and in every language that has a file in `tools/lang`: today Serbian (Latin script). The list
+"Language" at the top right chooses one. The page opens in the language of the address
+(`timeline.html#act=32016R0679&lang=sr`), else in the one chosen last time, else in the browser's language if the page
+has it, else in English. Titles of documents are not translated: they come from Cellar, in an official language of the
+EU.
+
+To add a language, copy `tools/lang/sr.json` to `tools/lang/<code>.json` (the code is what the address uses, for
+example `de`), translate it and run `python3 tools/build_timeline.py`. The file has two parts:
+
+- `language`: its own name for the list (`name`), the code for the page's `lang` attribute (`code`), the twelve short
+  month names (`months`), how a date is written (`date`, with `{d}`, `{mon}` and `{y}`), and the width in pixels that a
+  date needs beside its flag on the timeline (`flag_width`; 80 for "2 Aug 2027", 92 for "2. avg 2027.").
+- `texts`: each text of the page under its English text, the names of the acts included. A text that is missing shows
+  in English; the build says so when an act has no name.
+
 ## Refresh the data
 
 ```
@@ -42,11 +59,12 @@ If Cellar really dropped the documents, run `python3 tools/refresh.py --force`.
 | File | What |
 |---|---|
 | `tools/fetch_ai_acts.py` | Fetches the metadata from Cellar into `data/ai-acts.json` |
-| `tools/build_timeline.py` | Builds `timeline.html` from the data and `tools/timeline.template.html` |
+| `tools/build_timeline.py` | Builds `timeline.html` from the data, `tools/timeline.template.html` and `tools/lang/*.json` |
+| `tools/lang/sr.json` | The page's texts in Serbian, and the Serbian names of the acts; one such file a language |
 | `tools/refresh.py` | Both, in that order |
 
 To add or remove an act, change the `ACTS` list in `tools/fetch_ai_acts.py`: its CELEX number, the name for the list
-and its priority. Cellar refuses a long query, so the script asks about 100 documents at a time; a refresh takes about
+and its priority. Add the act's name to each file in `tools/lang`; the build says so when one is missing. Cellar refuses a long query, so the script asks about 100 documents at a time; a refresh takes about
 15 seconds.
 
 ## Limits
