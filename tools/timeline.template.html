@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU law timeline</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f4f6f8; --surface-1: #ffffff; --raised: #f7f9fb;
+    --text-primary: #17212b; --text-secondary: #57626d;
+    --grid: #e6eaee; --axis: #c3cad1; --border: rgba(23,33,43,0.12); --hover: rgba(23,33,43,0.05);
+    --control: #6b7682; --ink: #14283a; --focus: #14283a;
+    --shadow: 0 1px 2px rgba(20,40,58,.06), 0 8px 24px rgba(20,40,58,.07);
+    /* Marks: each reaches 3:1 on the surface, and each kind also has its own shape. */
+    --c-change: #1f6fd0;   /* changes the act: amendment, corrigendum, repeal */
+    --c-proposal: #d4550f; /* not law yet */
+    --c-date: #008f72;     /* a date from which the act applies */
+    --c-neutral: #5f6b76;  /* consolidated text: no legal effect */
+    --band: #eef2f6;
+    --hero-1: #14283a; --hero-2: #1d3d55; --hero-line: #2bb3a3; --hero-text: #ffffff; --hero-soft: #c9d6e1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0e151c; --surface-1: #17212b; --raised: #1c2833;
+      --text-primary: #eef2f5; --text-secondary: #a9b4bf;
+      --grid: #26323e; --axis: #3d4b59; --border: rgba(255,255,255,0.12); --hover: rgba(255,255,255,0.06);
+      --control: #8794a1; --ink: #eef2f5; --focus: #ffffff;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+      --c-change: #338ced; --c-proposal: #e76624; --c-date: #00a888; --c-neutral: #a9b4bf;
+      --band: #1c2833;
+      --hero-1: #0b1620; --hero-2: #14283a;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--text-primary);
+    font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 92rem; margin: 0 auto; padding: 0 1rem; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .skip { position: absolute; left: .5rem; top: -4rem; z-index: 20; background: var(--surface-1); color: var(--text-primary);
+    padding: .6rem .9rem; border-radius: 8px; border: 2px solid var(--ink); font-weight: 600; }
+  .skip:focus { top: .5rem; }
+
+  .hero { background: linear-gradient(135deg, var(--hero-1), var(--hero-2)); color: var(--hero-text);
+    border-bottom: 4px solid var(--hero-line); padding: 1.5rem 0 1.25rem; }
+  .hero :focus-visible { outline-color: #ffffff; }
+  .hero h1 { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); line-height: 1.2; font-weight: 700; margin-bottom: .4rem; letter-spacing: -.01em; }
+  .hero .sub { color: var(--hero-soft); max-width: 75ch; }
+
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 1rem; }
+  .card h2 { font-size: 1.125rem; }
+  /* minmax(0, ...) and min-width: 0 let a card be narrower than the drawing or table in it, which then scrolls in its own box */
+  main.wrap { padding: 1.25rem 1rem 2.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .card { min-width: 0; }
+  .layout { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr) 23rem; align-items: start; }
+  @media (max-width: 68rem) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: .6rem; }
+
+  /* the act shown: one at a time, chosen from a list */
+  .pick { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
+  .pick label { color: var(--text-secondary); font-size: .875rem; }
+  .pick select { min-height: 2.75rem; min-width: 0; max-width: 100%; padding: 0 .6rem; border: 1px solid var(--control); border-radius: 10px;
+    background: var(--surface-1); color: var(--text-primary); font: inherit; font-weight: 600; }
+
+  /* a switch: when it is on it has a tick and a heavier border, never colour alone */
+  legend { float: left; padding: 0; margin-right: .4rem; color: var(--text-secondary); font-size: .875rem; }
+  .pill { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding: 0 .85rem; border: 1px solid var(--control);
+    border-radius: 999px; cursor: pointer; background: var(--surface-1); }
+  .pill input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pill:has(input:checked) { border: 2px solid var(--ink); font-weight: 600; padding: 0 calc(.85rem - 1px); }
+  .pill:has(input:checked)::before { content: "✓"; }
+  .pill:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* on a narrow screen time runs down the page; a wide drawing in a narrow box scrolls sideways; everything in it is also in the table below */
+  #scroll { overflow-x: auto; position: relative; }
+  #chart svg { display: block; }
+  svg text { fill: var(--text-secondary); font-size: 12px; }
+  svg text.tick { font-variant-numeric: tabular-nums; }
+  svg text.row { font-size: 12px; }
+  svg text.flag { fill: var(--text-primary); font-size: 12px; font-variant-numeric: tabular-nums; }
+  svg text.none { font-style: italic; }
+  /* the button in the drawing that turns the axis round (narrow screens) */
+  .orderbtn { cursor: pointer; }
+  .orderbtn .face { fill: var(--surface-1); stroke: var(--control); stroke-width: 1; }
+  .orderbtn path { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .orderbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  /* a label that lies on a line (narrow screens): a rim in the background colour keeps it readable */
+  svg text.halo { paint-order: stroke; stroke: var(--band); stroke-width: 4px; stroke-linejoin: round; }
+  svg text.today { fill: var(--text-primary); font-weight: 600; }
+  .band { fill: var(--band); }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .rowline { stroke: var(--grid); stroke-width: 1; }
+  .todayline { stroke: var(--text-primary); stroke-width: 1.5; stroke-dasharray: 2 3; }
+  .procedure { stroke: var(--c-proposal); stroke-width: 2; stroke-dasharray: 5 4; }
+  .applyline { stroke: var(--c-date); stroke-width: 2; }
+  .applyline.future { stroke-dasharray: 5 4; }
+  .deadline { stroke: var(--c-neutral); stroke-width: 2; stroke-dasharray: 2 4; }
+  .actname { cursor: pointer; }
+  .actname text { fill: var(--text-primary); font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .actname .badge { font-size: 12px; font-weight: 400; fill: var(--text-secondary); text-decoration: none; }
+  .mark { cursor: pointer; }
+  .mark .shape { transition: transform .08s; transform-box: fill-box; transform-origin: center; }
+  .mark:hover .shape, .mark:focus .shape { transform: scale(1.35); }
+  .mark.version:hover .shape, .mark.version:focus .shape { transform: none; }
+  .mark:focus-visible, .actname:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .hit { fill: transparent; }
+  .versionbar { fill: var(--c-neutral); fill-opacity: .22; stroke: var(--c-neutral); stroke-width: 1.5; }
+  .versionbar.scheduled { fill-opacity: 0; stroke-dasharray: 5 4; }
+  /* the selected mark: a heavy ring; marks for the same document elsewhere get a light ring */
+  .ring { fill: none; stroke: var(--ink); stroke-width: 3; pointer-events: none; }
+  .ring.same { fill: none; stroke-width: 1.5; }
+  .mark.selected .shape { transform: scale(1.5); }
+  .mark.version.selected .shape { transform: none; stroke: var(--ink); stroke-width: 3; fill-opacity: .4; }
+  .mark.version.same .shape { stroke: var(--ink); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; list-style: none; padding: 0; margin: .75rem 0 0; color: var(--text-secondary); font-size: .875rem; }
+  .legend li { display: inline-flex; align-items: center; gap: .4rem; }
+  .legend svg { flex: none; }
+
+  /* details panel */
+  #panel { position: sticky; top: 1rem; }
+  #panel h2 { display: flex; align-items: center; gap: .45rem; }
+  #panel h2 svg { flex: none; }
+  #panel .meta { color: var(--text-secondary); font-size: .875rem; margin-top: .15rem; }
+  #panel .title { margin-top: .6rem; }
+  .chartnote { margin-top: .6rem; color: var(--text-secondary); font-size: .9375rem; }
+  #panel .note { margin-top: .6rem; color: var(--text-secondary); font-size: .9375rem; }
+  #panel h3 { font-size: .875rem; font-weight: 700; margin-top: 1rem; }
+  #panel ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+  #panel li { margin: .2rem 0; font-size: .9375rem; }
+  #panel dl { margin: .6rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; font-size: .9375rem; }
+  #panel dt { color: var(--text-secondary); }
+  #panel dd { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+  .btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--control); border-radius: 10px;
+    background: var(--surface-1); color: var(--text-primary); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: var(--hover); }
+  /* Where the details lie under the timeline (one column), selecting something would show nothing on screen: there
+     they come up as a sheet from the bottom edge, over the page, until they are closed. */
+  #panel .close { display: none; float: right; margin: -.25rem -.25rem .3rem .6rem; min-height: 2.5rem; }
+  @media (max-width: 68rem) {
+    #panel.sheet { position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 55vh; overflow-y: auto;
+      overscroll-behavior: contain; border-radius: 16px 16px 0 0; border-bottom: 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .28);
+      padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+    #panel.sheet .close { display: inline-flex; }
+  }
+  .linklike { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+
+  /* table */
+  /* position: relative keeps the hidden screen-reader texts of the cells inside the box that scrolls, so they do not widen the page */
+  .tablewrap { overflow-x: auto; position: relative; margin-top: .6rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+  th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
+  td.date, td.id { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.kind span { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
+  tr.selected td { background: var(--hover); }
+  tr.selected td:first-child { box-shadow: inset 4px 0 0 var(--ink); }
+  td.show { width: 1%; white-space: nowrap; }
+  /* Where the table has too little width for its five columns a row is a small block, not a line of cells: the date
+     and what it is, with the button beside them, then the document number and the title (three lines of it at most;
+     the details have it in full). */
+  @media (max-width: 68rem) {
+    .tablewrap { overflow-x: visible; }
+    table, tbody { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .7rem; align-items: center;
+      padding: .6rem 0 .6rem .6rem; border-bottom: 1px solid var(--grid); }
+    tbody td { display: block; padding: 0; border: 0; min-width: 0; }
+    td.date { font-weight: 600; }
+    td.id, td.title { grid-column: 1 / -1; }
+    td.id.nodoc, td.title:empty { display: none; }
+    td.title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+      color: var(--text-secondary); font-size: .875rem; }
+    td.show { grid-column: 2; grid-row: 1 / span 2; width: auto; }
+    td.show .btn { min-height: 2.25rem; padding: 0 .7rem; }
+    tr.selected { background: var(--hover); box-shadow: inset 4px 0 0 var(--ink); }
+    tr.selected td { background: none; }
+    tr.selected td:first-child { box-shadow: none; }
+  }
+  footer { color: var(--text-secondary); font-size: .875rem; padding-bottom: 2rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#chart-title">Skip to the timeline</a>
+<a class="skip" href="#table-title">Skip to the table</a>
+<header class="hero">
+  <div class="wrap">
+    <h1>EU law timeline</h1>
+    <p class="sub"><span id="intro">The life of an EU act: where it came from, from when it applies, which version of its text
+      is valid, and what changed it.</span> <span id="checked"></span></p>
+  </div>
+</header>
+<main class="wrap">
+  <noscript><p class="card">This page draws its timeline with JavaScript, which is switched off in this browser.</p></noscript>
+  <div class="layout">
+    <section class="card" aria-labelledby="chart-title">
+      <div class="bar">
+        <h2 id="chart-title" tabindex="-1">Timeline</h2>
+        <div class="pick"><label for="act">Act</label><select id="act"></select></div>
+        <!-- off: the timeline starts with the year in which the act was adopted -->
+        <label class="pill"><input type="checkbox" id="stage" checked>Proposal stage</label>
+
+      </div>
+      <p class="sr-only">The timeline shows one act at a time, chosen in the list "Act". It has four rows (on a narrow screen
+        four columns, with time running down the page): the act's life from proposal to adoption, the dates from which it
+        applies, its consolidated versions and the documents that changed it.
+        Every mark is a button that shows its details. The table after the timeline lists the same documents.</p>
+      <div id="scroll"><div id="chart"></div></div>
+      <p class="chartnote" id="undated" hidden></p>
+      <ul class="legend" id="legend"></ul>
+    </section>
+    <section class="card" id="panel" aria-live="polite" aria-labelledby="panel-title"></section>
+  </div>
+  <section class="card" aria-labelledby="table-title">
+    <h2 id="table-title" tabindex="-1">All documents and dates</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Document</th><th scope="col">Title</th><th scope="col">Timeline</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <footer>
+    <p>Source: EU Publications Office (Cellar), metadata only. Dates and links are as Cellar records them; the authentic texts are
+      on EUR-Lex. Consolidated versions are documentation tools with no legal effect.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var DATA = __DATA__;
+  var NS = "http://www.w3.org/2000/svg";
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var ALL_LANGUAGES = 24;
+
+  // Kinds of mark: label, colour, shape, and one sentence on what it means.
+  var KINDS = {
+    proposal: { label: "Proposal", color: "--c-proposal", shape: "triangle",
+      note: "The Commission proposal this act was adopted from. A proposal is not law." },
+    adopted: { label: "Adopted", color: "--ink", shape: "dot",
+      note: "The date the act was signed. It is published in the Official Journal shortly after." },
+    force: { label: "Entry into force", color: "--c-date", shape: "flag",
+      note: "The first date Cellar records, from the act's adoption on, for its entry into force." },
+    early: { label: "Application date before adoption", color: "--c-neutral", shape: "flag",
+      note: "Cellar records this as a date from which the act applies, but it is before the act was adopted. Either the act applies with retroactive effect or the date is an error in Cellar: check the act's final articles on EUR-Lex." },
+    applies: { label: "Application date", color: "--c-date", shape: "flag",
+      note: "A later date from which a further part of the act applies, as Cellar records it. Which provisions start on this date is set out in the act's final articles." },
+    transposition: { label: "Transposition deadline", color: "--c-neutral", shape: "flag",
+      note: "The date by which Member States must have put the directive into national law." },
+    version: { label: "Consolidated version", color: "--c-neutral", shape: "bar",
+      note: "The act's text with its amendments and corrections worked in, valid from this date until the next version. A documentation tool with no legal effect." },
+    amendment: { label: "Amendment", color: "--c-change", shape: "dot",
+      note: "An act that changes the text of this act." },
+    corrigendum: { label: "Corrigendum", color: "--c-change", shape: "hollow",
+      note: "A correction of errors in the published text, often in some languages only." },
+    proposal_amend: { label: "Proposal to amend", color: "--c-proposal", shape: "triangle",
+      note: "A proposal to change this act. It is not law unless and until it is adopted." },
+    implicit_repeal: { label: "Implicit repeal", color: "--c-change", shape: "cross",
+      note: "An act that Cellar records as implicitly repealing this act. That can mean that only some of its provisions ended: the act itself can still be in force. See the overview of the act." },
+    ended: { label: "End of validity", color: "--ink", shape: "cross",
+      note: "The date on which the act ceased to be valid, as Cellar records it." },
+    repeal: { label: "Repeal", color: "--c-change", shape: "cross",
+      note: "An act that repeals this act." }
+  };
+  var ROWS = [
+    { key: "life", label: "Life" },
+    { key: "applies", label: "Applies" },
+    { key: "versions", label: "Versions" },
+    { key: "changes", label: "Changes" }
+  ];
+
+  // ---- small helpers ----
+  function svg(tag, attrs, text) {
+    var node = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function day(iso) { var p = iso.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function nice(iso) { var p = iso.split("-"); return +p[2] + " " + MONTHS[+p[1] - 1] + " " + p[0]; }
+  // Today by the reader's clock, so the page stays right when it is opened after the day the data was checked.
+  // Never before that day: a clock set wrong must not turn known dates back into dates ahead.
+  function isoToday() {
+    var now = new Date(), m = now.getMonth() + 1, d = now.getDate();
+    var iso = now.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d;
+    return iso < DATA.checked_on ? DATA.checked_on : iso;
+  }
+  var TODAY = isoToday();
+  function inForceText(act) { return act.in_force == null ? "in force: not known" : act.in_force ? "in force" : "not in force"; }
+  function languagesOf(list) {
+    if (!list || !list.length) return "unknown";
+    if (list.length === ALL_LANGUAGES) return "all " + ALL_LANGUAGES;
+    if (list.length > 8) return list.length + " of " + ALL_LANGUAGES;
+    return list.join(", ").toUpperCase();
+  }
+
+  // ---- everything on the timeline, as one list ----
+  // doc: the document a mark stands for. Marks with the same doc in different acts are the same document: the details
+  // of one have a link to the other.
+  // undated: documents for which Cellar holds no date. They cannot be drawn; the table lists them at its end.
+  var items = [], byId = {}, undated = [];
+  function add(act, row, kind, date, fields) {
+    var item = { id: "i" + items.length, act: act, row: row, kind: kind, date: date, doc: null };
+    Object.keys(fields || {}).forEach(function (k) { item[k] = fields[k]; });
+    items.push(item); byId[item.id] = item;
+    return item;
+  }
+  function source(d) { return { doc: d.celex, celex: d.celex, title: d.title, titleLanguage: d.title_language, languages: d.languages, url: d.url }; }
+  DATA.acts.forEach(function (a) {
+    function dated(row, kind, d) {
+      if (d.date) add(a, row, kind, d.date, source(d));
+      else { var u = source(d); u.act = a; u.kind = kind; undated.push(u); }
+    }
+    (a.proposal ? [a.proposal] : []).concat(a.later_proposals || []).forEach(function (p) { dated("life", "proposal", p); });
+    if (a.date) add(a, "life", "adopted", a.date, source(a));
+    // The first date is the entry into force, but only a date from the act's adoption on can be one.
+    var inForce = false;
+    a.application_dates.forEach(function (d) {
+      var kind = a.date && d < a.date ? "early" : inForce ? "applies" : "force";
+      if (kind === "force") inForce = true;
+      add(a, "applies", kind, d, { celex: a.celex, url: a.url });
+    });
+    if (a.transposition_date) add(a, "applies", "transposition", a.transposition_date, { celex: a.celex, url: a.url });
+    a.versions.forEach(function (v, i) {
+      var fields = source(v);
+      // a version is valid until the next one; the last one until the act itself ended, if it has
+      var next = a.versions[i + 1], ended = a.end_of_validity && a.end_of_validity > v.date ? a.end_of_validity : null;
+      fields.until = next ? next.date : ended; fields.last = !next; fields.scheduled = v.date > TODAY;
+      add(a, "versions", "version", v.date, fields);
+    });
+    a.changes.forEach(function (c) { dated("changes", c.kind, c); });
+    if (a.end_of_validity) add(a, "life", "ended", a.end_of_validity, { celex: a.celex, url: a.url });
+  });
+  function sameDoc(item) {
+    return item.doc ? items.filter(function (o) { return o !== item && o.doc === item.doc; }) : [];
+  }
+  function describe(item) {
+    return KINDS[item.kind].label + ", " + nice(item.date) + ", " + item.act.short_name + (item.doc ? ", " + item.celex : "");
+  }
+
+  // ---- shapes ----
+  function shape(kind, x, y) {
+    var c = "var(" + kind.color + ")", node;
+    if (kind.shape === "dot") node = svg("circle", { cx: x, cy: y, r: 5.5, fill: c });
+    else if (kind.shape === "hollow") {
+      node = svg("circle", { cx: x, cy: y, r: 4, fill: "var(--surface-1)" });
+      node.style.stroke = c; node.style.strokeWidth = "2.2";
+    } else if (kind.shape === "cross") {
+      node = svg("path", { d: "M" + (x - 4) + " " + (y - 4) + "L" + (x + 4) + " " + (y + 4) + "M" + (x + 4) + " " + (y - 4) + "L" + (x - 4) + " " + (y + 4), fill: "none" });
+      node.style.stroke = c; node.style.strokeWidth = "2.5"; node.style.strokeLinecap = "round";
+    } else if (kind.shape === "triangle") node = svg("path", { d: "M" + x + " " + (y - 6) + "L" + (x + 6) + " " + (y + 5) + "L" + (x - 6) + " " + (y + 5) + "Z", fill: c });
+    else if (kind.shape === "flag") node = svg("path", { d: "M" + x + " " + (y - 6) + "L" + (x + 9) + " " + (y - 1.5) + "L" + x + " " + (y + 3) + "Z", fill: c });
+    else node = svg("rect", { x: x - 6, y: y - 4, width: 12, height: 8, rx: 2, "class": "versionbar" });
+    node.setAttribute("class", (node.getAttribute("class") || "") + " shape");
+    return node;
+  }
+  function swatch(kindKey) {
+    var s = svg("svg", { viewBox: "0 0 18 14", width: 18, height: 14, "aria-hidden": "true", focusable: "false" });
+    s.appendChild(shape(KINDS[kindKey], 8, 7));
+    return s;
+  }
+
+  // One document that is on two timelines, as the example for the help text: an act that is also a change of another.
+  function sharedExample() {
+    var text = "";
+    DATA.acts.forEach(function (a) {
+      DATA.acts.forEach(function (b) {
+        b.changes.forEach(function (c) {
+          if (!text && c.celex === a.celex && c.date)
+            text = ": the " + a.short_name + " is an act of its own and also the " + KINDS[c.kind].label.toLowerCase() + " of the " + b.short_name;
+        });
+      });
+    });
+    return text;
+  }
+
+  // ---- state ----
+  // act: the CELEX number of the one act on the page.
+  // order: which end of the axis is on top where time runs down the page (narrow screens).
+  var state = { act: DATA.acts[0].celex, range: "all", order: "newest", selected: null, selectedAct: null };
+  var marks = {};
+  function actOf(celex) { return DATA.acts.filter(function (a) { return a.celex === celex; })[0]; }
+  function shownAct() { return actOf(state.act); }
+
+  // ---- timeline ----
+  function draw() {
+    var host = document.getElementById("chart"), scroller = document.getElementById("scroll");
+    // A redraw must not move the reader: remember the sideways scroll position and the mark that has the keyboard focus.
+    var scrolled = scroller.scrollLeft, active = document.activeElement;
+    var focusKey = active && host.contains(active) ? active.getAttribute("data-key") : null;
+    draw.width = scroller.clientWidth;
+    var width = Math.max(820, draw.width);
+    host.textContent = ""; marks = {};
+    var act = shownAct(), own = items.filter(function (i) { return i.act === act; });
+    // Without the proposal stage the timeline starts with the year in which the act was adopted.
+    var recent = (act.date || TODAY).slice(0, 4);
+    var left = 76, right = 22, top = 46, headH = 34, rowH = 46, gap = 16, laneH = 14;
+
+    // From the first of January of the first year shown to the first of January after the last date shown.
+    var first = state.range === "recent" ? recent + "-01-01" :
+      own.reduce(function (m, i) { return i.date < m ? i.date : m; }, TODAY).slice(0, 4) + "-01-01";
+    var lastDate = own.reduce(function (m, i) { return i.date > m ? i.date : m; }, TODAY);
+    var t0 = day(first), t1 = Date.UTC(+lastDate.slice(0, 4) + 1, 0, 1);
+    function x(iso) { return left + (day(iso) - t0) / (t1 - t0) * (width - left - right); }
+    function shown(iso) { return day(iso) >= t0 && day(iso) <= t1; }
+    function finish(root, where) {
+      host.appendChild(root);
+      draw.where = where;
+      showSelection();
+      scroller.scrollLeft = scrolled;
+      if (focusKey) Array.prototype.forEach.call(host.querySelectorAll("[data-key]"), function (node) {
+        if (node.getAttribute("data-key") === focusKey) node.focus({ preventScroll: true });
+      });
+    }
+    // A narrow screen has too little width for the years: there time runs down the page instead.
+    if (draw.width < NARROW) { drawDown(act, own, t0, t1, shown, draw.width, finish); return; }
+
+    // Where everything goes, worked out before anything is drawn: a row with many marks close in time grows,
+    // so that no mark is drawn outside its row.
+    var nextY = top;
+    var bands = [act].map(function (a) {
+      var band = { act: a, y: nextY, rows: [] }, rowTop = nextY + headH;
+      ROWS.forEach(function (row) {
+        var list = items.filter(function (i) { return i.act === a && i.row === row.key; })
+          .sort(function (p, q) { return day(p.date) - day(q.date); });
+        var visible = list.filter(function (i) { return shown(i.date) || (i.kind === "version" && day(i.date) < t0); });
+        // Marks close in time move to a neighbouring lane (middle, up, down, further up, ...) so none hides another.
+        var lastX = [], lanes = 0;
+        var placed = visible.map(function (i) {
+          var px = x(i.date), lane = 0;
+          if (row.key === "versions") return { item: i, px: px, offset: 0 };
+          // A date flag carries its date as text: after the flag, or before it where the drawing ends.
+          var flip = row.key === "applies" && px + 82 > width;
+          var start = flip ? px - 74 : px - 7, end = row.key === "applies" ? (flip ? px + 12 : px + 80) : px + 8;
+          while (lane < lastX.length && start < lastX[lane]) lane++;
+          lastX[lane] = end;
+          lanes = Math.max(lanes, lane);
+          return { item: i, px: px, flip: flip, offset: (lane % 2 ? -1 : 1) * Math.ceil(lane / 2) * laneH };
+        });
+        // Three lanes fit a row of the usual height; each further pair of lanes makes the row two lanes higher.
+        var h = rowH + 2 * laneH * Math.max(0, Math.ceil(lanes / 2) - 1);
+        band.rows.push({ row: row, list: list, visible: visible, placed: placed, mid: rowTop + h / 2 });
+        rowTop += h;
+      });
+      band.h = rowTop - band.y;
+      nextY = rowTop + gap;
+      return band;
+    });
+    var height = nextY + 6;
+    var root = svg("svg", { viewBox: "0 0 " + width + " " + height, width: width, height: height, role: "group", "aria-labelledby": "chart-title" });
+    var back = svg("g", { "aria-hidden": "true" }), front = svg("g");
+    root.appendChild(back); root.appendChild(front);
+
+    // bands first, so the year lines lie over them
+    bands.forEach(function (band) {
+      back.appendChild(svg("rect", { x: 0, y: band.y, width: width, height: band.h, rx: 10, "class": "band" }));
+    });
+    // A year gets its label where there is room for one: every year, or every second, fifth or tenth on a long axis.
+    var perYear = (width - left - right) / ((t1 - t0) / (365.25 * 864e5));
+    var step = [1, 2, 5, 10].filter(function (n) { return n * perYear >= 44; })[0] || 20;
+    for (var year = new Date(t0).getUTCFullYear(); Date.UTC(year, 0, 1) <= t1; year++) {
+      var gx = left + (Date.UTC(year, 0, 1) - t0) / (t1 - t0) * (width - left - right), labelled = year % step === 0;
+      // the line of a year without a label starts under the labels, so it never runs through one
+      if (labelled || perYear >= 14) back.appendChild(svg("line", { x1: gx, x2: gx, y1: labelled ? 4 : 22, y2: height - 6, "class": "grid" }));
+      if (labelled && Date.UTC(year, 0, 1) < t1) back.appendChild(svg("text", { x: gx + 5, y: 16, "class": "tick" }, String(year)));
+    }
+    var tx = x(TODAY);
+    back.appendChild(svg("line", { x1: tx, x2: tx, y1: top - 6, y2: height - 6, "class": "todayline" }));
+    // on its own line under the years, so it never lies over a year
+    back.appendChild(svg("text", { x: tx, y: 34, "class": "today", "text-anchor": "middle" }, "Today"));
+
+    var where = {};   // id -> where its mark is, for the rings
+    bands.forEach(function (band) {
+      var a = band.act, y0 = band.y, bandH = band.h;
+      var head = svg("g", { "class": "actname", role: "button", tabindex: "0", "data-key": "act " + a.celex, "aria-label": a.short_name + ": overview of the act" });
+      var name = svg("text", { x: 12, y: y0 + 22 }, a.short_name);
+      name.appendChild(svg("tspan", { "class": "badge", dx: 10 },
+        a.type + " " + a.celex + " · " + inForceText(a)));
+      head.appendChild(name);
+      head.addEventListener("click", function () { selectAct(a); });
+      head.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectAct(a); } });
+      front.appendChild(head);
+
+      band.rows.forEach(function (cell) {
+        var row = cell.row, mid = cell.mid, list = cell.list, visible = cell.visible, placed = cell.placed;
+        back.appendChild(svg("line", { x1: left - 6, x2: width - right + 8, y1: mid, y2: mid, "class": "rowline" }));
+        back.appendChild(svg("text", { x: 12, y: mid + 4, "class": "row" }, row.label));
+        if (!list.length) back.appendChild(svg("text", { x: left + 6, y: mid - 6, "class": "none" }, "none"));
+
+        if (row.key === "life") {
+          // the legislative procedure: a dashed line from the proposal to the adoption
+          var from = list.filter(function (i) { return i.kind === "proposal"; })[0], to = list.filter(function (i) { return i.kind === "adopted"; })[0];
+          if (from && to && day(to.date) >= t0)
+            back.appendChild(svg("line", { x1: Math.max(left - 6, x(from.date)), x2: x(to.date), y1: mid, y2: mid, "class": "procedure" }));
+        }
+        if (row.key === "applies") {
+          // each date is a line down the rest of the band; a date still ahead is dashed
+          visible.forEach(function (i) {
+            var cls = i.kind === "transposition" || i.kind === "early" ? "deadline" : "applyline" + (i.date > TODAY ? " future" : "");
+            back.appendChild(svg("line", { x1: x(i.date), x2: x(i.date), y1: mid - 6, y2: y0 + bandH - 8, "class": cls }));
+          });
+        }
+
+        placed.forEach(function (m) {
+          var i = m.item, kind = KINDS[i.kind], py = mid + m.offset;
+          var g = svg("g", { "class": "mark" + (i.kind === "version" ? " version" : ""), role: "button", tabindex: "0", "data-key": i.id, "aria-label": describe(i) + ". Shows its details." });
+          g.appendChild(svg("title", {}, describe(i)));
+          if (i.kind === "version") {
+            var x1 = Math.max(left - 6, m.px), x2 = (i.until && shown(i.until) ? x(i.until) : width - right + 8) - 3;
+            if (i.until && day(i.until) < t0) return;   // ended before the range shown
+            var bar = svg("rect", { x: x1, y: mid - 9, width: Math.max(6, x2 - x1), height: 18, rx: 4, "class": "versionbar shape" + (i.scheduled ? " scheduled" : "") });
+            g.appendChild(bar);
+            if (x2 - x1 > 150) g.appendChild(svg("text", { x: x1 + 8, y: mid + 4, "class": "flag" }, "Text as of " + nice(i.date)));
+            where[i.id] = { x: Math.min(x1 + 12, (x1 + x2) / 2), y: mid, bar: true };
+          } else {
+            // The click area is as big as the neighbours allow (at most 26 by 26) and never overlaps one of theirs.
+            var hx = 13, hy = 13;
+            placed.forEach(function (o) {
+              var dy = Math.abs(o.offset - m.offset);
+              if (o !== m && dy > 0 && Math.abs(o.px - m.px) < 26) hy = Math.min(hy, dy / 2);
+            });
+            placed.forEach(function (o) {
+              if (o !== m && Math.abs(o.offset - m.offset) < 2 * hy) hx = Math.min(hx, Math.abs(o.px - m.px) / 2);
+            });
+            g.appendChild(svg("rect", { x: m.px - hx, y: py - hy, width: 2 * hx, height: 2 * hy, "class": "hit" }));
+            g.appendChild(shape(kind, m.px, py));
+            if (row.key === "applies") g.appendChild(m.flip ?
+              svg("text", { x: m.px - 5, y: py + 3, "class": "flag", "text-anchor": "end" }, nice(i.date)) :
+              svg("text", { x: m.px + 12, y: py + 3, "class": "flag" }, nice(i.date)));
+            where[i.id] = { x: m.px, y: py };
+          }
+          g.addEventListener("click", function () { select(i); });
+          g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(i); } });
+          marks[i.id] = g;
+          front.appendChild(g);
+        });
+      });
+    });
+
+    finish(root, where);
+  }
+
+  // ---- timeline on a narrow screen: time runs down the page and the four rows are four columns ----
+  var NARROW = 560;   // width of the drawing's box in px below which the timeline runs down the page
+  function wrapName(name, most) {
+    var lines = [""];
+    name.split(" ").forEach(function (word) {
+      var last = lines.length - 1;
+      if (lines[last] && (lines[last] + " " + word).length > most) lines.push(word);
+      else lines[last] += (lines[last] ? " " : "") + word;
+    });
+    return lines;
+  }
+  function drawDown(act, own, t0, t1, shown, avail, finish) {
+    var gutter = 36, laneW = 14, flagH = 16;
+    // Life and Versions need little width, a date flag with its text a fixed one; Changes takes the rest.
+    var colW = { life: 34, applies: 92, versions: 56 }, colX = {}, nextX = gutter;
+    colW.changes = Math.max(48, avail - gutter - 6 - colW.life - colW.applies - colW.versions);
+    ROWS.forEach(function (row) { colX[row.key] = nextX; nextX += colW[row.key]; });
+    function lineX(key) { return colX[key] + (key === "versions" ? colW.versions / 2 : key === "applies" ? 8 : 12); }
+    var years = (t1 - t0) / (365.25 * 864e5);
+    var nameLines = wrapName(act.short_name, Math.floor((avail - 20 - 44) / 8.8));   // 44: the order button beside the name
+    var headH = 10 + nameLines.length * 20 + 20, axisTop = headH + 34;
+    var lists = {};
+    ROWS.forEach(function (row) {
+      lists[row.key] = own.filter(function (i) { return i.row === row.key; }).sort(function (p, q) { return day(p.date) - day(q.date); });
+    });
+
+    // Where every mark goes at a given scale, and whether all of them fit in their columns.
+    var newestOnTop = state.order === "newest";
+    function place(perYear) {
+      var plan = { len: years * perYear, fits: true, cols: {}, lanes: {} };
+      plan.at = function (time) { return axisTop + (newestOnTop ? t1 - time : time - t0) / (t1 - t0) * plan.len; };
+      plan.y = function (iso) { return plan.at(day(iso)); };
+      ROWS.forEach(function (row) {
+        var visible = lists[row.key].filter(function (i) { return shown(i.date) || (i.kind === "version" && day(i.date) < t0); });
+        if (newestOnTop) visible.reverse();   // from the top of the drawing down, whichever end is on top
+        var lastY = [], lanes = 0, above = -Infinity;
+        plan.cols[row.key] = visible.map(function (i) {
+          var py = plan.y(i.date), lane = 0;
+          if (row.key === "versions") return { item: i, x: lineX("versions"), y: py };
+          if (row.key === "applies") {
+            // A date flag carries its date as text and takes the width of the column: one too close to the flag
+            // above it moves down, by one flag at most.
+            var at = Math.max(py, above + flagH);
+            if (at - py > flagH) plan.fits = false;
+            above = at;
+            return { item: i, x: lineX("applies"), y: at, trueY: py };
+          }
+          // Marks close in time move to the next lane to the right, so none hides another.
+          while (lane < lastY.length && py - 7 < lastY[lane]) lane++;
+          lastY[lane] = py + 8;
+          lanes = Math.max(lanes, lane);
+          return { item: i, x: lineX(row.key) + lane * laneW, y: py };
+        });
+        plan.lanes[row.key] = lanes;
+        if ((row.key === "life" || row.key === "changes") && 12 + lanes * laneW + 8 > colW[row.key]) plan.fits = false;
+      });
+      return plan;
+    }
+    // The scale: the whole axis in about 2,400 px, between 56 and 110 px a year. Where marks then do not fit beside
+    // each other in their column the axis gets longer, up to 300 px a year: scrolling down costs nothing on a phone.
+    var perYear = Math.max(56, Math.min(110, 2400 / years)), plan = place(perYear);
+    while (!plan.fits && perYear < 300) { perYear = Math.min(300, perYear * 1.25); plan = place(perYear); }
+    var y = plan.y;
+    // Still too many lanes at the longest axis: the drawing gets wider than its box and scrolls sideways.
+    var width = Math.max(avail, colX.changes + 12 + plan.lanes.changes * laneW + 10);
+    var height = Math.ceil(axisTop + plan.len + 16);
+
+    var root = svg("svg", { viewBox: "0 0 " + width + " " + height, width: width, height: height, role: "group", "aria-labelledby": "chart-title" });
+    var back = svg("g", { "aria-hidden": "true" }), front = svg("g");
+    root.appendChild(back); root.appendChild(front);
+    back.appendChild(svg("rect", { x: 0, y: 0, width: width, height: height, rx: 10, "class": "band" }));
+    for (var year = new Date(t0).getUTCFullYear(); Date.UTC(year, 0, 1) <= t1; year++) {
+      var gy = plan.at(Date.UTC(year, 0, 1));
+      back.appendChild(svg("line", { x1: 4, x2: width - 4, y1: gy, y2: gy, "class": "grid" }));
+      // the label stands at the top of its year: under the line of 1 January, or with today on top under the line of
+      // the 1 January after it
+      if (Date.UTC(year, 0, 1) < t1) back.appendChild(svg("text", { x: 6, y: (newestOnTop ? plan.at(Date.UTC(year + 1, 0, 1)) : gy) + 14, "class": "tick" }, String(year)));
+    }
+    ROWS.forEach(function (row) {
+      back.appendChild(svg("text", { x: colX[row.key] + 4, y: headH + 16, "class": "row" }, row.label));
+      back.appendChild(svg("line", { x1: lineX(row.key), x2: lineX(row.key), y1: axisTop - 6, y2: height - 8, "class": "rowline" }));
+      if (!lists[row.key].length) back.appendChild(svg("text", { x: colX[row.key] + 4, y: axisTop + 12, "class": "none" }, "none"));
+    });
+    var ty = y(TODAY);
+    // it starts to the right of the year labels, so it never runs through one
+    back.appendChild(svg("line", { x1: gutter + 4, x2: width - 4, y1: ty, y2: ty, "class": "todayline" }));
+    back.appendChild(svg("text", { x: width - 8, y: ty - 5, "class": "today halo", "text-anchor": "end" }, "Today"));
+
+    var head = svg("g", { "class": "actname", role: "button", tabindex: "0", "data-key": "act " + act.celex, "aria-label": act.short_name + ": overview of the act" });
+    var name = svg("text", { x: 10, y: 6 });
+    nameLines.forEach(function (text) { name.appendChild(svg("tspan", { x: 10, dy: 20 }, text)); });
+    head.appendChild(name);
+    head.appendChild(svg("text", { x: 10, y: 6 + nameLines.length * 20 + 18, "class": "badge" }, act.type + " " + act.celex + " · " + inForceText(act)));
+    head.addEventListener("click", function () { selectAct(act); });
+    head.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectAct(act); } });
+    front.appendChild(head);
+
+    // The order button, beside the act's name: an arrow in the direction in which time runs, which turns the axis round.
+    var turn = svg("g", { "class": "orderbtn", role: "button", tabindex: "0", "data-key": "order",
+      "aria-label": (newestOnTop ? "Today is on top, time runs up the page." : "The oldest date is on top, time runs down the page.") + " Turns the timeline round." });
+    turn.appendChild(svg("title", {}, newestOnTop ? "Today on top. Turn round: oldest on top" : "Oldest on top. Turn round: today on top"));
+    var bx = width - 26, by = 26, tip = newestOnTop ? -1 : 1;
+    turn.appendChild(svg("rect", { x: bx - 22, y: by - 22, width: 44, height: 44, "class": "hit" }));
+    turn.appendChild(svg("rect", { x: bx - 16, y: by - 16, width: 32, height: 32, rx: 9, "class": "face" }));
+    turn.appendChild(svg("path", { d: "M" + bx + " " + (by - 9 * tip) + "L" + bx + " " + (by + 9 * tip) +
+      "M" + (bx - 6) + " " + (by + 3 * tip) + "L" + bx + " " + (by + 9 * tip) + "L" + (bx + 6) + " " + (by + 3 * tip) }));
+    function turnRound() { state.order = newestOnTop ? "oldest" : "newest"; draw(); }
+    turn.addEventListener("click", turnRound);
+    turn.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); turnRound(); } });
+    front.appendChild(turn);
+
+    var axisStart = axisTop - 6, axisEnd = height - 8;
+    function within(py) { return Math.max(axisStart, Math.min(axisEnd, py)); }
+    // the legislative procedure: a dashed line from the proposal to the adoption
+    var from = lists.life.filter(function (i) { return i.kind === "proposal"; })[0], to = lists.life.filter(function (i) { return i.kind === "adopted"; })[0];
+    if (from && to && day(to.date) >= t0)
+      back.appendChild(svg("line", { x1: lineX("life"), x2: lineX("life"), y1: within(y(from.date)), y2: y(to.date), "class": "procedure" }));
+    // each date from which the act applies is a line across the columns to its right, starting after the date's text;
+    // a date still ahead is dashed
+    plan.cols.applies.forEach(function (m) {
+      var cls = m.item.kind === "transposition" || m.item.kind === "early" ? "deadline" : "applyline" + (m.item.date > TODAY ? " future" : "");
+      back.appendChild(svg("line", { x1: colX.versions, x2: width - 6, y1: m.trueY, y2: m.trueY, "class": cls }));
+    });
+
+    var where = {};
+    ROWS.forEach(function (row) {
+      var placed = plan.cols[row.key];
+      placed.forEach(function (m) {
+        var i = m.item;
+        var g = svg("g", { "class": "mark" + (i.kind === "version" ? " version" : ""), role: "button", tabindex: "0", "data-key": i.id, "aria-label": describe(i) + ". Shows its details." });
+        g.appendChild(svg("title", {}, describe(i)));
+        if (i.kind === "version") {
+          if (i.until && day(i.until) < t0) return;   // ended before the range shown
+          // from the version's date to the next version's, with a small gap before that one; to the end of the axis if it is the last
+          var begin = within(m.y), end = i.until && shown(i.until) ? y(i.until) + (newestOnTop ? 3 : -3) : newestOnTop ? axisStart : axisEnd;
+          var y1 = Math.min(begin, end), y2 = Math.max(Math.max(begin, end), y1 + 6);
+          g.appendChild(svg("rect", { x: m.x - 9, y: y1, width: 18, height: y2 - y1, rx: 4, "class": "versionbar shape" + (i.scheduled ? " scheduled" : "") }));
+          // the ring of a selected version sits near the bar's beginning
+          where[i.id] = { x: m.x, y: newestOnTop ? Math.max(y2 - 12, (y1 + y2) / 2) : Math.min(y1 + 12, (y1 + y2) / 2), bar: true };
+        } else if (row.key === "applies") {
+          g.appendChild(svg("rect", { x: m.x - 8, y: m.y - flagH / 2, width: colW.applies - 2, height: flagH, "class": "hit" }));
+          g.appendChild(shape(KINDS[i.kind], m.x, m.y));
+          g.appendChild(svg("text", { x: m.x + 12, y: m.y + 3, "class": "flag" }, nice(i.date)));
+          where[i.id] = { x: m.x, y: m.y };
+        } else {
+          // The click area is as big as the neighbours allow (at most 26 by 26) and never overlaps one of theirs.
+          var hx = 13, hy = 13;
+          placed.forEach(function (o) {
+            if (o === m) return;
+            if (o.x === m.x) hy = Math.min(hy, Math.abs(o.y - m.y) / 2);
+            else if (Math.abs(o.y - m.y) < 26) hx = Math.min(hx, Math.abs(o.x - m.x) / 2);
+          });
+          g.appendChild(svg("rect", { x: m.x - hx, y: m.y - hy, width: 2 * hx, height: 2 * hy, "class": "hit" }));
+          g.appendChild(shape(KINDS[i.kind], m.x, m.y));
+          where[i.id] = { x: m.x, y: m.y };
+        }
+        g.addEventListener("click", function () { select(i); });
+        g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(i); } });
+        marks[i.id] = g;
+        front.appendChild(g);
+      });
+    });
+    finish(root, where);
+  }
+
+  // ---- selection ----
+  function showSelection() {
+    var root = document.querySelector("#chart svg");
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll(".ring"), function (n) { n.parentNode.removeChild(n); });
+    Object.keys(marks).forEach(function (id) { marks[id].classList.remove("selected", "same"); });
+    var item = state.selected && byId[state.selected];
+    Array.prototype.forEach.call(document.querySelectorAll("#rows tr"), function (tr) {
+      tr.classList.toggle("selected", !!item && tr.getAttribute("data-id") === item.id);
+    });
+    if (!item) return;
+    [item].concat(sameDoc(item)).forEach(function (o) {
+      var mark = marks[o.id], at = draw.where[o.id];
+      if (!mark) return;
+      mark.classList.add(o === item ? "selected" : "same");
+      if (!at.bar) mark.insertBefore(svg("circle", { cx: at.x, cy: at.y, r: o === item ? 14 : 11, "class": "ring" + (o === item ? "" : " same") }), mark.querySelector(".shape"));
+    });
+  }
+  function select(item) {
+    state.selected = item.id; state.selectedAct = null;
+    showSelection(); drawPanel(); clearOfSheet(marks[item.id]);
+  }
+  function selectAct(act) {
+    state.selected = null; state.selectedAct = act.celex;
+    showSelection(); drawPanel();
+  }
+  function deselect() {
+    if (!state.selected && !state.selectedAct) return;
+    var mark = state.selected && marks[state.selected];
+    state.selected = null; state.selectedAct = null;
+    showSelection(); drawPanel();
+    if (mark) mark.focus({ preventScroll: true });   // the Close button is gone: back to the mark it was about
+  }
+  // The details as a sheet over the bottom of the screen must not hide the mark they are about.
+  function clearOfSheet(mark) {
+    var panel = document.getElementById("panel");
+    if (!mark || getComputedStyle(panel).position !== "fixed") return;
+    var over = mark.getBoundingClientRect().bottom + 24 - (window.innerHeight - panel.offsetHeight);
+    if (over > 0) window.scrollBy(0, over);
+  }
+  // Put another act on the page. The address keeps the choice, so a link or a reload opens the same act.
+  function showAct(celex) {
+    if (!actOf(celex)) return;
+    state.act = celex; state.selected = null; state.selectedAct = null;
+    document.getElementById("act").value = celex;
+    try { history.replaceState(null, "", "#act=" + encodeURIComponent(celex)); } catch (e) { location.hash = "act=" + encodeURIComponent(celex); }
+    drawTexts(); draw(); drawTable(); drawPanel();
+  }
+  function actInAddress() {
+    var found = /[#&]act=([^&]+)/.exec(location.hash), celex = null;
+    // an address cut off in the middle of an escape ("%2") cannot be decoded: it then names no act
+    try { celex = found && decodeURIComponent(found[1]); } catch (e) { celex = null; }
+    return celex && actOf(celex) ? celex : null;
+  }
+  function goTo(item) {
+    if (item.act !== shownAct()) showAct(item.act.celex);   // the mark is on another act's timeline
+    select(item);
+    var mark = marks[item.id];
+    if (!mark) {   // outside the range shown: widen the range
+      state.range = "all";
+      document.getElementById("stage").checked = true;
+      draw(); mark = marks[item.id];
+    }
+    if (mark) { mark.scrollIntoView({ block: "center", inline: "center" }); mark.focus({ preventScroll: true }); clearOfSheet(mark); }
+  }
+
+  // ---- details panel ----
+  function eurlex(url, text) {
+    var a = el("a", { "class": "btn", href: url, target: "_blank", rel: "noopener" }, text || "Open on EUR-Lex");
+    a.appendChild(el("span", { "class": "sr-only" }, " (new tab)"));
+    return a;
+  }
+  function docLine(d) {
+    var li = el("li"), a = el("a", { href: d.url, target: "_blank", rel: "noopener" }, d.celex);
+    a.appendChild(el("span", { "class": "sr-only" }, " (new tab)"));
+    li.appendChild(a);
+    if (d.title) li.appendChild(document.createTextNode(": " + (d.title.length > 150 ? d.title.slice(0, 147) + "…" : d.title)));
+    return li;
+  }
+  function pair(dl, term, value) { if (value) { dl.appendChild(el("dt", {}, term)); dl.appendChild(el("dd", {}, value)); } }
+  function drawPanel() {
+    var panel = document.getElementById("panel"), item = state.selected && byId[state.selected];
+    var act = state.selectedAct && actOf(state.selectedAct);
+    panel.textContent = "";
+    panel.classList.toggle("sheet", !!(item || act));
+    if (item || act) {
+      var close = el("button", { type: "button", "class": "btn close" }, "Close");
+      close.appendChild(el("span", { "class": "sr-only" }, " the details"));
+      close.addEventListener("click", deselect);
+      panel.appendChild(close);
+    }
+    if (item) {
+      var h = el("h2", { id: "panel-title" });
+      h.appendChild(swatch(item.kind)); h.appendChild(document.createTextNode(KINDS[item.kind].label + " · " + nice(item.date)));
+      panel.appendChild(h);
+      panel.appendChild(el("p", { "class": "meta" }, (item.doc ? item.celex + " · " : "") + "for " + item.act.short_name));
+      if (item.kind === "version") panel.appendChild(el("p", { "class": "meta" },
+        (item.scheduled ? "Scheduled: valid from " : "Valid from ") + nice(item.date) + (item.until ? " until " + nice(item.until) + (item.last ? ", when the act ended" : "") : ", the latest version")));
+      if (item.doc) panel.appendChild(el("p", { "class": "meta" }, "Languages: " + languagesOf(item.languages)));
+      if (item.kind === "adopted" && item.act.published) panel.appendChild(el("p", { "class": "meta" }, "Published in the Official Journal on " + nice(item.act.published)));
+      if (item.title) panel.appendChild(el("p", { "class": "title", lang: item.titleLanguage }, item.title));
+      else if (item.doc) panel.appendChild(el("p", { "class": "title" }, "Cellar holds no title for this document."));
+      panel.appendChild(el("p", { "class": "note" }, KINDS[item.kind].note + (item.date > TODAY ? " This date is still ahead." : "")));
+      var others = sameDoc(item);
+      if (others.length) {
+        panel.appendChild(el("h3", {}, "The same document on another timeline"));
+        var ul = el("ul");
+        others.forEach(function (o) {
+          var li = el("li"), b = el("button", { type: "button", "class": "linklike" }, KINDS[o.kind].label + " for " + o.act.short_name);
+          b.addEventListener("click", function () { goTo(o); });
+          li.appendChild(b); ul.appendChild(li);
+        });
+        panel.appendChild(ul);
+      }
+      var actions = el("div", { "class": "actions" });
+      actions.appendChild(eurlex(item.url, item.doc ? "Open on EUR-Lex" : "Open the act on EUR-Lex"));
+      var about = el("button", { type: "button", "class": "btn" }, "About " + item.act.short_name);
+      about.addEventListener("click", function () {
+        selectAct(item.act);
+        // this button is gone with the old panel: put the focus on the new panel's heading, not at the top of the page
+        var heading = document.getElementById("panel-title");
+        heading.setAttribute("tabindex", "-1"); heading.focus();
+      });
+      actions.appendChild(about);
+      panel.appendChild(actions);
+      return;
+    }
+    if (act) {
+      panel.appendChild(el("h2", { id: "panel-title" }, act.short_name));
+      panel.appendChild(el("p", { "class": "meta" }, act.type + " · " + act.celex + " · " + inForceText(act)));
+      panel.appendChild(el("p", { "class": "title", lang: act.title_language }, act.title));
+      var dl = el("dl");
+      pair(dl, "Proposed", act.proposal && act.proposal.date && nice(act.proposal.date));
+      pair(dl, "Adopted", act.date && nice(act.date));
+      pair(dl, "Published", act.published && nice(act.published));
+      pair(dl, "Applies from", act.application_dates.map(nice).join(", "));
+      pair(dl, "Transposition by", act.transposition_date && nice(act.transposition_date));
+      pair(dl, "Other deadlines", act.deadlines.filter(function (d) { return d !== act.transposition_date; }).map(nice).join(", "));
+      pair(dl, "End of validity", act.end_of_validity && nice(act.end_of_validity));
+      pair(dl, "Languages", languagesOf(act.languages));
+      panel.appendChild(dl);
+      if (act.deadlines.length) panel.appendChild(el("p", { "class": "note" },
+        "Deadlines are dates the act sets for something to be done, as Cellar lists them, without saying for what. They are not drawn on the timeline."));
+      [["It amends", act.amends], ["It repeals", act.repeals]].forEach(function (part) {
+        if (!part[1].length) return;
+        panel.appendChild(el("h3", {}, part[0] + " (" + part[1].length + ")"));
+        var list = el("ul");
+        part[1].forEach(function (d) { list.appendChild(docLine(d)); });
+        panel.appendChild(list);
+      });
+      var actActions = el("div", { "class": "actions" });
+      actActions.appendChild(eurlex(act.url));
+      panel.appendChild(actActions);
+      return;
+    }
+    panel.appendChild(el("h2", { id: "panel-title" }, "Details"));
+    panel.appendChild(el("p", { "class": "note" }, "Select a mark on the timeline to see what it is and to open the document on EUR-Lex. Select an act's name for an overview of the act."));
+    panel.appendChild(el("p", { "class": "note" }, "A document can be on the timeline of two acts" + sharedExample() + ". Its details then have a link to the other timeline."));
+  }
+
+  // ---- table ----
+  function drawTable() {
+    var body = document.getElementById("rows");
+    body.textContent = "";
+    function line(i, dateText, last) {
+      var tr = el("tr", i.id ? { "data-id": i.id } : {});
+      tr.appendChild(el("td", { "class": "date" }, dateText));
+      var kind = el("td", { "class": "kind" }), span = el("span");
+      span.appendChild(swatch(i.kind)); span.appendChild(document.createTextNode(KINDS[i.kind].label));
+      kind.appendChild(span); tr.appendChild(kind);
+      var id = el("td", { "class": i.doc ? "id" : "id nodoc" });
+      if (i.doc) {
+        var a = el("a", { href: i.url, target: "_blank", rel: "noopener" }, i.celex);
+        a.appendChild(el("span", { "class": "sr-only" }, " (new tab)"));
+        id.appendChild(a);
+      } else id.textContent = "–";
+      tr.appendChild(id);
+      tr.appendChild(el("td", i.title ? { "class": "title", lang: i.titleLanguage } : { "class": "title" }, i.title || (i.doc ? "No title in Cellar · languages: " + languagesOf(i.languages) : "")));
+      last.setAttribute("class", "show");
+      tr.appendChild(last);
+      body.appendChild(tr);
+    }
+    var act = shownAct();
+    items.filter(function (i) { return i.act === act; }).sort(function (p, q) { return day(p.date) - day(q.date); }).forEach(function (i) {
+      var show = el("td"), b = el("button", { type: "button", "class": "btn" }, "Show");
+      b.appendChild(el("span", { "class": "sr-only" }, " " + describe(i) + " on the timeline"));
+      b.addEventListener("click", function () { goTo(i); });
+      show.appendChild(b);
+      line(i, nice(i.date), show);
+    });
+    undated.forEach(function (u) { if (u.act === act) line(u, "no date", el("td", {}, "Not drawn")); });
+  }
+
+  // ---- legend ----
+  function drawLegend() {
+    var list = document.getElementById("legend");
+    [["proposal", "Proposal"], ["adopted", "Adopted"], ["force", "Applies from (dashed line: still ahead)"], ["transposition", "Transposition deadline"],
+      ["version", "Consolidated version"], ["amendment", "Amendment"], ["corrigendum", "Corrigendum"], ["repeal", "Repeal, also implicit"]]
+      // only where an act on the list has ended
+      .concat(DATA.acts.some(function (a) { return a.end_of_validity; }) ? [["ended", "End of validity"]] : []).forEach(function (entry) {
+      var li = el("li");
+      li.appendChild(swatch(entry[0])); li.appendChild(document.createTextNode(entry[1]));
+      list.appendChild(li);
+    });
+  }
+
+  // ---- start ----
+  // The texts that name the act shown.
+  function drawTexts() {
+    var act = shownAct(), missing = undated.filter(function (u) { return u.act === act; }).length;
+    document.title = "EU law timeline: " + act.short_name;
+    document.getElementById("intro").textContent = act.short_name +
+      ": where it came from, from when it applies, which version of its text is valid, and what changed it.";
+    var note = document.getElementById("undated");
+    note.textContent = missing === 1 ?
+      "1 document has no date in Cellar and is not drawn. It is at the end of the table." :
+      missing + " documents have no date in Cellar and are not drawn. They are at the end of the table.";
+    note.hidden = !missing;
+  }
+  // The list of acts, under a heading for each priority where the data has priorities.
+  (function () {
+    var list = document.getElementById("act"), groups = {};
+    DATA.acts.forEach(function (a) {
+      var into = list;
+      if (a.priority) {
+        into = groups[a.priority];
+        if (!into) { into = groups[a.priority] = el("optgroup", { label: "Priority " + a.priority }); list.appendChild(into); }
+      }
+      into.appendChild(el("option", { value: a.celex }, a.short_name));
+    });
+    list.addEventListener("change", function () { showAct(list.value); });
+    state.act = actInAddress() || state.act;
+    list.value = state.act;
+  })();
+  // A skip link moves the focus itself: followed as a link it would put its own target in the address, in the place
+  // of the act shown.
+  Array.prototype.forEach.call(document.querySelectorAll("a.skip"), function (link) {
+    link.addEventListener("click", function (ev) {
+      var target = document.getElementById(link.getAttribute("href").slice(1));
+      if (!target) return;
+      ev.preventDefault();
+      target.scrollIntoView();
+      target.focus({ preventScroll: true });
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    var celex = actInAddress();
+    if (celex && celex !== state.act) showAct(celex);
+  });
+  drawTexts();
+  document.getElementById("checked").textContent = "Checked against Cellar on " + nice(DATA.checked_on) + ".";
+  document.getElementById("stage").addEventListener("change", function () { state.range = this.checked ? "all" : "recent"; draw(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") deselect(); });
+  var resizeTimer;
+  // Only a change of width changes the drawing; a phone's address bar sliding away changes the height alone.
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (document.getElementById("scroll").clientWidth !== draw.width) draw(); }, 120);
+  });
+  drawLegend(); drawTable(); drawPanel(); draw();
+})();
+</script>
+</body>
+</html>
