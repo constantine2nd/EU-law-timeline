@@ -937,12 +937,13 @@
       var itemTitle = item.doc ? titleOf(item.celex, item.title, item.titleLanguage) : { text: null };
       if (itemTitle.text) panel.appendChild(el("p", { "class": "title", lang: itemTitle.lang }, itemTitle.text));
       // A title in another language looks like a mistake: say that the document (a corrigendum to one language's
-      // text, mostly) does not exist in the language of the page. Not for a page in a language Cellar does not have.
+      // text, mostly) does not exist in the language of the page. A page in a language Cellar does not have
+      // (Serbian) shows English titles as a rule: there the notice is for a title that is not English either.
       var inCellar = LANG === "en" || TITLE_LANGS.indexOf(LANG) >= 0, titleIn = itemTitle.lang;
       // A consolidated version that is not in the language of the page has the act's title in it: the notice then
       // does not name a language.
-      var borrowed = titleIn === (language().code || LANG);
-      if (itemTitle.text && inCellar && item.languages && item.languages.indexOf(LANG) < 0) {
+      var expected = inCellar ? LANG : "en", borrowed = titleIn === (inCellar ? language().code || LANG : "en");
+      if (itemTitle.text && item.languages && item.languages.indexOf(expected) < 0 && (inCellar || !borrowed)) {
         var notice = el("p", { "class": "notice" }), sign = svg("svg", { width: 18, height: 18, viewBox: "0 0 18 18", "aria-hidden": "true" });
         sign.appendChild(svg("path", { d: "M9 1.5L17 16H1Z", fill: "var(--c-proposal)" }));
         sign.appendChild(svg("path", { d: "M9 6.5v4.5M9 13.2v.6", stroke: "var(--surface-1)", "stroke-width": 1.8, "stroke-linecap": "round" }));
