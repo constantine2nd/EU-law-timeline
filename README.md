@@ -109,6 +109,26 @@ To add or remove an act, change the `ACTS` list in `tools/fetch_ai_acts.py`: its
 and its priority. Add the act's name to each file in `tools/lang`; the build says so when one is missing. Cellar refuses a long query, so the script asks about 100 documents at a time; a refresh takes about
 15 seconds.
 
+## Tests
+
+```
+python3 -m unittest discover -s tests
+```
+
+Standard library only, and Cellar is never asked: the tests answer the script's queries from rows of their own. They
+take under a second.
+
+| File | What |
+|---|---|
+| `tests/test_fetch.py` | What the fetch makes of Cellar's rows, and that a failed, cut-short or smaller reply leaves the stored data as it was |
+| `tests/test_build.py` | The faults the build finds in a language file and in the notes, and the page and titles it writes |
+| `tests/test_refresh.py` | That a failed fetch builds nothing |
+| `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html` and `timeline-titles/` are what the build writes, the data holds the acts of the `ACTS` list |
+
+`test_repository.py` fails when the template, a language file, the notes or the data was changed without a build:
+run `python3 tools/build_timeline.py` and commit the page with the change. The page's own script (the drawing, the
+details, the languages in the browser) has no tests: check it in a browser.
+
 ## Limits
 
 - Metadata only: no legal text is stored. The authentic texts are on EUR-Lex.

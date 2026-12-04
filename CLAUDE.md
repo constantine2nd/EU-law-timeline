@@ -9,7 +9,10 @@ limits; read it before changing anything.
   fault in a language file or in the notes.
 - Fetch new data and build: `python3 tools/refresh.py` (about 15 seconds, asks Cellar). Never add `--force` unless
   the user asks: the script stops when Cellar's reply holds less than the stored data, and that is on purpose.
-- There are no tests. Check a change to the page in a browser, at a wide width and at a phone's (420 px; time runs down the page where the drawing has less than 560 px), in
+- Test: `python3 -m unittest discover -s tests` (under a second, never asks Cellar). Run it before reporting a
+  change as done. `tests/test_repository.py` fails when the committed page is not what the build writes: build, do
+  not edit the test. A change to `tools/*.py` comes with a test for it.
+- The page's own script has no tests. Check a change to the page in a browser, at a wide width and at a phone's (420 px; time runs down the page where the drawing has less than 560 px), in
   English and one other language. `.claude/skills/timeline-provision-notes/scripts/screenshot.sh` takes the pictures.
 
 ## Rules
