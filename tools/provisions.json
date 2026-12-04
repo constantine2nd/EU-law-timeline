@@ -1,0 +1,48 @@
+{
+  "about": "Which provisions start to apply on which date, read from each act's final articles. Kept by hand: Cellar does not hold this, and a refresh does not touch the file. One entry an act, by CELEX number. 'source' names the article read, 'checked_against' the consolidated version it was read in: the build says so when the act has a newer one. Each date has a 'text'; a date written in a text as {2026-12-02} is shown the way the language of the page writes dates. A date Cellar does not list as an application date is drawn as a mark of its own. 'replaced': true is for a date Cellar lists that the act's text no longer has. Every 'source' and 'text' is translated in tools/lang, under its English text.",
+  "acts": {
+    "32024R1689": {
+      "source": "Article 113, as amended by Regulation (EU) 2026/1744",
+      "checked_against": "02024R1689-20260727",
+      "dates": [
+        {
+          "date": "2024-08-01",
+          "text": "The act enters into force, on the twentieth day after its publication in the Official Journal. Its provisions start to apply on the later dates."
+        },
+        {
+          "date": "2025-02-02",
+          "text": "Chapter I (general provisions) and Chapter II (prohibited AI practices). Not yet: the prohibitions in Article 5(1), first subparagraph, points (ba) and (bb), with Article 5(1a) and (1b), which apply from {2026-12-02}."
+        },
+        {
+          "date": "2025-08-02",
+          "text": "Chapter III, Section 4 (notifying authorities and notified bodies), Chapter V (general-purpose AI models), Chapter VII (governance), Chapter XII (penalties) and Article 78 (confidentiality). Not yet: Article 101 (fines for providers of general-purpose AI models)."
+        },
+        {
+          "date": "2026-07-27",
+          "text": "Articles 102 to 110: the amendments the act makes to other Union acts."
+        },
+        {
+          "date": "2026-08-02",
+          "text": "The general date: every provision for which Article 113 sets no other date. Among them Article 6(5), Chapter III, Section 5 (standards, conformity assessment, certificates, registration), Chapter IV (transparency obligations for providers and deployers of certain AI systems), Chapter VI (measures in support of innovation), Chapter VIII (EU database for high-risk AI systems), Article 101, and Chapter IX (post-market monitoring, information sharing and market surveillance) except Article 78."
+        },
+        {
+          "date": "2026-12-02",
+          "text": "Two prohibitions added by Regulation (EU) 2026/1744: Article 5(1), first subparagraph, points (ba) and (bb), with Article 5(1a) and (1b). Point (ba) is about AI systems that generate or manipulate realistic intimate or sexually explicit material of an identifiable person without that person's consent; point (bb) is about AI systems that generate or manipulate material or performances within the meaning of Article 2, points (c) and (e), of Directive 2011/93/EU (on combating the sexual abuse and sexual exploitation of children)."
+        },
+        {
+          "date": "2027-08-02",
+          "replaced": true,
+          "text": "Article 113, point (c), first set this date for Article 6(1) and the obligations that go with it. Regulation (EU) 2026/1744 replaced that point: those rules now apply from {2028-08-02}."
+        },
+        {
+          "date": "2027-12-02",
+          "text": "Chapter III, Sections 1, 2 and 3 (classification of AI systems as high-risk, requirements for high-risk AI systems, obligations of providers and deployers of high-risk AI systems and other parties), except Article 6(5), for AI systems that are high-risk under Article 6(2) and Annex III."
+        },
+        {
+          "date": "2028-08-02",
+          "text": "Chapter III, Sections 1, 2 and 3 (classification of AI systems as high-risk, requirements for high-risk AI systems, obligations of providers and deployers of high-risk AI systems and other parties), except Article 6(5), for AI systems that are high-risk under Article 6(1) and Annex I."
+        }
+      ]
+    }
+  }
+}

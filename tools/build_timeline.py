@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Turn data/ai-acts.json into timeline.html, a self-contained page in English and every language in tools/lang.
 
+The notes on which provisions start to apply on which date (tools/provisions.json, kept by hand) are put with their
+acts on the way.
+
 The page embeds its data, so it opens from disk with no server. Standard library only.
 Run from anywhere:  python3 tools/build_timeline.py
 """
@@ -16,11 +19,77 @@ TEMPLATE = pathlib.Path(__file__).resolve().with_name("timeline.template.html")
 # One file a language, named after its code in the address (sr.json -> #lang=sr): the language's own name, its
 # dates, and the page's texts by their English text. English is the page itself and has no file.
 LANGUAGES = pathlib.Path(__file__).resolve().with_name("lang")
+# Which provisions start to apply on which date: read from the acts' final articles and kept by hand, since Cellar
+# does not hold it. The file says how it is written.
+PROVISIONS = pathlib.Path(__file__).resolve().with_name("provisions.json")
+DATE = re.compile(r"\d{4}-\d\d-\d\d")
 OUT = ROOT / "timeline.html"
 # The documents' titles in the other languages. Too much for the page itself: one script file a language, beside the
 # page, which the page loads when that language is chosen. (A page opened from disk may load a script, not a JSON file.)
 TITLES = ROOT / "data" / "titles.json"
 TITLES_OUT = ROOT / "timeline-titles"
+
+
+def add_provisions(data):
+    """Put each act's notes with the act, as act["provisions"], and return what is wrong with the notes, as a list of
+    sentences. None of it stops the build: a note that cannot be used is left out."""
+    try:
+        notes = json.loads(PROVISIONS.read_text(encoding="utf-8"))["acts"]
+    except FileNotFoundError:
+        return []
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return [f"could not be read ({error}); the page has no notes"]
+    found = []
+    acts = {act["celex"]: act for act in data["acts"]}
+    for celex, of_act in notes.items():
+        act = acts.get(celex)
+        if act is None:
+            found.append(f"{celex} is not an act on the page")
+            continue
+        if not of_act.get("source"):
+            found.append(f"{celex}: no source; its notes were left out")
+            continue
+        dates = {}
+        for note in of_act.get("dates", []):
+            date, text = note.get("date", ""), note.get("text")
+            if not DATE.fullmatch(date) or not text:
+                found.append(f"{celex}: a note needs a date (2026-12-02) and a text, not {date!r}; it was left out")
+                continue
+            if date in dates:
+                found.append(f"{celex}: two notes for {date}; the first was kept")
+                continue
+            dates[date] = {"text": text}
+            if note.get("replaced"):
+                dates[date]["replaced"] = True
+                if date not in act["application_dates"]:
+                    found.append(f"{celex}: {date} is marked as replaced, but Cellar no longer lists it as an application "
+                                 f"date; the page draws it as a date from the act's text. Remove the note")
+        for date in act["application_dates"]:
+            if date not in dates and not (act["date"] and date < act["date"]):
+                found.append(f"{celex}: no note for the application date {date}, which Cellar lists")
+        # The notes were read in one version of the text: a newer one may have changed the final articles.
+        checked, version_date = of_act.get("checked_against"), None
+        versions = [version["celex"] for version in act["versions"]]
+        if checked:
+            version_date = next((version["date"] for version in act["versions"] if version["celex"] == checked), None)
+            if version_date is None:
+                found.append(f"{celex}: checked_against names {checked}, which is not a consolidated version of the act")
+        if versions and checked != versions[-1]:
+            found.append(f"{celex}: the act has a newer consolidated version, {versions[-1]}: check the notes against it "
+                         f"and name it in checked_against")
+        act["provisions"] = {"source": of_act["source"], "version_date": version_date, "dates": dates}
+    return found
+
+
+def note_texts(data):
+    """The texts of the notes: the page shows them like its own, so each language translates them."""
+    texts = []
+    for act in data["acts"]:
+        of_act = act.get("provisions")
+        if of_act:
+            texts.append(of_act["source"])
+            texts.extend(note["text"] for note in of_act["dates"].values())
+    return texts
 
 
 def problems(language, data, template):
@@ -40,11 +109,16 @@ def problems(language, data, template):
     # the texts the page can show: its own (some run over two lines there), the acts' names and the kinds of act
     page = " ".join(template.split())
     names = {act["short_name"] for act in data["acts"]} | {"Regulation", "Directive", "Decision"}
+    notes = note_texts(data)
+    names.update(notes)
+    for english in notes:
+        if english not in texts:
+            found.append(f"no translation of the note: {english[:60]!r}")
     for english, translation in texts.items():
         if english not in page and english not in names:
             found.append(f"a text the page does not have: {english!r}")
         # a value the page fills in, such as {date}, must be in the translation too
-        for value in re.findall(r"\{\w+\}", english):
+        for value in re.findall(r"\{[\w-]+\}", english):
             if value not in translation:
                 found.append(f"{value} is missing in the translation of {english!r}")
     return found
@@ -75,6 +149,8 @@ def write_titles():
 def build():
     """Write the page and return its path."""
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    for problem in add_provisions(data):
+        print(f"{PROVISIONS.name}: {problem}", file=sys.stderr)
     # "</" must not appear inside a script element: a title could contain it.
     embedded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     languages = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in sorted(LANGUAGES.glob("*.json"))}

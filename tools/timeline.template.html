@@ -150,6 +150,11 @@
   #panel dl { margin: .6rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; font-size: .9375rem; }
   #panel dt { color: var(--text-secondary); }
   #panel dd { margin: 0; }
+  /* what starts to apply on a date: the note of one date, and in the overview of the act the notes of all its dates,
+     each under its date */
+  #panel .provision { margin-top: .3rem; font-size: .9375rem; }
+  #panel dl.when { grid-template-columns: minmax(0, 1fr); gap: .1rem; margin-top: .3rem; }
+  #panel dl.when dt { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; margin-top: .5rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
   .btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--control); border-radius: 10px;
     background: var(--surface-1); color: var(--text-primary); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
@@ -309,6 +314,18 @@
     return out;
   }
   function actName(act) { return T(act.short_name); }
+  // A note on what starts to apply, in the language of the page. A date in it is written as {2026-12-02} and shown
+  // the way the language writes dates.
+  function noteText(text) {
+    return T(text).replace(/\{(\d{4}-\d\d-\d\d)\}/g, function (all, iso) { return nice(iso); });
+  }
+  // Where the notes of an act come from, and what they are not.
+  function noteSource(act) {
+    var from = act.provisions;
+    return T("Read from the act's text: {source}.", { source: T(from.source) }) +
+      (from.version_date ? " " + T("Consolidated version of {date}.", { date: nice(from.version_date) }) : "") +
+      " " + T("A summary written for this page: it is not from Cellar, has no legal effect and leaves out transitional rules.");
+  }
   var ALL_LANGUAGES = 24;
 
   // Kinds of mark: label, colour, shape, and one sentence on what it means.
@@ -323,6 +340,11 @@
       note: "Cellar records this as a date from which the act applies, but it is before the act was adopted. Either the act applies with retroactive effect or the date is an error in Cellar: check the act's final articles on EUR-Lex." },
     applies: { label: "Application date", color: "--c-date", shape: "flag",
       note: "A later date from which a further part of the act applies, as Cellar records it. Which provisions start on this date is set out in the act's final articles." },
+    // text, replaced: from the notes kept by hand (tools/provisions.json), where the act's text and Cellar differ
+    text: { label: "Application date from the act's text", color: "--c-date", shape: "openflag",
+      note: "A date from which a further part of the act applies. It was read from the act's final articles for this page: Cellar does not record it as an application date." },
+    replaced: { label: "Application date no longer in the act", color: "--c-neutral", shape: "flag",
+      note: "Cellar records this as a date from which part of the act applies, but the act's text, as amended, no longer sets it." },
     transposition: { label: "Transposition deadline", color: "--c-neutral", shape: "flag",
       note: "The date by which Member States must have put the directive into national law." },
     version: { label: "Consolidated version", color: "--c-neutral", shape: "bar",
@@ -423,11 +445,17 @@
     (a.proposal ? [a.proposal] : []).concat(a.later_proposals || []).forEach(function (p) { dated("life", "proposal", p); });
     if (a.date) add(a, "life", "adopted", a.date, source(a));
     // The first date is the entry into force, but only a date from the act's adoption on can be one.
+    // provision: the note on what starts to apply on the date, where the act has notes (tools/provisions.json).
+    var notes = a.provisions ? a.provisions.dates : {};
     var inForce = false;
     a.application_dates.forEach(function (d) {
-      var kind = a.date && d < a.date ? "early" : inForce ? "applies" : "force";
+      var kind = a.date && d < a.date ? "early" : !inForce ? "force" : notes[d] && notes[d].replaced ? "replaced" : "applies";
       if (kind === "force") inForce = true;
-      add(a, "applies", kind, d, { celex: a.celex, url: a.url });
+      add(a, "applies", kind, d, { celex: a.celex, url: a.url, provision: notes[d] || null });
+    });
+    // a date the act's text sets and Cellar does not list
+    Object.keys(notes).sort().forEach(function (d) {
+      if (a.application_dates.indexOf(d) < 0) add(a, "applies", "text", d, { celex: a.celex, url: a.url, provision: notes[d] });
     });
     if (a.transposition_date) add(a, "applies", "transposition", a.transposition_date, { celex: a.celex, url: a.url });
     a.versions.forEach(function (v, i) {
@@ -459,6 +487,11 @@
       node.style.stroke = c; node.style.strokeWidth = "2.5"; node.style.strokeLinecap = "round";
     } else if (kind.shape === "triangle") node = svg("path", { d: "M" + x + " " + (y - 6) + "L" + (x + 6) + " " + (y + 5) + "L" + (x - 6) + " " + (y + 5) + "Z", fill: c });
     else if (kind.shape === "flag") node = svg("path", { d: "M" + x + " " + (y - 6) + "L" + (x + 9) + " " + (y - 1.5) + "L" + x + " " + (y + 3) + "Z", fill: c });
+    else if (kind.shape === "openflag") {
+      // the same flag, drawn as an outline: a date that is not Cellar's
+      node = svg("path", { d: "M" + (x + .9) + " " + (y - 4.6) + "L" + (x + 7.4) + " " + (y - 1.5) + "L" + (x + .9) + " " + (y + 1.6) + "Z", fill: "var(--surface-1)" });
+      node.style.stroke = c; node.style.strokeWidth = "1.8"; node.style.strokeLinejoin = "round";
+    }
     else node = svg("rect", { x: x - 6, y: y - 4, width: 12, height: 8, rx: 2, "class": "versionbar" });
     node.setAttribute("class", (node.getAttribute("class") || "") + " shape");
     return node;
@@ -608,7 +641,7 @@
         if (row.key === "applies") {
           // each date is a line down the rest of the band; a date still ahead is dashed
           visible.forEach(function (i) {
-            var cls = i.kind === "transposition" || i.kind === "early" ? "deadline" : "applyline" + (i.date > TODAY ? " future" : "");
+            var cls = i.kind === "transposition" || i.kind === "early" || i.kind === "replaced" ? "deadline" : "applyline" + (i.date > TODAY ? " future" : "");
             back.appendChild(svg("line", { x1: x(i.date), x2: x(i.date), y1: mid - 6, y2: y0 + bandH - 8, "class": cls }));
           });
         }
@@ -783,7 +816,7 @@
     // each date from which the act applies is a line across the columns to its right, starting after the date's text;
     // a date still ahead is dashed
     plan.cols.applies.forEach(function (m) {
-      var cls = m.item.kind === "transposition" || m.item.kind === "early" ? "deadline" : "applyline" + (m.item.date > TODAY ? " future" : "");
+      var cls = m.item.kind === "transposition" || m.item.kind === "early" || m.item.kind === "replaced" ? "deadline" : "applyline" + (m.item.date > TODAY ? " future" : "");
       back.appendChild(svg("line", { x1: colX.versions, x2: width - 6, y1: m.trueY, y2: m.trueY, "class": cls }));
     });
 
@@ -956,6 +989,11 @@
       }
       if (!itemTitle.text && item.doc) panel.appendChild(el("p", { "class": "title" }, T("Cellar holds no title for this document.")));
       panel.appendChild(el("p", { "class": "note" }, T(KINDS[item.kind].note) + (item.date > TODAY ? T(" This date is still ahead.") : "")));
+      if (item.provision) {
+        panel.appendChild(el("h3", {}, T(item.kind === "replaced" ? "What the date was for" : "What starts to apply")));
+        panel.appendChild(el("p", { "class": "provision" }, noteText(item.provision.text)));
+        panel.appendChild(el("p", { "class": "meta" }, noteSource(item.act)));
+      }
       var others = sameDoc(item);
       if (others.length) {
         panel.appendChild(el("h3", {}, T("The same document on another timeline")));
@@ -997,6 +1035,17 @@
       panel.appendChild(dl);
       if (act.deadlines.length) panel.appendChild(el("p", { "class": "note" },
         T("Deadlines are dates the act sets for something to be done, as Cellar lists them, without saying for what. They are not drawn on the timeline.")));
+      if (act.provisions) {
+        panel.appendChild(el("h3", {}, T("What applies from when")));
+        var when = el("dl", { "class": "when" });
+        Object.keys(act.provisions.dates).sort().forEach(function (d) {
+          var note = act.provisions.dates[d];
+          when.appendChild(el("dt", {}, nice(d) + (note.replaced ? " · " + T(KINDS.replaced.label) : "")));
+          when.appendChild(el("dd", {}, noteText(note.text)));
+        });
+        panel.appendChild(when);
+        panel.appendChild(el("p", { "class": "meta" }, noteSource(act)));
+      }
       [["It amends", act.amends], ["It repeals", act.repeals]].forEach(function (part) {
         if (!part[1].length) return;
         panel.appendChild(el("h3", {}, T(part[0]) + " (" + part[1].length + ")"));
@@ -1032,7 +1081,7 @@
       } else id.textContent = "–";
       tr.appendChild(id);
       var rowTitle = i.doc ? titleOf(i.celex, i.title, i.titleLanguage) : { text: null };
-      tr.appendChild(el("td", rowTitle.text ? { "class": "title", lang: rowTitle.lang } : { "class": "title" }, rowTitle.text || (i.doc ? T("No title in Cellar · languages: ") + languagesOf(i.languages) : "")));
+      tr.appendChild(el("td", rowTitle.text ? { "class": "title", lang: rowTitle.lang } : { "class": "title" }, rowTitle.text || (i.doc ? T("No title in Cellar · languages: ") + languagesOf(i.languages) : i.provision ? noteText(i.provision.text) : "")));
       last.setAttribute("class", "show");
       tr.appendChild(last);
       body.appendChild(tr);
@@ -1055,7 +1104,9 @@
     [["proposal", "Proposal"], ["adopted", "Adopted"], ["force", "Applies from (dashed line: still ahead)"], ["transposition", "Transposition deadline"],
       ["version", "Consolidated version"], ["amendment", "Amendment"], ["corrigendum", "Corrigendum"], ["repeal", "Repeal, also implicit"]]
       // only where an act on the list has ended
-      .concat(DATA.acts.some(function (a) { return a.end_of_validity; }) ? [["ended", "End of validity"]] : []).forEach(function (entry) {
+      .concat(DATA.acts.some(function (a) { return a.end_of_validity; }) ? [["ended", "End of validity"]] : [])
+      // only where the notes add a date to Cellar's
+      .concat(items.some(function (i) { return i.kind === "text"; }) ? [["text", "Applies from, by the act's text (not in Cellar)"]] : []).forEach(function (entry) {
       var li = el("li");
       li.appendChild(swatch(entry[0])); li.appendChild(document.createTextNode(T(entry[1])));
       list.appendChild(li);

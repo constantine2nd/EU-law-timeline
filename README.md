@@ -18,13 +18,38 @@ the arrow button beside the act's name turns the axis round (today on top, or th
 | Row | What |
 |---|---|
 | Life | The Commission proposal (or proposals), the legislative procedure (dashed line) and the adoption |
-| Applies | The dates from which the act applies; for a directive also the transposition deadline. A date still ahead is dashed |
+| Applies | The dates from which the act applies; for a directive also the transposition deadline. A date still ahead is dashed. For an act with notes (see below), also the dates its text sets and Cellar does not list |
 | Versions | The consolidated versions of the text, each valid until the next |
 | Changes | Amendments, corrigenda, proposals to amend and repeals, also implicit ones |
 
 Selecting a mark shows its details and a link to EUR-Lex; selecting the act's name shows an overview of the act. A
 document that is on the timeline of two acts (the Digital Omnibus on AI is also the AI Act's amendment) has a link in its
 details to the other timeline. The table under the timeline lists the same documents.
+
+## What applies from when
+
+Cellar lists an act's application dates without saying which provisions start on each. For the AI Act the page says
+it: the details of a date in the row "Applies" have a note on what starts to apply, the overview of the act lists all
+dates with their notes, and the table shows the note where a document has its title.
+
+The notes are in `tools/provisions.json`, kept by hand: they were read from the act's final articles (for the AI Act,
+Article 113 as amended by the Digital Omnibus on AI) in the consolidated version the file names. They are a summary
+written for this page, not Cellar's data: they have no legal effect and leave out transitional rules (Article 111 of
+the AI Act, for systems already on the market). A refresh does not touch the file.
+
+Where the act's text and Cellar differ, the page shows both and says which is which:
+
+- A date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline ("Application date
+  from the act's text"). For the AI Act these are 27 Jul 2026, 2 Dec 2026, 2 Dec 2027 and 2 Aug 2028.
+- A date Cellar lists and the text, as amended, no longer sets (`"replaced": true` in the file) is drawn in grey
+  ("Application date no longer in the act"). For the AI Act that is 2 Aug 2027.
+
+To add notes for another act, add an entry under its CELEX number: `source` (the article read), `checked_against`
+(the consolidated version it was read in) and one `text` a date. A date inside a text is written as `{2026-12-02}` and
+shown the way the language of the page writes dates. Then add each `source` and `text` to the files in `tools/lang`
+and run `python3 tools/build_timeline.py`. The build says what is wrong with the notes: an application date of Cellar
+without a note, a note without a translation, and, after a refresh, an act that has a consolidated version newer than
+the one its notes were checked against, which is the sign to read the final articles again.
 
 ## Languages
 
@@ -46,15 +71,16 @@ parts:
   month names (`months`; numbers where the language writes dates in numbers) and how a date is written (`date`, with
   `{d}`, `{mon}` and `{y}`). `keep_case: true` stops the page from putting a noun in lower case inside a sentence
   (German).
-- `texts`: each text of the page under its English text, the names of the acts included. A text that is missing shows
-  in English.
+- `texts`: each text of the page under its English text, the names of the acts and the notes on what applies from
+  when included. A text that is missing shows in English.
 
-The build checks every file and says what is wrong: a missing act name, a value such as `{date}` that the translation
-lost, a text the page no longer has. The drawing measures its labels, so a language with longer dates or row names gets
+The build checks every file and says what is wrong: a missing act name or note, a value such as `{date}` that the
+translation lost, a text the page no longer has. The drawing measures its labels, so a language with longer dates or row names gets
 the room it needs.
 
 The translations were written by an AI model from its knowledge of EU terminology and have not been checked by native
-speakers or against EUR-Lex.
+speakers or against EUR-Lex. In the notes on what applies from when, the titles of chapters and sections and the form
+of the references were taken from the act's official text in each language; Serbian has no official text.
 
 ## Refresh the data
 
@@ -72,7 +98,8 @@ If Cellar really dropped the documents, run `python3 tools/refresh.py --force`.
 | File | What |
 |---|---|
 | `tools/fetch_ai_acts.py` | Fetches the metadata from Cellar into `data/ai-acts.json` |
-| `tools/build_timeline.py` | Builds `timeline.html` from the data, `tools/timeline.template.html` and `tools/lang/*.json` |
+| `tools/build_timeline.py` | Builds `timeline.html` from the data, `tools/timeline.template.html`, `tools/provisions.json` and `tools/lang/*.json` |
+| `tools/provisions.json` | Kept by hand: which provisions start to apply on which date |
 | `data/titles.json` | The documents' titles in the 23 other languages, from the same refresh |
 | `timeline-titles/*.js` | Built from it: the titles of one language, loaded by the page when it is chosen |
 | `tools/lang/*.json` | One file a language: the page's texts and the names of the acts in it |
@@ -86,7 +113,8 @@ and its priority. Add the act's name to each file in `tools/lang`; the build say
 
 - Metadata only: no legal text is stored. The authentic texts are on EUR-Lex.
 - Dates and links are as Cellar records them. Cellar lists an act's application dates without saying which provisions start
-  on each; that is set out in the act's final articles.
+  on each; that is set out in the act's final articles. The page has notes on it for the AI Act only (see "What applies
+  from when"); for the other acts, and wherever a note and the act differ, the act's text on EUR-Lex decides.
 - An application date before the act's adoption is kept as Cellar records it, drawn in grey and labelled "Application date
   before adoption"; the refresh prints a line asking to check it on EUR-Lex. Today that is one date, 17 Feb 2022 for the
   Digital Services Act.
