@@ -1,5 +1,6 @@
 # Publishes the page at https://eu-law.tesons.dev/ (GitHub Pages) whenever the built page on main changes: after a
-# merged change, a merged weekly refresh included. Only the page and its titles are published, not the repository.
+# merged change, a merged weekly refresh included. Only the page, its titles and its preview picture are published,
+# not the repository.
 #
 # Needs, once: Settings > Pages > Source "GitHub Actions" with the custom domain eu-law.tesons.dev, and at the
 # domain's DNS a CNAME record eu-law -> constantine2nd.github.io.
@@ -11,6 +12,7 @@ on:
     paths:
       - timeline.html
       - timeline-titles/**
+      - preview.png
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -42,6 +44,8 @@ jobs:
           mkdir _site
           cp timeline.html _site/index.html
           cp -r timeline-titles _site/
+          # the picture a chat shows for a link to the page (og:image)
+          cp preview.png _site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

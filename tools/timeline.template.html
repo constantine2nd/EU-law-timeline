@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EU law timeline</title>
 <meta name="description" content="A timeline of the EU AI Act and the acts around it: proposals, application dates, consolidated versions and changes, from the metadata of the EU Publications Office.">
+<!-- What a chat or a network shows for a link to the page. The same for every act and language: the part of the
+     address after the # is not sent to the server. The picture is tools/preview.html, as preview.png. -->
+<link rel="canonical" href="https://eu-law.tesons.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eu-law.tesons.dev/">
+<meta property="og:title" content="EU law timeline">
+<meta property="og:description" content="The EU AI Act and the acts around it on a timeline: proposals, application dates, consolidated versions and changes.">
+<meta property="og:image" content="https://eu-law.tesons.dev/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EU law timeline: an act's proposal, adoption, application dates, versions and changes on a time axis">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     color-scheme: light;
@@ -145,6 +157,7 @@
   @media (prefers-reduced-motion: no-preference) { #panel .notice { animation: notice-pulse 1s ease-in-out 2; } }
   .chartnote { margin-top: .6rem; color: var(--text-secondary); font-size: .9375rem; }
   #panel .note { margin-top: .6rem; color: var(--text-secondary); font-size: .9375rem; }
+  #panel .said:empty { display: none; }
   #panel h3 { font-size: .875rem; font-weight: 700; margin-top: 1rem; }
   #panel ul { margin: .3rem 0 0; padding-left: 1.1rem; }
   #panel li { margin: .2rem 0; font-size: .9375rem; }
@@ -882,16 +895,19 @@
   }
   function select(item) {
     state.selected = item.id; state.selectedAct = null;
+    writeAddress();
     showSelection(); drawPanel(); clearOfSheet(marks[item.id]);
   }
   function selectAct(act) {
     state.selected = null; state.selectedAct = act.celex;
+    writeAddress();
     showSelection(); drawPanel();
   }
   function deselect() {
     if (!state.selected && !state.selectedAct) return;
     var mark = state.selected && marks[state.selected];
     state.selected = null; state.selectedAct = null;
+    writeAddress();
     showSelection(); drawPanel();
     if (mark) mark.focus({ preventScroll: true });   // the Close button is gone: back to the mark it was about
   }
@@ -910,10 +926,37 @@
     writeAddress();
     drawTexts(); draw(); drawTable(); drawPanel();
   }
-  // The address keeps the act and, when it is not English, the language.
+  // The address keeps the act, what is selected on its timeline and, when it is not English, the language: a link
+  // to the page opens it as the sender saw it.
   function writeAddress() {
-    var hash = "act=" + encodeURIComponent(state.act) + (LANG === "en" ? "" : "&lang=" + LANG);
+    var mark = selectedKey();
+    var hash = "act=" + encodeURIComponent(state.act) + (mark ? "&mark=" + encodeURIComponent(mark) : "") + (LANG === "en" ? "" : "&lang=" + LANG);
     try { history.replaceState(null, "", "#" + hash); } catch (e) { location.hash = hash; }
+  }
+  // A mark's name in the address: its document's number, or its date where it stands for no document. Not its
+  // place in the data, which a refresh changes. Two marks of an act with the same name also carry their kind.
+  function nameOf(item) { return item.doc ? item.celex : item.date; }
+  function markKey(item) {
+    var twins = items.filter(function (o) { return o.act === item.act && nameOf(o) === nameOf(item); });
+    return nameOf(item) + (twins.length > 1 ? "~" + item.kind : "");
+  }
+  function markOf(act, key) {
+    var parts = key.split("~");
+    return items.filter(function (o) { return o.act === act && nameOf(o) === parts[0] && (!parts[1] || o.kind === parts[1]); })[0] || null;
+  }
+  // "act" stands for the overview of the act.
+  function selectedKey() { return state.selectedAct ? "act" : state.selected ? markKey(byId[state.selected]) : null; }
+  function markInAddress() {
+    var found = /[#&]mark=([^&]+)/.exec(location.hash);
+    try { return found && decodeURIComponent(found[1]); } catch (e) { return null; }
+  }
+  // Select what the address names. A name the act does not have (a document that left the data) selects nothing.
+  function showMark(key) {
+    if (key === selectedKey()) return;
+    var item = key && key !== "act" ? markOf(shownAct(), key) : null;
+    if (key === "act") selectAct(shownAct());
+    else if (item) goTo(item, true);
+    else deselect();
   }
   function actInAddress() {
     var found = /[#&]act=([^&]+)/.exec(location.hash), celex = null;
@@ -921,7 +964,8 @@
     try { celex = found && decodeURIComponent(found[1]); } catch (e) { celex = null; }
     return celex && actOf(celex) ? celex : null;
   }
-  function goTo(item) {
+  // quiet: the page opened with the mark in its address. It is shown, but the keyboard focus stays where it is.
+  function goTo(item, quiet) {
     if (item.act !== shownAct()) showAct(item.act.celex);   // the mark is on another act's timeline
     select(item);
     var mark = marks[item.id];
@@ -930,7 +974,7 @@
       document.getElementById("stage").checked = true;
       draw(); mark = marks[item.id];
     }
-    if (mark) { mark.scrollIntoView({ block: "center", inline: "center" }); mark.focus({ preventScroll: true }); clearOfSheet(mark); }
+    if (mark) { mark.scrollIntoView({ block: "center", inline: "center" }); if (!quiet) mark.focus({ preventScroll: true }); clearOfSheet(mark); }
   }
 
   // ---- details panel ----
@@ -946,6 +990,35 @@
     li.appendChild(a);
     if (title) li.appendChild(document.createTextNode(": " + (title.length > 150 ? title.slice(0, 147) + "…" : title)));
     return li;
+  }
+  // Hand the link to what is shown to another app (a phone's share sheet) or copy it. The address already names
+  // the act, the mark and the language.
+  function copyText(text, done) {
+    function byHand() {
+      var area = el("textarea", { readonly: "", "aria-hidden": "true", style: "position:fixed;top:0;left:0;opacity:0" }), ok = false;
+      area.value = text; document.body.appendChild(area); area.select();
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      done(ok);
+    }
+    // a page opened from disk may have no clipboard of this kind
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, byHand);
+    else byHand();
+  }
+  function shareButton(actions) {
+    // The share sheet where fingers do the pointing; a computer's own share window is of less use than a copied link.
+    var sheet = typeof navigator.share === "function" && window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var button = el("button", { type: "button", "class": "btn" }, T(sheet ? "Share" : "Copy link"));
+    var said = el("p", { "class": "note said", role: "status" });
+    button.addEventListener("click", function () {
+      if (sheet) { navigator.share({ title: document.title, url: location.href }).catch(function () { /* closed without sharing */ }); return; }
+      copyText(location.href, function (ok) {
+        button.focus({ preventScroll: true });
+        said.textContent = T(ok ? "Link copied." : "The link could not be copied. Copy it from the address bar.");
+      });
+    });
+    actions.appendChild(button);
+    actions.parentNode.appendChild(said);
   }
   function pair(dl, term, value) { if (value) { dl.appendChild(el("dt", {}, T(term))); dl.appendChild(el("dd", {}, value)); } }
   function drawPanel() {
@@ -1017,6 +1090,7 @@
       });
       actions.appendChild(about);
       panel.appendChild(actions);
+      shareButton(actions);
       return;
     }
     if (act) {
@@ -1057,6 +1131,7 @@
       var actActions = el("div", { "class": "actions" });
       actActions.appendChild(eurlex(linkOf(act.url, act.languages)));
       panel.appendChild(actActions);
+      shareButton(actActions);
       return;
     }
     panel.appendChild(el("h2", { id: "panel-title" }, T("Details")));
@@ -1191,9 +1266,11 @@
     });
   });
   window.addEventListener("hashchange", function () {
-    var celex = actInAddress(), lang = langInAddress();
+    // read before the act changes: putting another act on the page writes the address anew
+    var celex = actInAddress(), lang = langInAddress(), mark = markInAddress();
     if (lang && lang !== LANG) setLang(lang);
     if (celex && celex !== state.act) showAct(celex);
+    showMark(mark);
   });
   drawTexts();
   document.getElementById("stage").addEventListener("change", function () { state.range = this.checked ? "all" : "recent"; draw(); });
@@ -1204,7 +1281,9 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () { if (document.getElementById("scroll").clientWidth !== draw.width) draw(); }, 120);
   });
+  var opened = markInAddress();
   drawLegend(); drawTable(); drawPanel(); draw();
+  if (opened) showMark(opened);
 })();
 </script>
 </body>
