@@ -12,6 +12,9 @@ limits; read it before changing anything.
 - Test: `python3 -m unittest discover -s tests` (under a second, never asks Cellar). Run it before reporting a
   change as done. `tests/test_repository.py` fails when the committed page is not what the build writes: build, do
   not edit the test. A change to `tools/*.py` comes with a test for it.
+- On GitHub (`constantine2nd/EU-law-timeline`, public) the tests run on every pull request, and a weekly workflow
+  proposes a refresh as a pull request from the branch `refresh` when Cellar's data changed. Never push to that
+  branch by hand: the workflow replaces it.
 - The page's own script has no tests. Check a change to the page in a browser, at a wide width and at a phone's (420 px; time runs down the page where the drawing has less than 560 px), in
   English and one other language. `.claude/skills/timeline-provision-notes/scripts/screenshot.sh` takes the pictures.
 
