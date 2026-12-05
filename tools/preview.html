@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- The picture a chat or a network shows for a link to the page (og:image), 1200 by 630. To make preview.png anew:
+     google-chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=preview.png tools/preview.html
+     The colours and the shapes are the page's own. It names no number of acts, so the list can change without it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EU law timeline: preview picture</title>
+<style>
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: linear-gradient(135deg, #14283a, #1d3d55); color: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif; position: relative; }
+  .line { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #2bb3a3; }
+  h1 { position: absolute; left: 72px; top: 64px; margin: 0; font-size: 84px; line-height: 1; font-weight: 700; letter-spacing: -.01em; }
+  p { position: absolute; left: 72px; top: 176px; margin: 0; width: 980px; font-size: 34px; line-height: 1.3; color: #c9d6e1; }
+  .site { position: absolute; left: 72px; bottom: 52px; font-size: 30px; font-weight: 600; color: #ffffff; }
+  svg { position: absolute; left: 72px; top: 300px; }
+  svg text { font-size: 22px; fill: #c9d6e1; }
+</style>
+</head>
+<body>
+  <h1>EU law timeline</h1>
+  <p>The AI Act and the EU acts around it: proposals, application dates, consolidated versions and changes.</p>
+  <svg width="1056" height="210" viewBox="0 0 1056 210" aria-hidden="true">
+    <rect x="0" y="0" width="1056" height="210" rx="16" fill="#17212b" opacity=".55"/>
+    <!-- life: proposal, procedure, adoption -->
+    <text x="24" y="52">Life</text>
+    <line x1="170" x2="470" y1="45" y2="45" stroke="#e76624" stroke-width="3" stroke-dasharray="8 6"/>
+    <path d="M170 33L183 56L157 56Z" fill="#e76624"/>
+    <circle cx="470" cy="45" r="11" fill="#eef2f5"/>
+    <!-- applies: flags and their lines; the last still ahead -->
+    <text x="24" y="102">Applies</text>
+    <g stroke="#00a888" stroke-width="3">
+      <line x1="500" x2="500" y1="83" y2="190"/><line x1="610" x2="610" y1="83" y2="190"/>
+      <line x1="730" x2="730" y1="83" y2="190"/><line x1="900" x2="900" y1="83" y2="190" stroke-dasharray="8 6"/>
+    </g>
+    <g fill="#00a888">
+      <path d="M500 83L518 92L500 101Z"/><path d="M610 83L628 92L610 101Z"/><path d="M730 83L748 92L730 101Z"/>
+    </g>
+    <path d="M902 85L916 92L902 99Z" fill="#17212b" stroke="#00a888" stroke-width="3" stroke-linejoin="round"/>
+    <!-- versions -->
+    <text x="24" y="148">Versions</text>
+    <rect x="486" y="126" width="330" height="30" rx="7" fill="#a9b4bf" opacity=".55" stroke="#a9b4bf"/>
+    <rect x="822" y="126" width="210" height="30" rx="7" fill="#a9b4bf" opacity=".55" stroke="#a9b4bf"/>
+    <!-- changes -->
+    <text x="24" y="192">Changes</text>
+    <circle cx="660" cy="184" r="8" fill="#17212b" stroke="#338ced" stroke-width="4"/>
+    <path d="M700 172L713 195L687 195Z" fill="#e76624"/>
+    <circle cx="770" cy="184" r="8" fill="#17212b" stroke="#338ced" stroke-width="4"/>
+    <circle cx="820" cy="184" r="11" fill="#338ced"/>
+  </svg>
+  <div class="site">eu-law.tesons.dev</div>
+  <div class="line"></div>
+</body>
+</html>

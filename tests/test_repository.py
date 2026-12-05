@@ -45,6 +45,25 @@ class Built(unittest.TestCase):
         self.assertEqual((different, missing), ([], []), "run python3 tools/build_timeline.py")
 
 
+class Published(unittest.TestCase):
+    """What goes online with the page."""
+
+    def test_the_preview_picture_is_the_size_the_page_says(self):
+        picture = (ROOT / "preview.png").read_bytes()
+        self.assertEqual(picture[:8], b"\x89PNG\r\n\x1a\n")
+        width, height = (int.from_bytes(picture[at:at + 4], "big") for at in (16, 20))
+        page = (ROOT / "timeline.html").read_text(encoding="utf-8")
+        self.assertIn(f'<meta property="og:image:width" content="{width}">', page)
+        self.assertIn(f'<meta property="og:image:height" content="{height}">', page)
+
+    def test_the_workflow_publishes_the_picture_the_page_names(self):
+        page = (ROOT / "timeline.html").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        self.assertIn('<meta property="og:image" content="https://eu-law.tesons.dev/preview.png">', page)
+        self.assertIn("cp preview.png _site/", workflow)
+        self.assertIn("      - preview.png\n", workflow)
+
+
 class Data(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

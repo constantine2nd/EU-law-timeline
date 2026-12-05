@@ -12,6 +12,12 @@ server and no internet connection, except to follow a link to EUR-Lex.
 One act at a time, chosen in the list "Act" above the timeline. The list is ordered by priority (1 to 3). The page
 address keeps the choice (`timeline.html#act=32016R0679` opens the GDPR), so a link or a bookmark opens the same act.
 
+The address also keeps what is selected: `#act=32024R1689&mark=2027-12-02` opens the AI Act with the details of that
+date, `&mark=32026R1744` those of that document, `&mark=act` the overview of the act. A mark is named by its
+document's number, or by its date where it stands for no document, so a link still works after a refresh; two marks of
+an act with the same name also carry their kind (`&mark=32009L0138~amendment`). The button "Copy link" in the
+details copies the address; on a phone it is "Share" and opens the phone's share sheet.
+
 The act has four rows on a time axis that runs from its first date to its last. On a narrow screen (a phone held
 upright) time runs down the page and the four rows are four columns; the axis is then as long as the marks need, and
 the arrow button beside the act's name turns the axis round (today on top, or the oldest date on top):
@@ -131,8 +137,12 @@ and its priority. Add the act's name to each file in `tools/lang`; the build say
 
 The workflow `.github/workflows/pages.yml` publishes the page with GitHub Pages at https://eu-law.tesons.dev/ whenever
 `timeline.html` or `timeline-titles/` changes on `main`, so a merged weekly refresh is online a minute later. It
-publishes the page (as `index.html`) and its titles only, after running the tests. The address of an act stays the
+publishes the page (as `index.html`), its titles and `preview.png` only, after running the tests. The address of an act stays the
 same in form: `https://eu-law.tesons.dev/#act=32016R0679&lang=de`.
+
+A link to the page shows in a chat or on a network with a title, a description and the picture `preview.png`
+(the page's `og:` tags). They are the same for every act and language, because the part of the address after the `#`
+is not sent to the server. The picture is made from `tools/preview.html`; the command is in that file.
 
 Set up once: the repository's Pages source is "GitHub Actions" with the custom domain `eu-law.tesons.dev`, and the
 domain's DNS (Namecheap) has the CNAME record `eu-law` → `constantine2nd.github.io`. GitHub issues the certificate
