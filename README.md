@@ -104,6 +104,23 @@ If Cellar really dropped the documents, run `python3 tools/refresh.py --force`.
 | `timeline-titles/*.js` | Built from it: the titles of one language, loaded by the page when it is chosen |
 | `tools/lang/*.json` | One file a language: the page's texts and the names of the acts in it |
 | `tools/refresh.py` | Both, in that order |
+| `tools/changes.py` | What a refresh changed, in words: for the pull request of the weekly refresh |
+
+### Every week, on GitHub
+
+The workflow `.github/workflows/refresh.yml` runs the refresh every Monday morning, and from the button "Run workflow"
+on its page under Actions. When something besides the date of the check changed, it opens a pull request from the
+branch `refresh` that says what changed (`tools/changes.py`), with the messages of the refresh and the build and the
+result of the tests. A week without a change opens nothing, so the page's "Checked against Cellar on" is the date of
+the last change that was merged, not of the last check. The workflow never pushes to `main` and never uses `--force`:
+when Cellar cannot be read or its reply holds less than the stored data, the run fails and nothing is proposed.
+
+A message in the pull request that an act has a newer consolidated version means its notes in `tools/provisions.json`
+must be read against that version before the pull request is merged (see "What applies from when").
+
+GitHub switches a scheduled workflow off after 60 days in which the repository did not change; the Actions page then
+has a button to switch it on again. The pull request needs the repository setting Actions > General > "Allow GitHub
+Actions to create and approve pull requests".
 
 To add or remove an act, change the `ACTS` list in `tools/fetch_ai_acts.py`: its CELEX number, the name for the list
 and its priority. Add the act's name to each file in `tools/lang`; the build says so when one is missing. Cellar refuses a long query, so the script asks about 100 documents at a time; a refresh takes about
@@ -116,13 +133,15 @@ python3 -m unittest discover -s tests
 ```
 
 Standard library only, and Cellar is never asked: the tests answer the script's queries from rows of their own. They
-take under a second.
+take under a second. On GitHub they run on every push to `main` and on every pull request
+(`.github/workflows/tests.yml`), with Python 3.9 and with the newest Python.
 
 | File | What |
 |---|---|
 | `tests/test_fetch.py` | What the fetch makes of Cellar's rows, and that a failed, cut-short or smaller reply leaves the stored data as it was |
 | `tests/test_build.py` | The faults the build finds in a language file and in the notes, and the page and titles it writes |
 | `tests/test_refresh.py` | That a failed fetch builds nothing |
+| `tests/test_changes.py` | What `tools/changes.py` says about a refresh, and that it says nothing when only the date of the check changed |
 | `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html` and `timeline-titles/` are what the build writes, the data holds the acts of the `ACTS` list |
 
 `test_repository.py` fails when the template, a language file, the notes or the data was changed without a build:

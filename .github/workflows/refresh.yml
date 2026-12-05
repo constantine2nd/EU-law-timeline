@@ -1,0 +1,131 @@
+# Asks Cellar for the current data once a week and, when something besides the date of the check changed, proposes
+# it as a pull request. It never pushes to main and never forces a reply that holds less than the stored data.
+#
+# The pull request is opened with the workflow's own token, so the Tests workflow does not run on it: the tests run
+# here instead, and their result is in the pull request's text.
+# Needs the repository setting Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: Refresh
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # Mondays, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  BRANCH: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Fetch from Cellar and build
+        run: |
+          mkdir -p "$RUNNER_TEMP/old"
+          cp data/ai-acts.json data/titles.json "$RUNNER_TEMP/old/"
+          # Exit code 1: Cellar could not be read or its reply holds less than the stored data. Nothing was written,
+          # and the run fails here.
+          code=0
+          python3 tools/refresh.py > "$RUNNER_TEMP/refresh.txt" 2> "$RUNNER_TEMP/messages.txt" || code=$?
+          cat "$RUNNER_TEMP/refresh.txt"
+          cat "$RUNNER_TEMP/messages.txt" >&2
+          if [ "$code" != 0 ]; then
+            { echo "### The refresh failed"; echo; echo '```'; cat "$RUNNER_TEMP/messages.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$code"
+
+      - name: What changed
+        id: changes
+        run: |
+          python3 tools/changes.py "$RUNNER_TEMP/old" > "$RUNNER_TEMP/changes.md"
+          if [ -s "$RUNNER_TEMP/changes.md" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            { echo "### What changed"; echo; cat "$RUNNER_TEMP/changes.md"; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing changed besides the date of the check: no pull request." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Tests
+        id: tests
+        if: steps.changes.outputs.found == 'true'
+        # A failure does not stop the run: the pull request is still opened and says so. The last step fails the run.
+        continue-on-error: true
+        run: python3 -m unittest discover -s tests 2> >(tee "$RUNNER_TEMP/tests.txt" >&2)
+
+      - name: Open or update the pull request
+        if: steps.changes.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS: ${{ steps.tests.outcome }}
+          # the branch the workflow ran on: main for the schedule
+          BASE: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          today=$(date -u +%Y-%m-%d)
+          body="$RUNNER_TEMP/body.md"
+          {
+            echo "The weekly refresh found a change in Cellar's data ([run]($RUN_URL))."
+            echo
+            echo "## What changed"
+            echo
+            cat "$RUNNER_TEMP/changes.md"
+            echo
+            echo "## Messages of the refresh and the build"
+            echo
+            if [ -s "$RUNNER_TEMP/messages.txt" ]; then
+              echo '```'; cat "$RUNNER_TEMP/messages.txt"; echo '```'
+              echo
+              echo "A message about a newer consolidated version means the notes in \`tools/provisions.json\` must be"
+              echo "read against it again before this is merged."
+            else
+              echo "None."
+            fi
+            echo
+            echo "## Tests"
+            echo
+            if [ "$TESTS" = success ]; then
+              echo "Passed in this run. The Tests workflow does not run on a pull request opened by a workflow."
+            else
+              echo "**Failed** in this run:"
+              echo
+              echo '```'; tail -n 40 "$RUNNER_TEMP/tests.txt"; echo '```'
+            fi
+          } > "$body"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git add -- data timeline.html timeline-titles
+          git commit -m "Refresh from Cellar on $today"
+          # The branch is this workflow's own: an older refresh that was not merged is replaced by this one.
+          git push --force origin "$BRANCH"
+          if [ "$(gh pr list --head "$BRANCH" --state open --json number --jq length)" = 0 ]; then
+            gh pr create --base "$BASE" --head "$BRANCH" \
+              --title "Refresh from Cellar on $today" --body-file "$body"
+          else
+            gh pr edit "$BRANCH" --title "Refresh from Cellar on $today" --body-file "$body"
+          fi
+
+      - name: Fail the run when the tests failed
+        if: steps.changes.outputs.found == 'true' && steps.tests.outcome != 'success'
+        run: |
+          echo "The tests failed on the refreshed data: see the pull request." >&2
+          exit 1
