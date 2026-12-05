@@ -15,6 +15,8 @@ limits; read it before changing anything.
 - On GitHub (`constantine2nd/EU-law-timeline`, public) the tests run on every pull request, and a weekly workflow
   proposes a refresh as a pull request from the branch `refresh` when Cellar's data changed. Never push to that
   branch by hand: the workflow replaces it.
+- The page of `main` is public at https://eu-law.tesons.dev/ (GitHub Pages, `.github/workflows/pages.yml`): a merge
+  that changes `timeline.html` or `timeline-titles/` is published by itself. Merging is publishing.
 - The page's own script has no tests. Check a change to the page in a browser, at a wide width and at a phone's (420 px; time runs down the page where the drawing has less than 560 px), in
   English and one other language. `.claude/skills/timeline-provision-notes/scripts/screenshot.sh` takes the pictures.
 

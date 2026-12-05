@@ -1,0 +1,50 @@
+# Publishes the page at https://eu-law.tesons.dev/ (GitHub Pages) whenever the built page on main changes: after a
+# merged change, a merged weekly refresh included. Only the page and its titles are published, not the repository.
+#
+# Needs, once: Settings > Pages > Source "GitHub Actions" with the custom domain eu-law.tesons.dev, and at the
+# domain's DNS a CNAME record eu-law -> constantine2nd.github.io.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - timeline.html
+      - timeline-titles/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer one waits for the one that is running and replaces those that wait.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      # Among them: the committed page is the one the build writes.
+      - run: python3 -m unittest discover -s tests
+      - name: Collect the page
+        run: |
+          mkdir _site
+          cp timeline.html _site/index.html
+          cp -r timeline-titles _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
