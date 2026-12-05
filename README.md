@@ -4,7 +4,8 @@ A timeline of the AI Act (Regulation (EU) 2024/1689) and 26 EU acts around it, a
 GDPR, the Product Liability Directive, the Digital Services Act and the Data Act. The full list is the `ACTS` list in
 `tools/fetch_ai_acts.py`.
 
-Open `timeline.html` in a browser. It needs no server and no internet connection, except to follow a link to EUR-Lex.
+Online: https://eu-law.tesons.dev/ (the page of the `main` branch). Or open `timeline.html` in a browser: it needs no
+server and no internet connection, except to follow a link to EUR-Lex.
 
 ## What it shows
 
@@ -125,6 +126,17 @@ Actions to create and approve pull requests".
 To add or remove an act, change the `ACTS` list in `tools/fetch_ai_acts.py`: its CELEX number, the name for the list
 and its priority. Add the act's name to each file in `tools/lang`; the build says so when one is missing. Cellar refuses a long query, so the script asks about 100 documents at a time; a refresh takes about
 15 seconds.
+
+## Publishing
+
+The workflow `.github/workflows/pages.yml` publishes the page with GitHub Pages at https://eu-law.tesons.dev/ whenever
+`timeline.html` or `timeline-titles/` changes on `main`, so a merged weekly refresh is online a minute later. It
+publishes the page (as `index.html`) and its titles only, after running the tests. The address of an act stays the
+same in form: `https://eu-law.tesons.dev/#act=32016R0679&lang=de`.
+
+Set up once: the repository's Pages source is "GitHub Actions" with the custom domain `eu-law.tesons.dev`, and the
+domain's DNS (Namecheap) has the CNAME record `eu-law` → `constantine2nd.github.io`. GitHub issues the certificate
+itself once the record is there.
 
 ## Tests
 
