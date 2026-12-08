@@ -63,6 +63,13 @@ jobs:
             echo "Nothing changed besides the date of the check: no pull request." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: The new documents at the Publications Office
+        id: links
+        if: steps.changes.outputs.found == 'true'
+        # A failure does not stop the run: the pull request is still opened and says so. The last step fails the run.
+        continue-on-error: true
+        run: python3 tools/check_links.py --new "$RUNNER_TEMP/old" | tee "$RUNNER_TEMP/links.md"
+
       - name: Tests
         id: tests
         if: steps.changes.outputs.found == 'true'
@@ -75,6 +82,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TESTS: ${{ steps.tests.outcome }}
+          LINKS: ${{ steps.links.outcome }}
           # the branch the workflow ran on: main for the schedule
           BASE: ${{ github.ref_name }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -97,6 +105,18 @@ jobs:
               echo "read against it again before this is merged."
             else
               echo "None."
+            fi
+            echo
+            echo "## The new documents at the Publications Office"
+            echo
+            if [ -s "$RUNNER_TEMP/links.md" ]; then
+              cat "$RUNNER_TEMP/links.md"
+            else
+              echo "The check did not run to its end: see the run."
+            fi
+            if [ "$LINKS" != success ]; then
+              echo
+              echo "**Do not merge before each document named here is found: open its link on EUR-Lex.**"
             fi
             echo
             echo "## Tests"
@@ -124,8 +144,8 @@ jobs:
             gh pr edit "$BRANCH" --title "Refresh from Cellar on $today" --body-file "$body"
           fi
 
-      - name: Fail the run when the tests failed
-        if: steps.changes.outputs.found == 'true' && steps.tests.outcome != 'success'
+      - name: Fail the run when the tests or the links failed
+        if: steps.changes.outputs.found == 'true' && (steps.tests.outcome != 'success' || steps.links.outcome != 'success')
         run: |
-          echo "The tests failed on the refreshed data: see the pull request." >&2
+          echo "The tests failed on the refreshed data, or a new document was not found: see the pull request." >&2
           exit 1

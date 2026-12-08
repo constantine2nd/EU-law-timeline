@@ -1,0 +1,41 @@
+# Asks the Publications Office every week whether it has every document the page links to, and fails when one is not
+# found or could not be checked. The weekly refresh checks new documents only; this one finds a number that is gone.
+#
+# One request for each document at the address the Office keeps for programs, half a second apart: about 5 minutes
+# for 565 documents. EUR-Lex itself is not asked: it answers a program with a challenge only a browser passes.
+#
+# It changes nothing in the repository. A failed run sends GitHub's usual message to whoever watches the Actions.
+name: Links
+
+on:
+  schedule:
+    - cron: "41 3 * * 4"   # Thursdays, 03:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Ask the Publications Office for every document
+        run: |
+          code=0
+          python3 tools/check_links.py > "$RUNNER_TEMP/links.md" || code=$?
+          cat "$RUNNER_TEMP/links.md"
+          { echo "### The documents the page links to"; echo; cat "$RUNNER_TEMP/links.md"; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"

@@ -138,6 +138,7 @@ If Cellar really dropped the documents, run `python3 tools/refresh.py --force`.
 | `tools/lang/*.json` | One file a language: the page's texts and the names of the acts in it |
 | `tools/refresh.py` | Both, in that order |
 | `tools/changes.py` | What a refresh changed, in words: for the pull request of the weekly refresh |
+| `tools/check_links.py` | Asks the Publications Office whether it has the documents the page links to (see "The documents the page links to") |
 
 ### Every week, on GitHub
 
@@ -157,6 +158,37 @@ Actions to create and approve pull requests".
 To add or remove an act, change the `ACTS` list in `tools/fetch_ai_acts.py`: its CELEX number, the name for the list
 and its priority. Add the act's name to each file in `tools/lang`; the build says so when one is missing. Cellar refuses a long query, so the script asks about 100 documents at a time; a refresh takes about
 15 seconds.
+
+### The documents the page links to
+
+```
+python3 tools/check_links.py
+```
+
+It asks the Publications Office whether it knows the number (the CELEX number) of every document the page links to,
+at `https://publications.europa.eu/resource/celex/<number>`, the address the Office keeps for programs: 303 for a
+number it has, 404 for one it does not. It lists the documents that were not found or could not be checked (no
+reply, or another answer, twice) and says for each act how many it has and how many failed. One request for each
+document, half a second apart: about 5 minutes for the 565 of today.
+
+| Option | Which documents |
+|---|---|
+| none | Every document of every act |
+| `--act <CELEX>` | Those of one act; can be given more than once |
+| `--new <folder>` | Only the documents that `<folder>/ai-acts.json` does not have; can be combined with `--act` |
+
+A document on the timeline of two acts is asked for once, and a fault names both acts.
+
+On GitHub the weekly refresh checks the new documents and puts the result in its pull request; a document that was
+not found fails the run. The workflow `.github/workflows/links.yml` checks every document on Thursdays, and from the
+button "Run workflow". It fails when a document is not found or could not be checked, and changes nothing in the
+repository.
+
+**EUR-Lex itself is not checked.** EUR-Lex answers a program with a challenge that only a browser passes (status
+202 with `x-amzn-waf-action: challenge`): a run that asked it for all 565 links, 10 seconds apart as its `robots.txt`
+asks, got that answer for 430 of them and a page for 135, none of them missing. So the check shows that the number
+behind each link exists at the source EUR-Lex shows its documents from, not that the page on EUR-Lex opens, nor in
+which language. That is for a person to see.
 
 ## Publishing
 
@@ -197,6 +229,7 @@ take under a second. On GitHub they run on every push to `main` and on every pul
 | `tests/test_build.py` | The faults the build finds in a language file and in the notes, and the page, titles and calendar files it writes |
 | `tests/test_refresh.py` | That a failed fetch builds nothing |
 | `tests/test_changes.py` | What `tools/changes.py` says about a refresh, and that it says nothing when only the date of the check changed |
+| `tests/test_check_links.py` | Which documents are asked for (all, an act's, the new ones) and how far apart, and what counts as not found or not checked; the Publications Office is never asked |
 | `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html` and `timeline-titles/` are what the build writes, the data holds the acts of the `ACTS` list |
 | `tests/test_check_page.py` | The marks `tools/check_page.py` expects for an act and the faults it finds in what the page drew; Chrome is never started |
 | `tests/test_stamp.py` | The date of the last check, written into a copy of the page, and what is refused |
