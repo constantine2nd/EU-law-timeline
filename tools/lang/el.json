@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Όπου το κείμενο της πράξης και το Cellar διαφέρουν, η σελίδα δείχνει και τα δύο: μια ημερομηνία που ορίζει το κείμενο και δεν απαριθμεί το Cellar έχει δικό της σημάδι, μια σημαία σχεδιασμένη μόνο με περίγραμμα· μια ημερομηνία που απαριθμεί το Cellar και δεν ορίζει πλέον το κείμενο σχεδιάζεται με γκρι.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Οι μεταφράσεις της σελίδας έγιναν από μοντέλο ΤΝ και δεν έχουν ελεγχθεί από φυσικούς ομιλητές.",
   "How it stays up to date": "Πώς παραμένει ενημερωμένη",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Κάθε Δευτέρα υποβάλλεται νέο ερώτημα στο Cellar. Όταν κάτι έχει αλλάξει, η αλλαγή προτείνεται για έλεγχο και δημοσιεύεται μόνο αφού γίνει αποδεκτή, οπότε το «Έλεγχος με βάση το Cellar» είναι η ημερομηνία της τελευταίας αποδεκτής αλλαγής.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Κάθε Δευτέρα υποβάλλεται νέο ερώτημα στο Cellar. Όταν κάτι έχει αλλάξει, η αλλαγή προτείνεται για έλεγχο και δημοσιεύεται μόνο αφού γίνει αποδεκτή· έως τότε η σελίδα αναφέρει ότι μια αλλαγή αναμένει έλεγχο.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Όταν μια πράξη με σημειώσεις αποκτά νέα ενοποιημένη έκδοση, η ενημέρωση δεν μπορεί να δημοσιευθεί έως ότου οι σημειώσεις διαβαστούν ξανά με βάση αυτή την έκδοση. Οι σημειώσεις αναφέρουν την έκδοση στην οποία διαβάστηκαν.",
   "What it covers": "Τι καλύπτει",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Ο Κανονισμός για την τεχνητή νοημοσύνη και οι πράξεις της ΕΕ που σχετίζονται με αυτόν, επιλεγμένες με το χέρι και καταγεγραμμένες στη λίστα «Πράξη»: όχι όλο το δίκαιο της ΕΕ.",
@@ -203,6 +203,8 @@
   "What is ahead": "Τι ακολουθεί",
   "No date of this act is ahead.": "Δεν υπάρχει επικείμενη ημερομηνία για αυτή την πράξη.",
   "next: {date}": "επόμενη: {date}",
-  "Calendar file of this act's dates": "Αρχείο ημερολογίου με τις ημερομηνίες αυτής της πράξης"
+  "Calendar file of this act's dates": "Αρχείο ημερολογίου με τις ημερομηνίες αυτής της πράξης",
+  "The data shown is from {date}.": "Τα δεδομένα που εμφανίζονται είναι της {date}.",
+  "A change found then is waiting for review.": "Μια αλλαγή που εντοπίστηκε τότε αναμένει έλεγχο."
  }
 }

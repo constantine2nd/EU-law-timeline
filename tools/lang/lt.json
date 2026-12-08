@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Kai akto tekstas ir Cellar skiriasi, puslapis rodo abu: data, kurią nustato tekstas, bet nenurodo Cellar, turi atskirą žymę – vėliavėlę, nupieštą kontūru; data, kurią nurodo Cellar, bet tekstas nebenustato, nupiešta pilkai.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Puslapio vertimus atliko DI modelis, o gimtakalbiai jų netikrino.",
   "How it stays up to date": "Kaip jis atnaujinamas",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Kiekvieną pirmadienį Cellar užklausiama iš naujo. Jei kas nors pasikeitė, pokytis pateikiamas peržiūrai ir paskelbiamas tik jį priėmus, todėl „Patikrinta pagal Cellar“ yra paskutinio priimto pokyčio data.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Kiekvieną pirmadienį Cellar užklausiama iš naujo. Jei kas nors pasikeitė, pokytis pateikiamas peržiūrai ir paskelbiamas tik jį priėmus; iki tol puslapis nurodo, kad pokytis laukia peržiūros.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Kai aktas su pastabomis gauna naują suvestinę redakciją, atnaujinimo negalima paskelbti, kol pastabos nebus iš naujo perskaitytos pagal tą redakciją. Pastabose nurodyta redakcija, pagal kurią jos perskaitytos.",
   "What it covers": "Ką apima",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Dirbtinio intelekto aktas ir su juo susiję ES aktai, atrinkti rankomis ir pateikti sąraše „Aktas“: ne visa ES teisė.",
@@ -203,6 +203,8 @@
   "What is ahead": "Kas laukia",
   "No date of this act is ahead.": "Šis aktas neturi būsimų datų.",
   "next: {date}": "kita: {date}",
-  "Calendar file of this act's dates": "Kalendoriaus failas su šio akto datomis"
+  "Calendar file of this act's dates": "Kalendoriaus failas su šio akto datomis",
+  "The data shown is from {date}.": "Rodomi duomenys yra {date}.",
+  "A change found then is waiting for review.": "Tada rastas pokytis laukia peržiūros."
  }
 }

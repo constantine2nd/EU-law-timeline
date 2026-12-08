@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Когато текстът на акта и Cellar се различават, страницата показва и двете: дата, която текстът определя, а Cellar не изброява, е отделен маркер – флаг, начертан само с контур; дата, която Cellar изброява, а текстът вече не определя, е начертана в сиво.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Преводите на страницата са направени от модел на ИИ и не са проверени от носители на езика.",
   "How it stays up to date": "Как се поддържа актуална",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Всеки понеделник към Cellar се отправя нова заявка. Когато нещо се е променило, промяната се предлага за преглед и се публикува едва след като бъде приета, така че „Проверено по Cellar на“ е датата на последната приета промяна.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Всеки понеделник към Cellar се отправя нова заявка. Когато нещо се е променило, промяната се предлага за преглед и се публикува едва след като бъде приета; дотогава страницата посочва, че има промяна, която очаква преглед.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Когато акт с бележки получи нова консолидирана версия, актуализацията не може да бъде публикувана, докато бележките не бъдат прочетени отново спрямо тази версия. В бележките е посочена версията, по която са прочетени.",
   "What it covers": "Какво обхваща",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Акта за изкуствения интелект и свързаните с него актове на ЕС, избрани ръчно и изброени в „Акт“: не цялото право на ЕС.",
@@ -203,6 +203,8 @@
   "What is ahead": "Какво предстои",
   "No date of this act is ahead.": "Няма предстояща дата за този акт.",
   "next: {date}": "следва: {date}",
-  "Calendar file of this act's dates": "Календарен файл с датите на този акт"
+  "Calendar file of this act's dates": "Календарен файл с датите на този акт",
+  "The data shown is from {date}.": "Показаните данни са от {date}.",
+  "A change found then is waiting for review.": "Открита тогава промяна очаква преглед."
  }
 }

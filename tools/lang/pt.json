@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Quando o texto do ato e o Cellar divergem, a página mostra ambos: uma data que o texto fixa e que o Cellar não enumera tem uma marca própria, uma bandeira desenhada só com o contorno; uma data que o Cellar enumera e que o texto já não fixa é desenhada a cinzento.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "As traduções da página foram feitas por um modelo de IA e não foram verificadas por falantes nativos.",
   "How it stays up to date": "Como se mantém atualizada",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Todas as segundas-feiras, o Cellar é consultado de novo. Quando algo mudou, a mudança é proposta para revisão e só fica em linha depois de aceite; assim, «Verificado no Cellar em» é a data da última mudança aceite.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Todas as segundas-feiras, o Cellar é consultado de novo. Quando algo mudou, a mudança é proposta para revisão e só fica em linha depois de aceite; até lá, a página indica que uma mudança aguarda revisão.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Quando um ato com notas recebe uma nova versão consolidada, a atualização só pode ser publicada depois de as notas terem sido relidas em confronto com essa versão. As notas indicam a versão em que foram lidas.",
   "What it covers": "O que abrange",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "O Regulamento da Inteligência Artificial e os atos da UE relacionados com ele, escolhidos à mão e enumerados em «Ato»: não todo o direito da UE.",
@@ -203,6 +203,8 @@
   "What is ahead": "O que está para vir",
   "No date of this act is ahead.": "Este ato não tem nenhuma data por vir.",
   "next: {date}": "próxima: {date}",
-  "Calendar file of this act's dates": "Ficheiro de calendário com as datas deste ato"
+  "Calendar file of this act's dates": "Ficheiro de calendário com as datas deste ato",
+  "The data shown is from {date}.": "Os dados apresentados são de {date}.",
+  "A change found then is waiting for review.": "Uma mudança encontrada nessa altura aguarda revisão."
  }
 }

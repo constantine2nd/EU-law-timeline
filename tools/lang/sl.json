@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Kjer se besedilo akta in Cellar razlikujeta, stran prikaže oboje: datum, ki ga določa besedilo, Cellar pa ga ne navaja, ima svojo oznako, zastavico, narisano samo z obrisom; datum, ki ga Cellar navaja, besedilo pa ga ne določa več, je narisan sivo.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Prevode strani je izdelal model umetne inteligence, rojeni govorci pa jih niso preverili.",
   "How it stays up to date": "Kako ostaja posodobljena",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Vsak ponedeljek se Cellarju znova pošlje poizvedba. Če se je kaj spremenilo, se sprememba predlaga v pregled in se objavi šele, ko je sprejeta, zato je »Preverjeno v Cellarju« datum zadnje sprejete spremembe.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Vsak ponedeljek se Cellarju znova pošlje poizvedba. Če se je kaj spremenilo, se sprememba predlaga v pregled in se objavi šele, ko je sprejeta; do takrat stran navaja, da sprememba čaka na pregled.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Ko akt z opombami dobi novo prečiščeno različico, posodobitve ni mogoče objaviti, dokler opombe niso znova prebrane glede na to različico. Opombe navajajo različico, v kateri so bile prebrane.",
   "What it covers": "Kaj zajema",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Akt o umetni inteligenci in z njim povezani akti EU, izbrani ročno in navedeni na seznamu »Akt«: ne vse pravo EU.",
@@ -203,6 +203,8 @@
   "What is ahead": "Kaj sledi",
   "No date of this act is ahead.": "Ta akt nima nobenega prihodnjega datuma.",
   "next: {date}": "naslednji: {date}",
-  "Calendar file of this act's dates": "Koledarska datoteka z datumi tega akta"
+  "Calendar file of this act's dates": "Koledarska datoteka z datumi tega akta",
+  "The data shown is from {date}.": "Prikazani podatki so z dne {date}.",
+  "A change found then is waiting for review.": "Takrat najdena sprememba čaka na pregled."
  }
 }

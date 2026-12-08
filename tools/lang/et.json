@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Kui õigusakti tekst ja Cellar erinevad, näitab leht mõlemat: kuupäev, mille tekst määrab, kuid mida Cellar ei loetle, on eraldi tähis, kontuurina joonistatud lipp; kuupäev, mille Cellar loetleb, kuid mida tekst enam ei määra, on joonistatud hallina.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Lehe tõlked on teinud tehisintellekti keelemudel ja emakeelekõnelejad ei ole neid kontrollinud.",
   "How it stays up to date": "Kuidas leht ajakohasena püsib",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Igal esmaspäeval küsitakse Cellarilt uuesti. Kui midagi on muutunud, esitatakse muudatus läbivaatamiseks ja see avaldatakse alles pärast heakskiitmist, seega on „Cellariga võrreldud“ viimase heakskiidetud muudatuse kuupäev.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Igal esmaspäeval küsitakse Cellarilt uuesti. Kui midagi on muutunud, esitatakse muudatus läbivaatamiseks ja see avaldatakse alles pärast heakskiitmist; seni märgib leht, et muudatus ootab läbivaatamist.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Kui märkustega õigusaktil on uus konsolideeritud versioon, ei saa uuendust avaldada enne, kui märkused on selle versiooni alusel uuesti läbi loetud. Märkustes on nimetatud versioon, mille alusel neid loeti.",
   "What it covers": "Mida see hõlmab",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Tehisintellektimäärust ja sellega seotud ELi õigusakte, mis on valitud käsitsi ja loetletud loendis „Õigusakt“: mitte kogu ELi õigust.",
@@ -203,6 +203,8 @@
   "What is ahead": "Mis on ees",
   "No date of this act is ahead.": "Sellel õigusaktil ei ole ühtegi eesseisvat kuupäeva.",
   "next: {date}": "järgmine: {date}",
-  "Calendar file of this act's dates": "Kalendrifail selle õigusakti kuupäevadega"
+  "Calendar file of this act's dates": "Kalendrifail selle õigusakti kuupäevadega",
+  "The data shown is from {date}.": "Kuvatud andmed on kuupäevast {date}.",
+  "A change found then is waiting for review.": "Siis leitud muudatus ootab läbivaatamist."
  }
 }

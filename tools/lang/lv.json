@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Ja akta teksts un Cellar atšķiras, lapa rāda abus: datums, ko nosaka teksts, bet Cellar neuzskaita, ir atsevišķa atzīme – karodziņš, kas zīmēts kā kontūra; datums, ko Cellar uzskaita, bet teksts vairs nenosaka, ir zīmēts pelēkā krāsā.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Lapas tulkojumus veidojis MI modelis, un dzimtās valodas runātāji tos nav pārbaudījuši.",
   "How it stays up to date": "Kā tā tiek atjaunināta",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Katru pirmdienu Cellar tiek vaicāts no jauna. Ja kaut kas ir mainījies, izmaiņas tiek piedāvātas pārskatīšanai un tiek publicētas tikai pēc to apstiprināšanas, tāpēc „Pārbaudīts Cellar datos” ir pēdējo apstiprināto izmaiņu datums.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Katru pirmdienu Cellar tiek vaicāts no jauna. Ja kaut kas ir mainījies, izmaiņas tiek piedāvātas pārskatīšanai un tiek publicētas tikai pēc to apstiprināšanas; līdz tam lapa norāda, ka izmaiņas gaida pārskatīšanu.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Kad aktam ar piezīmēm ir jauna konsolidētā versija, atjauninājumu nevar publicēt, kamēr piezīmes nav no jauna pārlasītas, salīdzinot ar šo versiju. Piezīmēs ir norādīta versija, pēc kuras tās lasītas.",
   "What it covers": "Ko tā aptver",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Mākslīgā intelekta akts un ar to saistītie ES akti, atlasīti ar roku un uzskaitīti sarakstā „Akts”: ne visas ES tiesības.",
@@ -203,6 +203,8 @@
   "What is ahead": "Kas gaidāms",
   "No date of this act is ahead.": "Šim aktam nav gaidāmu datumu.",
   "next: {date}": "nākamais: {date}",
-  "Calendar file of this act's dates": "Kalendāra fails ar šā akta datumiem"
+  "Calendar file of this act's dates": "Kalendāra fails ar šā akta datumiem",
+  "The data shown is from {date}.": "Parādītie dati ir no {date}.",
+  "A change found then is waiting for review.": "Toreiz atrastās izmaiņas gaida pārskatīšanu."
  }
 }

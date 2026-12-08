@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Ak sa text aktu a Cellar líšia, stránka ukazuje oboje: dátum, ktorý text stanovuje a Cellar ho neuvádza, má vlastnú značku, vlajku nakreslenú len obrysom; dátum, ktorý Cellar uvádza a text ho už nestanovuje, je nakreslený sivou farbou.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Preklady stránky vytvoril model AI a rodení hovoriaci ich nekontrolovali.",
   "How it stays up to date": "Ako sa udržiava aktuálna",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Každý pondelok sa systému Cellar znova pošle dopyt. Ak sa niečo zmenilo, zmena sa navrhne na posúdenie a zverejní sa až po jej prijatí, takže „Overené v systéme Cellar“ je dátum poslednej prijatej zmeny.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Každý pondelok sa systému Cellar znova pošle dopyt. Ak sa niečo zmenilo, zmena sa navrhne na posúdenie a zverejní sa až po jej prijatí; dovtedy stránka uvádza, že zmena čaká na posúdenie.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Keď akt s poznámkami dostane nové konsolidované znenie, aktualizáciu nemožno zverejniť, kým sa poznámky znova neprečítajú podľa tohto znenia. Poznámky uvádzajú znenie, v ktorom boli prečítané.",
   "What it covers": "Čo zahŕňa",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Akt o umelej inteligencii a akty EÚ, ktoré s ním súvisia, vybrané ručne a uvedené v zozname „Akt“: nie celé právo EÚ.",
@@ -203,6 +203,8 @@
   "What is ahead": "Čo nás čaká",
   "No date of this act is ahead.": "Tento akt nemá žiadny nadchádzajúci dátum.",
   "next: {date}": "ďalší: {date}",
-  "Calendar file of this act's dates": "Kalendárový súbor s dátumami tohto aktu"
+  "Calendar file of this act's dates": "Kalendárový súbor s dátumami tohto aktu",
+  "The data shown is from {date}.": "Zobrazené údaje sú z {date}.",
+  "A change found then is waiting for review.": "Zmena zistená pri tejto kontrole čaká na posúdenie."
  }
 }

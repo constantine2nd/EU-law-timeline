@@ -268,7 +268,7 @@
         <p data-t>The page's translations were made by an AI model and have not been checked by native speakers.</p>
         <h2 data-t>How it stays up to date</h2>
         <p data-t>Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes
-          online only once it is accepted, so "Checked against Cellar on" is the date of the last change accepted.</p>
+          online only once it is accepted; until then the page says that a change is waiting.</p>
         <p data-t>When an act with notes gets a new consolidated version, the update cannot be published until the notes have
           been read again against that version. The notes name the version they were read in.</p>
         <h2 data-t>What it covers</h2>
@@ -321,6 +321,9 @@
 (function () {
   "use strict";
   var DATA = __DATA__;
+  // When Cellar was last asked, where that is later than the day of the data: { on: "2026-12-14", pending: false }.
+  // The page as built does not know it; tools/stamp.py writes it into the copy that is published.
+  var LAST_CHECK = null;
   var NS = "http://www.w3.org/2000/svg";
   // ---- language ----
   // The page is written in English. LANGS holds every other language by its code in the address: its own name, how
@@ -1289,7 +1292,12 @@
     document.title = T("EU law timeline") + ": " + actName(act);
     document.getElementById("intro").textContent =
       T("{act}: where it came from, from when it applies, which version of its text is valid, and what changed it.", { act: actName(act) });
-    document.getElementById("checked").textContent = T("Checked against Cellar on {date}.", { date: nice(DATA.checked_on) });
+    // The date of the last check, where the published page knows a later one than the day of its data; then the day
+    // of the data too, and whether that check found a change that is not on the page yet.
+    var last = LAST_CHECK && /^\d{4}-\d\d-\d\d$/.test(LAST_CHECK.on) && LAST_CHECK.on > DATA.checked_on ? LAST_CHECK : null;
+    document.getElementById("checked").textContent = T("Checked against Cellar on {date}.", { date: nice(last ? last.on : DATA.checked_on) }) +
+      (last ? " " + T("The data shown is from {date}.", { date: nice(DATA.checked_on) }) : "") +
+      (last && last.pending ? " " + T("A change found then is waiting for review.") : "");
     var note = document.getElementById("undated");
     note.textContent = missing === 1 ?
       T("1 document has no date in Cellar and is not drawn. It is at the end of the table.") :

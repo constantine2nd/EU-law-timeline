@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Acolo unde textul actului și Cellar diferă, pagina le arată pe amândouă: o dată pe care textul o stabilește și pe care Cellar nu o enumeră are un marcaj propriu, un steag desenat doar din contur; o dată pe care Cellar o enumeră și pe care textul nu o mai stabilește este desenată cu gri.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Traducerile paginii au fost realizate de un model de IA și nu au fost verificate de vorbitori nativi.",
   "How it stays up to date": "Cum este ținută la zi",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "În fiecare luni, Cellar este interogat din nou. Când s-a schimbat ceva, schimbarea este propusă spre verificare și apare online numai după ce este acceptată, astfel încât „Verificat în Cellar la” este data ultimei schimbări acceptate.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "În fiecare luni, Cellar este interogat din nou. Când s-a schimbat ceva, schimbarea este propusă spre verificare și apare online numai după ce este acceptată; până atunci, pagina arată că o schimbare așteaptă verificarea.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Când un act cu note primește o nouă versiune consolidată, actualizarea nu poate fi publicată până când notele nu au fost recitite în raport cu acea versiune. Notele indică versiunea în care au fost citite.",
   "What it covers": "Ce cuprinde",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Regulamentul privind inteligența artificială și actele UE legate de acesta, alese manual și enumerate în „Act”: nu întregul drept al UE.",
@@ -203,6 +203,8 @@
   "What is ahead": "Ce urmează",
   "No date of this act is ahead.": "Acest act nu are nicio dată viitoare.",
   "next: {date}": "următoarea: {date}",
-  "Calendar file of this act's dates": "Fișier calendar cu datele acestui act"
+  "Calendar file of this act's dates": "Fișier calendar cu datele acestui act",
+  "The data shown is from {date}.": "Datele afișate sunt din {date}.",
+  "A change found then is waiting for review.": "O schimbare găsită atunci așteaptă verificarea."
  }
 }

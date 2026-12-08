@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Jos säädöksen teksti ja Cellar eroavat toisistaan, sivu näyttää molemmat: päivä, jonka teksti määrää mutta jota Cellar ei luettele, on oma merkkinsä, ääriviivoin piirretty lippu; päivä, jonka Cellar luettelee mutta jota teksti ei enää määrää, piirretään harmaalla.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Sivun käännökset on tehnyt tekoälykielimalli, eivätkä äidinkieliset puhujat ole tarkistaneet niitä.",
   "How it stays up to date": "Miten sivu pysyy ajan tasalla",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Joka maanantai Cellarilta kysytään uudelleen. Jos jokin on muuttunut, muutos ehdotetaan tarkistettavaksi ja se julkaistaan vasta, kun se on hyväksytty, joten ”Tarkistettu Cellarista” on viimeisimmän hyväksytyn muutoksen päivä.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Joka maanantai Cellarilta kysytään uudelleen. Jos jokin on muuttunut, muutos ehdotetaan tarkistettavaksi ja se julkaistaan vasta, kun se on hyväksytty; siihen asti sivu kertoo, että muutos odottaa tarkistusta.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Kun säädöksestä, jolla on huomautuksia, tulee uusi konsolidoitu versio, päivitystä ei voida julkaista ennen kuin huomautukset on luettu uudelleen kyseistä versiota vasten. Huomautuksissa mainitaan versio, josta ne on luettu.",
   "What it covers": "Mitä se kattaa",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Tekoälyasetuksen ja siihen liittyvät EU:n säädökset, jotka on valittu käsin ja lueteltu luettelossa ”Säädös”: ei koko EU:n lainsäädäntöä.",
@@ -203,6 +203,8 @@
   "What is ahead": "Mitä on tulossa",
   "No date of this act is ahead.": "Tällä säädöksellä ei ole tulevia päivämääriä.",
   "next: {date}": "seuraava: {date}",
-  "Calendar file of this act's dates": "Kalenteritiedosto tämän säädöksen päivämääristä"
+  "Calendar file of this act's dates": "Kalenteritiedosto tämän säädöksen päivämääristä",
+  "The data shown is from {date}.": "Näytetyt tiedot ovat päivältä {date}.",
+  "A change found then is waiting for review.": "Tuolloin havaittu muutos odottaa tarkistusta."
  }
 }

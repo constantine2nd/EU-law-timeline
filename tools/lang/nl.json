@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Waar de tekst van de handeling en Cellar verschillen, toont de pagina beide: een datum die de tekst vaststelt en Cellar niet vermeldt, is een aparte markering, een vlag die als omtrek is getekend; een datum die Cellar vermeldt en de tekst niet meer vaststelt, is grijs getekend.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "De vertalingen van de pagina zijn gemaakt door een AI-model en zijn niet gecontroleerd door moedertaalsprekers.",
   "How it stays up to date": "Hoe de pagina actueel blijft",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Elke maandag wordt Cellar opnieuw bevraagd. Als er iets is veranderd, wordt de verandering ter beoordeling voorgesteld en pas online gezet nadat ze is aanvaard; “Gecontroleerd met Cellar op” is dus de datum van de laatste aanvaarde verandering.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Elke maandag wordt Cellar opnieuw bevraagd. Als er iets is veranderd, wordt de verandering ter beoordeling voorgesteld en pas online gezet nadat ze is aanvaard; tot dan zegt de pagina dat een verandering op beoordeling wacht.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Wanneer een handeling met notities een nieuwe geconsolideerde versie krijgt, kan de update pas worden gepubliceerd als de notities opnieuw aan die versie zijn getoetst. De notities vermelden de versie waarin ze zijn gelezen.",
   "What it covers": "Wat de pagina omvat",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "De AI-verordening en de EU-handelingen eromheen, met de hand gekozen en vermeld in “Handeling”: niet het hele EU-recht.",
@@ -203,6 +203,8 @@
   "What is ahead": "Wat eraan komt",
   "No date of this act is ahead.": "Voor deze handeling staat geen datum meer op komst.",
   "next: {date}": "volgende: {date}",
-  "Calendar file of this act's dates": "Agendabestand met de data van deze handeling"
+  "Calendar file of this act's dates": "Agendabestand met de data van deze handeling",
+  "The data shown is from {date}.": "De getoonde gegevens zijn van {date}.",
+  "A change found then is waiting for review.": "Een toen gevonden verandering wacht op beoordeling."
  }
 }

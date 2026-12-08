@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Hvor retsaktens tekst og Cellar afviger fra hinanden, viser siden begge: en dato, som teksten fastsætter, og som Cellar ikke angiver, får sin egen markering, et flag tegnet som omrids; en dato, som Cellar angiver, og som teksten ikke længere fastsætter, tegnes med gråt.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Sidens oversættelser er lavet af en AI-model og er ikke kontrolleret af personer med sproget som modersmål.",
   "How it stays up to date": "Sådan holdes den ajour",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Hver mandag spørges Cellar igen. Når noget har ændret sig, foreslås ændringen til gennemsyn og kommer først online, når den er godkendt, så »Kontrolleret mod Cellar den« er datoen for den senest godkendte ændring.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Hver mandag spørges Cellar igen. Når noget har ændret sig, foreslås ændringen til gennemsyn og kommer først online, når den er godkendt; indtil da siger siden, at en ændring afventer gennemsyn.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Når en retsakt med noter får en ny konsolideret udgave, kan opdateringen ikke offentliggøres, før noterne er læst igen mod den udgave. Noterne angiver, hvilken udgave de er læst i.",
   "What it covers": "Hvad den dækker",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "AI-forordningen og de EU-retsakter, der hører omkring den, udvalgt manuelt og opført i »Retsakt«: ikke al EU-ret.",
@@ -203,6 +203,8 @@
   "What is ahead": "Hvad der kommer",
   "No date of this act is ahead.": "Denne retsakt har ingen kommende datoer.",
   "next: {date}": "næste: {date}",
-  "Calendar file of this act's dates": "Kalenderfil med denne retsakts datoer"
+  "Calendar file of this act's dates": "Kalenderfil med denne retsakts datoer",
+  "The data shown is from {date}.": "De viste data er fra {date}.",
+  "A change found then is waiting for review.": "En ændring, der blev fundet da, afventer gennemsyn."
  }
 }

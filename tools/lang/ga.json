@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Nuair a bhíonn difríocht idir téacs an ghnímh agus Cellar, taispeánann an leathanach an dá cheann: is marc ar leith é dáta a leagann an téacs síos agus nach liostaíonn Cellar, bratach a tharraingítear mar imlíne; tarraingítear i liath dáta a liostaíonn Cellar agus nach leagann an téacs síos a thuilleadh.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Rinne samhail teanga intleachta saorga aistriúcháin an leathanaigh agus níor sheiceáil cainteoirí dúchais iad.",
   "How it stays up to date": "Conas a fhanann sé cothrom le dáta",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Gach Luan fiafraítear de Cellar arís. Nuair a d'athraigh rud éigin, moltar an t-athrú lena athbhreithniú agus ní théann sé ar líne go dtí go nglactar leis, mar sin is é “Seiceáilte in aghaidh Cellar” dáta an athraithe dheireanaigh ar glacadh leis.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Gach Luan fiafraítear de Cellar arís. Nuair a d'athraigh rud éigin, moltar an t-athrú lena athbhreithniú agus ní théann sé ar líne go dtí go nglactar leis; go dtí sin deir an leathanach go bhfuil athrú ag fanacht le hathbhreithniú.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Nuair a fhaigheann gníomh a bhfuil nótaí aige leagan comhdhlúite nua, ní féidir an nuashonrú a fhoilsiú go dtí go mbeidh na nótaí léite arís in aghaidh an leagain sin. Ainmníonn na nótaí an leagan inar léadh iad.",
   "What it covers": "Cad a chuimsíonn sé",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "An Gníomh um an Intleacht Shaorga agus gníomhartha AE a bhaineann leis, a roghnaíodh de láimh agus atá liostaithe in “Gníomh”: ní dlí iomlán an AE.",
@@ -203,6 +203,8 @@
   "What is ahead": "A bhfuil le teacht",
   "No date of this act is ahead.": "Níl aon dáta de chuid an ghnímh seo le teacht.",
   "next: {date}": "an chéad cheann eile: {date}",
-  "Calendar file of this act's dates": "Comhad féilire le dátaí an ghnímh seo"
+  "Calendar file of this act's dates": "Comhad féilire le dátaí an ghnímh seo",
+  "The data shown is from {date}.": "Is ón {date} na sonraí a thaispeántar.",
+  "A change found then is waiting for review.": "Tá athrú a fuarthas an tráth sin ag fanacht le hathbhreithniú."
  }
 }

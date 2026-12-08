@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Där rättsaktens text och Cellar skiljer sig åt visar sidan båda: ett datum som texten fastställer men som Cellar inte förtecknar har en egen markering, en flagga ritad som kontur; ett datum som Cellar förtecknar men som texten inte längre fastställer ritas i grått.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Sidans översättningar har gjorts av en AI-modell och har inte granskats av modersmålstalare.",
   "How it stays up to date": "Så hålls den aktuell",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "Varje måndag tillfrågas Cellar på nytt. När något har ändrats föreslås ändringen för granskning och publiceras först när den har godkänts, så ”Kontrollerat mot Cellar den” är datumet för den senast godkända ändringen.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "Varje måndag tillfrågas Cellar på nytt. När något har ändrats föreslås ändringen för granskning och publiceras först när den har godkänts; till dess säger sidan att en ändring väntar på granskning.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "När en rättsakt med anteckningar får en ny konsoliderad version kan uppdateringen inte publiceras förrän anteckningarna har lästs om mot den versionen. Anteckningarna anger vilken version de lästes i.",
   "What it covers": "Vad den omfattar",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "AI-förordningen och EU-rättsakterna kring den, utvalda för hand och förtecknade under ”Rättsakt”: inte hela EU-rätten.",
@@ -203,6 +203,8 @@
   "What is ahead": "Vad som kommer",
   "No date of this act is ahead.": "Den här rättsakten har inget kommande datum.",
   "next: {date}": "nästa: {date}",
-  "Calendar file of this act's dates": "Kalenderfil med den här rättsaktens datum"
+  "Calendar file of this act's dates": "Kalenderfil med den här rättsaktens datum",
+  "The data shown is from {date}.": "De data som visas är från den {date}.",
+  "A change found then is waiting for review.": "En ändring som hittades då väntar på granskning."
  }
 }

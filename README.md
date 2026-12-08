@@ -130,6 +130,7 @@ If Cellar really dropped the documents, run `python3 tools/refresh.py --force`.
 |---|---|
 | `tools/fetch_ai_acts.py` | Fetches the metadata from Cellar into `data/ai-acts.json` |
 | `tools/build_timeline.py` | Builds `timeline.html` from the data, `tools/timeline.template.html`, `tools/provisions.json` and `tools/lang/*.json` |
+| `tools/stamp.py` | Writes when Cellar was last asked into the copy of the page that is published (see "Publishing") |
 | `tools/provisions.json` | Kept by hand: which provisions start to apply on which date |
 | `data/titles.json` | The documents' titles in the 23 other languages, from the same refresh |
 | `timeline-titles/*.js` | Built from it: the titles of one language, loaded by the page when it is chosen |
@@ -143,8 +144,7 @@ If Cellar really dropped the documents, run `python3 tools/refresh.py --force`.
 The workflow `.github/workflows/refresh.yml` runs the refresh every Monday morning, and from the button "Run workflow"
 on its page under Actions. When something besides the date of the check changed, it opens a pull request from the
 branch `refresh` that says what changed (`tools/changes.py`), with the messages of the refresh and the build and the
-result of the tests. A week without a change opens nothing, so the page's "Checked against Cellar on" is the date of
-the last change that was merged, not of the last check. The workflow never pushes to `main` and never uses `--force`:
+result of the tests. A week without a change opens nothing. The workflow never pushes to `main` and never uses `--force`:
 when Cellar cannot be read or its reply holds less than the stored data, the run fails and nothing is proposed.
 
 A message in the pull request that an act has a newer consolidated version means its notes in `tools/provisions.json`
@@ -159,6 +159,14 @@ and its priority. Add the act's name to each file in `tools/lang`; the build say
 15 seconds.
 
 ## Publishing
+
+The page says "Checked against Cellar on" with a date. In the repository, and opened from disk, that is the date of
+its data: the day of the last change that was merged. The published page knows more: after every run of the weekly
+refresh that went well, with a change or without, it is published again with the day of that run written into it
+(`tools/stamp.py`, on the published copy only; nothing is committed). It then reads "Checked against Cellar on 14 Dec
+2026. The data shown is from 4 Dec 2026.", and while a change the refresh found waits as a pull request, also "A
+change found then is waiting for review." A date that stops moving on the published page means the refresh has
+stopped running or is failing.
 
 The workflow `.github/workflows/pages.yml` publishes the page with GitHub Pages at https://eu-law.tesons.dev/ whenever
 `timeline.html`, `timeline-titles/` or `timeline-calendar/` changes on `main`, so a merged weekly refresh is online a minute later. It
@@ -191,6 +199,7 @@ take under a second. On GitHub they run on every push to `main` and on every pul
 | `tests/test_changes.py` | What `tools/changes.py` says about a refresh, and that it says nothing when only the date of the check changed |
 | `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html` and `timeline-titles/` are what the build writes, the data holds the acts of the `ACTS` list |
 | `tests/test_check_page.py` | The marks `tools/check_page.py` expects for an act and the faults it finds in what the page drew; Chrome is never started |
+| `tests/test_stamp.py` | The date of the last check, written into a copy of the page, and what is refused |
 
 ### The page's script
 

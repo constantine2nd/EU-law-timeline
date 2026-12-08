@@ -190,7 +190,7 @@
   "Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.": "Ahol a jogi aktus szövege és a Cellar eltér, az oldal mindkettőt mutatja: a szöveg által megállapított, de a Cellarban nem szereplő dátum külön jelölés, körvonalként rajzolt zászló; a Cellarban szereplő, de a szöveg által már meg nem állapított dátum szürkével van rajzolva.",
   "The page's translations were made by an AI model and have not been checked by native speakers.": "Az oldal fordításait MI-nyelvi modell készítette, és anyanyelvi beszélők nem ellenőrizték őket.",
   "How it stays up to date": "Hogyan marad naprakész",
-  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted, so \"Checked against Cellar on\" is the date of the last change accepted.": "A Cellart minden hétfőn újra lekérdezzük. Ha valami megváltozott, a változást felülvizsgálatra javasoljuk, és csak elfogadása után kerül online, így „A Cellar adataival egyeztetve” az utolsó elfogadott változás dátuma.",
+  "Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes online only once it is accepted; until then the page says that a change is waiting.": "A Cellart minden hétfőn újra lekérdezzük. Ha valami megváltozott, a változást felülvizsgálatra javasoljuk, és csak elfogadása után kerül online; addig az oldal jelzi, hogy egy változás felülvizsgálatra vár.",
   "When an act with notes gets a new consolidated version, the update cannot be published until the notes have been read again against that version. The notes name the version they were read in.": "Ha egy megjegyzésekkel ellátott jogi aktusnak új egységes szerkezetbe foglalt változata jelenik meg, a frissítés csak akkor tehető közzé, ha a megjegyzéseket e változat alapján újra átolvasták. A megjegyzések megnevezik azt a változatot, amely alapján olvasták őket.",
   "What it covers": "Mit fed le",
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "A mesterségesintelligencia-rendeletet és a hozzá kapcsolódó uniós jogi aktusokat, kézzel kiválasztva és a „Jogi aktus” listában felsorolva: nem a teljes uniós jogot.",
@@ -203,6 +203,8 @@
   "What is ahead": "Mi következik",
   "No date of this act is ahead.": "Ennek a jogi aktusnak nincs hátralévő dátuma.",
   "next: {date}": "következő: {date}",
-  "Calendar file of this act's dates": "Naptárfájl a jogi aktus dátumaival"
+  "Calendar file of this act's dates": "Naptárfájl a jogi aktus dátumaival",
+  "The data shown is from {date}.": "A megjelenített adatok dátuma: {date}",
+  "A change found then is waiting for review.": "Az akkor talált változás felülvizsgálatra vár."
  }
 }
