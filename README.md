@@ -189,7 +189,7 @@ take under a second. On GitHub they run on every push to `main` and on every pul
 | `tests/test_build.py` | The faults the build finds in a language file and in the notes, and the page, titles and calendar files it writes |
 | `tests/test_refresh.py` | That a failed fetch builds nothing |
 | `tests/test_changes.py` | What `tools/changes.py` says about a refresh, and that it says nothing when only the date of the check changed |
-| `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html`, `timeline-titles/` and `timeline-calendar/` are what the build writes, the data holds the acts of the `ACTS` list |
+| `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html` and `timeline-titles/` are what the build writes, the data holds the acts of the `ACTS` list |
 | `tests/test_check_page.py` | The marks `tools/check_page.py` expects for an act and the faults it finds in what the page drew; Chrome is never started |
 
 ### The page's script
@@ -211,7 +211,8 @@ GitHub it runs with the tests, as the job "page".
 It does not look at the picture: a mark at the wrong place on the axis, a colour, or a text that is cut off is still
 for a person to see in a browser. `tests/test_check_page.py` tests the check itself, without Chrome.
 
-`test_repository.py` fails when the template, a language file, the notes or the data was changed without a build:
+`test_repository.py` also holds the calendar files in `timeline-calendar/` against what the build writes. It fails
+when the template, a language file, the notes or the data was changed without a build:
 run `python3 tools/build_timeline.py` and commit the page with the change.
 
 ## Limits
