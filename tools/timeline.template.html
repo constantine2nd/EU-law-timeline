@@ -65,6 +65,18 @@
   .hero :focus-visible { outline-color: #ffffff; }
   .hero h1 { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); line-height: 1.2; font-weight: 700; margin-bottom: .4rem; letter-spacing: -.01em; }
   .hero .sub { color: var(--hero-soft); max-width: 75ch; }
+  /* about the page: closed at first, opened by its summary */
+  .about { margin-top: .6rem; max-width: 75ch; }
+  .about summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; cursor: pointer;
+    font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+  .about summary::before { content: "?"; display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem;
+    border: 2px solid currentColor; border-radius: 50%; font-size: .8rem; text-decoration: none; flex: none; }
+  .about summary::-webkit-details-marker { display: none; }
+  .about summary { list-style: none; }
+  .aboutbody { color: var(--hero-soft); padding: .25rem 0 .5rem; }
+  .aboutbody h2 { color: var(--hero-text); font-size: 1rem; margin: .9rem 0 .25rem; }
+  .aboutbody p + p { margin-top: .4rem; }
+  .aboutbody a { color: var(--hero-text); }
   /* the language: a list, each language under its own name */
   .lang { float: right; margin: 0 0 .5rem 1rem; }
   .lang select { min-height: 2.5rem; padding: 0 .6rem; border: 1px solid var(--hero-soft); border-radius: 10px;
@@ -229,6 +241,40 @@
     <h1 data-t>EU law timeline</h1>
     <p class="sub"><span id="intro">The life of an EU act: where it came from, from when it applies, which version of its text
       is valid, and what changed it.</span> <span id="checked"></span></p>
+    <!-- what a new reader asks first: where the data comes from, what is written by hand, how it stays up to date -->
+    <details class="about">
+      <summary data-t>About this page: where the data comes from and how it is kept up to date</summary>
+      <div class="aboutbody">
+        <h2 data-t>How to read it</h2>
+        <p data-t>Choose an act in the list "Act". Every mark on the timeline is a button: select it for its details and a link
+          to EUR-Lex, or select the act's name for an overview. The legend under the timeline says what each shape means, and the
+          table under it lists the same documents.</p>
+        <h2 data-t>Where the data comes from</h2>
+        <p data-t>The dates, versions, amendments and titles are metadata from Cellar, the database of the EU Publications
+          Office, asked for with SPARQL queries. They are shown as Cellar records them, without corrections; where a date looks
+          wrong, the page says so. The page takes no data from EUR-Lex: it only links to it, and a check asks EUR-Lex
+          whether each linked document is there.</p>
+        <h2 data-t>What is written by hand</h2>
+        <p data-t>Cellar lists an act's application dates without saying what applies from each. The notes on what starts to
+          apply are written from the act's final articles: an AI model drafts them, a person checks them against the text, and
+          the build checks them against Cellar's dates. They exist for the AI Act only. They are not summaries of the act.</p>
+        <p data-t>Where the act's text and Cellar differ, the page shows both: a date the text sets and Cellar does not list
+          is a mark of its own, a flag drawn as an outline; a date Cellar lists and the text no longer sets is drawn in grey.</p>
+        <p data-t>The page's translations were made by an AI model and have not been checked by native speakers.</p>
+        <h2 data-t>How it stays up to date</h2>
+        <p data-t>Every Monday Cellar is asked again. When something changed, the change is proposed for review and goes
+          online only once it is accepted, so "Checked against Cellar on" is the date of the last change accepted.</p>
+        <p data-t>When an act with notes gets a new consolidated version, the update cannot be published until the notes have
+          been read again against that version. The notes name the version they were read in.</p>
+        <h2 data-t>What it covers</h2>
+        <p data-t>The AI Act and the EU acts around it, chosen by hand and listed in "Act": not all EU law.</p>
+        <h2 data-t>What it does not do</h2>
+        <p data-t>It holds no legal text and does not compare versions of a text: each consolidated version links to its text
+          on EUR-Lex. Earlier states of the data are kept in the project's history, not on the page. Nothing here has legal
+          effect: the act's text on EUR-Lex decides.</p>
+        <p><a href="https://github.com/constantine2nd/EU-law-timeline" data-t>The project, its code and its history on GitHub</a></p>
+      </div>
+    </details>
   </div>
 </header>
 <main class="wrap">

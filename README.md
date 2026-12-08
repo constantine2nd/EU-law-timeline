@@ -33,6 +33,10 @@ Selecting a mark shows its details and a link to EUR-Lex; selecting the act's na
 document that is on the timeline of two acts (the Digital Omnibus on AI is also the AI Act's amendment) has a link in its
 details to the other timeline. The table under the timeline lists the same documents.
 
+"About this page", under the page's title, opens a short help for a new reader: how to read the timeline, where the
+data comes from, what is written by hand (the notes and the translations), how the page stays up to date, what it
+covers and what it does not do. It is closed when the page opens.
+
 ## What applies from when
 
 Cellar lists an act's application dates without saying which provisions start on each. For the AI Act the page says
