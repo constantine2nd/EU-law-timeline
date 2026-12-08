@@ -79,8 +79,15 @@ class Expected(unittest.TestCase):
 
 
 class Compare(unittest.TestCase):
-    def faults(self, page, run=WIDE, calendars=(ACT,), **changed):
-        return check.compare({"acts": [act(**changed)], "calendars": list(calendars)}, page, run, TODAY)
+    def faults(self, page, run=WIDE, calendars=(ACT,), today=TODAY, checked_on="2000-01-01", **changed):
+        data = {"acts": [act(**changed)], "calendars": list(calendars), "checked_on": checked_on}
+        return check.compare(data, page, run, today)
+
+    def test_today_is_never_before_the_day_of_the_data_as_on_the_page(self):
+        # the clock here is a day behind the refresh: the page counts from the day of its data, so nothing is ahead
+        page = got(acts={ACT: shown(act(), ahead=0, entry="AI Act")})
+        self.assertEqual(self.faults(page, today="2025-02-01", checked_on="2025-02-02"), [])
+        self.assertNotEqual(self.faults(page, today="2025-02-01", checked_on="2025-01-15"), [])
 
     def test_the_dates_ahead_are_those_after_today_the_nearest_first(self):
         # the proposal, the version and the corrigendum of 1 Jan 2025 and the application date of 2 Feb 2025
@@ -98,7 +105,7 @@ class Compare(unittest.TestCase):
     def test_the_entry_in_the_list_must_name_the_next_date_and_only_where_there_is_one(self):
         self.assertEqual(self.faults(got(acts={ACT: shown(act(), ahead=4, entry="AI Act")})),
                          ['wide, English: AI Act (32024R1689): its entry in the list "Act" does not name the next date, 2025-01-01'])
-        late = check.compare({"acts": [act()], "calendars": [ACT]}, got(acts={ACT: shown(act(), ahead=0)}), WIDE, "2026-01-01")
+        late = self.faults(got(acts={ACT: shown(act(), ahead=0)}), today="2026-01-01")
         self.assertEqual(late, ['wide, English: AI Act (32024R1689): its entry in the list "Act" names a next date, and the data has none'])
 
     def test_the_calendar_link_must_be_there_where_the_act_has_a_file_and_only_there(self):

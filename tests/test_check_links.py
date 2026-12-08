@@ -144,6 +144,28 @@ class Check(unittest.TestCase):
     def test_not_found_at_the_second_answer(self):
         self.assertEqual(Asked(A=["timed out", 404]).check(["A"]), ({"A": 404}, {}))
 
+    def test_five_in_a_row_without_an_answer_and_the_rest_is_not_asked(self):
+        numbers = [str(number) for number in range(8)]
+        office = Asked(**{number: "timed out" for number in numbers})
+        missing, unchecked = office.check(numbers)
+        self.assertEqual(missing, {})
+        self.assertEqual(office.calls, [number for number in numbers[:5] for _ in range(2)])
+        self.assertEqual(unchecked, {**{number: "timed out" for number in numbers[:5]},
+                                     **{number: check_links.NOT_ASKED for number in numbers[5:]}})
+        self.assertEqual(office.said[-1], "5 documents in a row could not be checked: the other 3 are not asked for")
+
+    def test_an_answer_in_between_starts_the_count_again(self):
+        numbers = [str(number) for number in range(9)]
+        office = Asked(**{number: 503 for number in numbers if number != "4"})
+        _, unchecked = office.check(numbers)
+        self.assertEqual(sorted(unchecked), ["0", "1", "2", "3", "5", "6", "7", "8"])
+        self.assertNotIn(check_links.NOT_ASKED, unchecked.values())
+
+    def test_a_number_not_found_is_an_answer(self):
+        numbers = [str(number) for number in range(7)]
+        office = Asked(**{number: 404 for number in numbers})
+        self.assertEqual(len(office.check(numbers)[0]), 7)
+
     def test_the_progress_after_every_hundred_documents_with_the_seconds(self):
         office = Asked()
         office.check([str(number) for number in range(250)])
@@ -174,6 +196,17 @@ class Status(unittest.TestCase):
     def test_the_status_of_a_refusal(self):
         error = check_links.urllib.error.HTTPError("x", 404, "Not Found", None, None)
         self.assertEqual(self.answer(error)[0], 404)
+
+    def test_a_reply_that_is_not_http_is_a_fault_in_words_and_not_a_crash(self):
+        self.assertEqual(self.answer(check_links.http.client.BadStatusLine("garbled"))[0], "garbled")
+        self.assertEqual(self.answer(check_links.http.client.IncompleteRead(b""))[0], "IncompleteRead(0 bytes read)")
+
+    def test_one_answer_is_waited_for_twenty_seconds(self):
+        reply = mock.MagicMock()
+        reply.__enter__.return_value.status = 303
+        with mock.patch.object(check_links.OPENER, "open", side_effect=[reply]) as opened:
+            check_links.status("32024R1689")
+        self.assertEqual(opened.call_args[1], {"timeout": 20})
 
     def test_no_reply_gives_the_fault_in_words(self):
         self.assertEqual(self.answer(check_links.urllib.error.URLError("no route"))[0], "no route")

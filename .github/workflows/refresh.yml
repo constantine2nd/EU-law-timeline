@@ -77,12 +77,23 @@ jobs:
         continue-on-error: true
         run: python3 -m unittest discover -s tests 2> >(tee "$RUNNER_TEMP/tests.txt" >&2)
 
+      - name: What the page's script draws, against the refreshed data
+        id: page
+        if: steps.changes.outputs.found == 'true'
+        # A failure does not stop the run: the pull request is still opened and says so. The last step fails the run.
+        continue-on-error: true
+        env:
+          # the page is the repository's own file: Chrome's sandbox, which cannot start on this machine, is not needed
+          CHROME_FLAGS: --no-sandbox
+        run: python3 tools/check_page.py 2>&1 | tee "$RUNNER_TEMP/page.txt"
+
       - name: Open or update the pull request
         if: steps.changes.outputs.found == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TESTS: ${{ steps.tests.outcome }}
           LINKS: ${{ steps.links.outcome }}
+          PAGE: ${{ steps.page.outcome }}
           # the branch the workflow ran on: main for the schedule
           BASE: ${{ github.ref_name }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -128,24 +139,37 @@ jobs:
               echo
               echo '```'; tail -n 40 "$RUNNER_TEMP/tests.txt"; echo '```'
             fi
+            echo
+            echo "## The page's script"
+            echo
+            if [ "$PAGE" = success ]; then
+              cat "$RUNNER_TEMP/page.txt"
+            else
+              echo "**The page drawn from the refreshed data is not what the data says** (\`tools/check_page.py\`):"
+              echo
+              echo '```'; tail -n 40 "$RUNNER_TEMP/page.txt"; echo '```'
+            fi
           } > "$body"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
-          git add -- data timeline.html timeline-titles
+          # everything the refresh and the build write: the tests on main compare each of them with the build
+          git add -- data timeline.html timeline-titles timeline-calendar
           git commit -m "Refresh from Cellar on $today"
           # The branch is this workflow's own: an older refresh that was not merged is replaced by this one.
           git push --force origin "$BRANCH"
-          if [ "$(gh pr list --head "$BRANCH" --state open --json number --jq length)" = 0 ]; then
+          # only a pull request of this repository: a fork's branch may have the same name
+          if [ "$(gh pr list --head "$BRANCH" --state open --json isCrossRepository \
+                    --jq '[.[] | select(.isCrossRepository | not)] | length')" = 0 ]; then
             gh pr create --base "$BASE" --head "$BRANCH" \
               --title "Refresh from Cellar on $today" --body-file "$body"
           else
             gh pr edit "$BRANCH" --title "Refresh from Cellar on $today" --body-file "$body"
           fi
 
-      - name: Fail the run when the tests or the links failed
-        if: steps.changes.outputs.found == 'true' && (steps.tests.outcome != 'success' || steps.links.outcome != 'success')
+      - name: Fail the run when the tests, the links or the page check failed
+        if: steps.changes.outputs.found == 'true' && (steps.tests.outcome != 'success' || steps.links.outcome != 'success' || steps.page.outcome != 'success')
         run: |
-          echo "The tests failed on the refreshed data, or a new document was not found: see the pull request." >&2
+          echo "The tests or the page check failed on the refreshed data, or a new document was not found: see the pull request." >&2
           exit 1

@@ -21,6 +21,7 @@ What it does not check: EUR-Lex itself. EUR-Lex answers a program with a challen
 whether a page is there. That a link opens on EUR-Lex, and in which language, is for a person to see.
 """
 import argparse
+import http.client
 import json
 import pathlib
 import sys
@@ -33,6 +34,9 @@ import fetch_ai_acts
 
 RESOLVER = "https://publications.europa.eu/resource/celex/"
 DELAY = 0.5  # seconds from one request to the next: the host's robots.txt asks for no pause; this is courtesy
+TIMEOUT = 20  # seconds to wait for one answer
+GIVE_UP = 5  # numbers in a row without a clear answer, each asked twice: the Office is not answering, the rest is left
+NOT_ASKED = "not asked: the Publications Office did not answer"
 USER_AGENT = "link-check/0.1"
 FOUND = (200, 301, 302, 303, 307, 308)  # 303: the number is known, and this is where its data is
 GONE = (404, 410)
@@ -70,11 +74,11 @@ def status(celex):
     was no answer."""
     request = urllib.request.Request(address(celex), method="HEAD", headers={"User-Agent": USER_AGENT})
     try:
-        with OPENER.open(request, timeout=60) as response:
+        with OPENER.open(request, timeout=TIMEOUT) as response:
             return response.status
     except urllib.error.HTTPError as error:
         return error.code
-    except (urllib.error.URLError, OSError) as error:
+    except (urllib.error.URLError, OSError, http.client.HTTPException) as error:  # the last: a reply that is not HTTP
         return str(getattr(error, "reason", error)) or type(error).__name__
 
 
@@ -83,10 +87,11 @@ def check(numbers, ask=status, wait=time.sleep, clock=time.monotonic, delay=DELA
     {celex: answer}.
 
     A number without a clear answer (no reply, or a status that is neither "known" nor "not there") is asked once
-    more before it counts as not checked: one slow reply must not fail the run.
+    more before it counts as not checked: one slow reply must not fail the run. After GIVE_UP such numbers in a row
+    the rest is not asked and counts as not checked: a host that is down must not hold the run for hours.
     `say(text)` is told of each fault when it is found, and of the progress after every 100 numbers.
     """
-    missing, unchecked, last, began = {}, {}, None, clock()
+    missing, unchecked, last, began, row = {}, {}, None, clock(), 0
 
     def answer(celex):
         nonlocal last
@@ -96,6 +101,9 @@ def check(numbers, ask=status, wait=time.sleep, clock=time.monotonic, delay=DELA
         return ask(celex)
 
     for number, celex in enumerate(numbers, 1):
+        if row == GIVE_UP:
+            unchecked[celex] = NOT_ASKED
+            continue
         got = answer(celex)
         if got not in FOUND and got not in GONE:
             got = answer(celex)
@@ -103,8 +111,11 @@ def check(numbers, ask=status, wait=time.sleep, clock=time.monotonic, delay=DELA
             missing[celex] = got
         elif got not in FOUND:
             unchecked[celex] = got
+        row = row + 1 if celex in unchecked else 0
         if say and got not in FOUND:
             say(f"{celex}: {'not found' if got in GONE else 'could not be checked'} ({got})")
+        if say and row == GIVE_UP and number < len(numbers):
+            say(f"{GIVE_UP} documents in a row could not be checked: the other {len(numbers) - number} are not asked for")
         if say and number % 100 == 0:
             say(f"{number} of {len(numbers)} documents asked, {round(clock() - began)} s")
     return missing, unchecked

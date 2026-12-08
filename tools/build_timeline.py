@@ -196,7 +196,6 @@ def calendar(act, checked_on):
         if kind != "text":
             about.append("The date is as Cellar, the database of the EU Publications Office, records it.")
         about.append("The act's text on EUR-Lex decides. " + link)
-        year, month, day = (int(part) for part in date.split("-"))
         lines += ["BEGIN:VEVENT", f"UID:{act['celex']}-{date}-{kind}@eu-law.tesons.dev", f"DTSTAMP:{stamp}",
                   f"DTSTART;VALUE=DATE:{date.replace('-', '')}",
                   calendar_line("SUMMARY", f"{act['short_name']}: {CALENDAR_KINDS[kind].lower()}"),

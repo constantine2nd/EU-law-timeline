@@ -73,6 +73,14 @@ class Published(unittest.TestCase):
         self.assertIn("- timeline-calendar/**", workflow)
         self.assertIn('href: "timeline-calendar/"', (ROOT / "tools" / "timeline.template.html").read_text(encoding="utf-8"))
 
+    def test_the_refresh_commits_everything_the_build_writes(self):
+        # a built file the refresh leaves out is stale on main after the merge: the tests there fail, nothing is published
+        workflow = (ROOT / ".github" / "workflows" / "refresh.yml").read_text(encoding="utf-8")
+        added = re.findall(r"^ +git add -- (.+)$", workflow, re.MULTILINE)
+        self.assertEqual(len(added), 1)
+        self.assertEqual(set(added[0].split()),
+                         {"data", build.OUT.name, build.TITLES_OUT.name, build.CALENDARS_OUT.name})
+
     def test_a_calendar_calls_a_date_what_the_page_calls_its_mark(self):
         template = (ROOT / "tools" / "timeline.template.html").read_text(encoding="utf-8")
         labels = dict(re.findall(r'^    (\w+): \{ label: "([^"]+)"', template, re.MULTILINE))

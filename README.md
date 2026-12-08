@@ -168,7 +168,8 @@ python3 tools/check_links.py
 It asks the Publications Office whether it knows the number (the CELEX number) of every document the page links to,
 at `https://publications.europa.eu/resource/celex/<number>`, the address the Office keeps for programs: 303 for a
 number it has, 404 for one it does not. It lists the documents that were not found or could not be checked (no
-reply, or another answer, twice) and says for each act how many it has and how many failed. One request for each
+reply, or another answer, twice) and says for each act how many it has and how many failed. After five documents in
+a row without a clear answer it stops asking and counts the rest as not checked. One request for each
 document, half a second apart: about 5 minutes for the 565 of today.
 
 | Option | Which documents |

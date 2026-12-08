@@ -119,7 +119,8 @@ def ahead(act, today):
 def compare(data, got, run, today=None):
     """What one run of the page shows that the data does not say, as a list of sentences."""
     name, width, _ = run
-    today = today or datetime.date.today().isoformat()
+    # as the page: its today is never before the day of its data (the clock here may be behind the refresh's)
+    today = max(today or datetime.date.today().isoformat(), data["checked_on"])
     faults = [f"{name}: the script failed: {fault}" for fault in got.get("faults", [])]
     acts = {act["celex"]: act for act in data["acts"]}
     if got.get("order") != list(acts):
@@ -213,8 +214,9 @@ def main():
         (folder / "page.html").write_text(prepared(build_timeline.OUT.read_text(encoding="utf-8")), encoding="utf-8")
         # the titles of a language are files beside the page
         shutil.copytree(build_timeline.TITLES_OUT, folder / build_timeline.TITLES_OUT.name)
+        today = datetime.date.today().isoformat()  # once: a check that runs over midnight compares with one day
         for run in RUNS:
-            faults += compare(data, result(show(chrome, folder, run[1], run[2])), run)
+            faults += compare(data, result(show(chrome, folder, run[1], run[2])), run, today)
     if faults:
         print("\n".join(faults), file=sys.stderr)
         return 1

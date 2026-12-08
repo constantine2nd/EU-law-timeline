@@ -66,17 +66,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # The day of the last run of the refresh on main that went well, and whether a change it found is still
-          # waiting as a pull request. When GitHub cannot be asked, the page keeps the date of its data.
+          # The day Cellar was last asked: that of the last run of the refresh on main that went well, or that of the
+          # refresh whose change is waiting as a pull request (its title ends in the day), whichever is later. Such a
+          # run may have failed after it opened the pull request. Only a pull request of this repository counts: a
+          # fork's branch may have the same name. When GitHub cannot be asked, the page keeps the date of its data.
           checked=$(gh run list --workflow refresh.yml --branch main --status success --limit 1 \
             --json createdAt --jq '.[0].createdAt // empty' | cut -c1-10) || checked=""
-          open=$(gh pr list --head refresh --state open --json number --jq length) || open=""
-          if [ -z "$checked" ] || [ -z "$open" ]; then
-            echo "No run of the refresh that went well was found: the page keeps the date of its data."
-          elif [ "$open" = 0 ]; then
-            python3 tools/stamp.py _site/index.html "$checked"
+          if ! title=$(gh pr list --head refresh --state open --json isCrossRepository,title \
+                         --jq '[.[] | select(.isCrossRepository | not) | .title] | first // empty'); then
+            echo "GitHub did not say whether a change is waiting: the page keeps the date of its data."
+            exit 0
+          fi
+          pending=""
+          if [ -n "$title" ]; then
+            pending=--pending
+            found=$(grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}$' <<< "$title") || found=""
+            if [[ "$found" > "$checked" ]]; then checked=$found; fi
+          fi
+          if [ -z "$checked" ]; then
+            echo "No run of the refresh was found: the page keeps the date of its data."
           else
-            python3 tools/stamp.py _site/index.html "$checked" --pending
+            python3 tools/stamp.py _site/index.html "$checked" $pending
           fi
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

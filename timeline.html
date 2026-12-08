@@ -1292,12 +1292,12 @@
     document.title = T("EU law timeline") + ": " + actName(act);
     document.getElementById("intro").textContent =
       T("{act}: where it came from, from when it applies, which version of its text is valid, and what changed it.", { act: actName(act) });
-    // The date of the last check, where the published page knows a later one than the day of its data; then the day
-    // of the data too, and whether that check found a change that is not on the page yet.
+    // The date of the last check, where the published page knows a later one than the day of its data, and then the
+    // day of the data too. Whether a change is waiting is said whatever the dates are.
     var last = LAST_CHECK && /^\d{4}-\d\d-\d\d$/.test(LAST_CHECK.on) && LAST_CHECK.on > DATA.checked_on ? LAST_CHECK : null;
     document.getElementById("checked").textContent = T("Checked against Cellar on {date}.", { date: nice(last ? last.on : DATA.checked_on) }) +
       (last ? " " + T("The data shown is from {date}.", { date: nice(DATA.checked_on) }) : "") +
-      (last && last.pending ? " " + T("A change found then is waiting for review.") : "");
+      (LAST_CHECK && LAST_CHECK.pending ? " " + T("A change found then is waiting for review.") : "");
     var note = document.getElementById("undated");
     note.textContent = missing === 1 ?
       T("1 document has no date in Cellar and is not drawn. It is at the end of the table.") :
