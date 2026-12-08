@@ -144,6 +144,7 @@
   .hit { fill: transparent; }
   .versionbar { fill: var(--c-neutral); fill-opacity: .22; stroke: var(--c-neutral); stroke-width: 1.5; }
   .versionbar.scheduled { fill-opacity: 0; stroke-dasharray: 5 4; }
+  .barback { fill: var(--band); pointer-events: none; }
   /* the selected mark: a heavy ring; marks for the same document elsewhere get a light ring */
   .ring { fill: none; stroke: var(--ink); stroke-width: 3; pointer-events: none; }
   .ring.same { fill: none; stroke-width: 1.5; }
@@ -748,9 +749,12 @@
             var x1 = Math.max(left - 6, m.px), x2 = (i.until && shown(i.until) ? x(i.until) : width - right + 8) - 3;
             if (i.until && day(i.until) < t0) return;   // ended before the range shown
             var bar = svg("rect", { x: x1, y: mid - 9, width: Math.max(6, x2 - x1), height: 18, rx: 4, "class": "versionbar shape" + (i.scheduled ? " scheduled" : "") });
+            var asOf = T("Text as of {date}", { date: nice(i.date) }), named = x2 - x1 > Math.max(150, widthOf(asOf, "flag") + 20);
+            // Under the bar's text, a patch in the background colour hides the lines of the dates that cross the
+            // bar: with the bar's own fill over it, it has the bar's colour, whatever state the bar is in.
+            if (named) g.appendChild(svg("rect", { x: x1 + 4, y: mid - 8, width: widthOf(asOf, "flag") + 8, height: 16, rx: 3, "class": "barback" }));
             g.appendChild(bar);
-            var asOf = T("Text as of {date}", { date: nice(i.date) });
-            if (x2 - x1 > Math.max(150, widthOf(asOf, "flag") + 20)) g.appendChild(svg("text", { x: x1 + 8, y: mid + 4, "class": "flag" }, asOf));
+            if (named) g.appendChild(svg("text", { x: x1 + 8, y: mid + 4, "class": "flag" }, asOf));
             where[i.id] = { x: Math.min(x1 + 12, (x1 + x2) / 2), y: mid, bar: true };
           } else {
             // The click area is as big as the neighbours allow (at most 26 by 26) and never overlaps one of theirs.
