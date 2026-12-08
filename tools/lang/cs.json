@@ -196,6 +196,9 @@
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Akt o umělé inteligenci a akty EU, které s ním souvisejí, vybrané ručně a uvedené v seznamu „Akt“: ne celé právo EU.",
   "What it does not do": "Co nedělá",
   "It holds no legal text and does not compare versions of a text: each consolidated version links to its text on EUR-Lex. Earlier states of the data are kept in the project's history, not on the page. Nothing here has legal effect: the act's text on EUR-Lex decides.": "Neobsahuje žádný právní text a neporovnává znění textu: každé konsolidované znění odkazuje na svůj text na EUR-Lexu. Dřívější stavy dat se uchovávají v historii projektu, ne na stránce. Nic zde nemá právní účinky: rozhoduje text aktu na EUR-Lexu.",
-  "The project, its code and its history on GitHub": "Projekt, jeho kód a historie na GitHubu"
+  "The project, its code and its history on GitHub": "Projekt, jeho kód a historie na GitHubu",
+  "From Cellar: the act's field {field}.": "Z Cellaru: pole {field} aktu.",
+  "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Z Cellaru: datum je pole {field} dokumentu a vztah {relation} spojuje dokument s aktem.",
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Z Cellaru: vztah {relation} spojuje dokument s aktem. Datum je převzato z čísla dokumentu."
  }
 }

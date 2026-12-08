@@ -197,6 +197,9 @@
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Die KI-Verordnung und die EU-Rechtsakte in ihrem Umfeld, von Hand ausgewählt und in „Rechtsakt“ aufgeführt: nicht das gesamte EU-Recht.",
   "What it does not do": "Was sie nicht tut",
   "It holds no legal text and does not compare versions of a text: each consolidated version links to its text on EUR-Lex. Earlier states of the data are kept in the project's history, not on the page. Nothing here has legal effect: the act's text on EUR-Lex decides.": "Sie enthält keinen Rechtstext und vergleicht keine Fassungen eines Textes: Jede konsolidierte Fassung verlinkt auf ihren Text auf EUR-Lex. Frühere Stände der Daten werden in der Geschichte des Projekts aufbewahrt, nicht auf der Seite. Nichts hier hat Rechtswirkung: Maßgeblich ist der Text des Rechtsakts auf EUR-Lex.",
-  "The project, its code and its history on GitHub": "Das Projekt, sein Code und seine Geschichte auf GitHub"
+  "The project, its code and its history on GitHub": "Das Projekt, sein Code und seine Geschichte auf GitHub",
+  "From Cellar: the act's field {field}.": "Aus Cellar: Feld {field} des Rechtsakts.",
+  "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Aus Cellar: Das Datum ist das Feld {field} des Dokuments, und die Beziehung {relation} verknüpft das Dokument mit dem Rechtsakt.",
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Aus Cellar: Die Beziehung {relation} verknüpft das Dokument mit dem Rechtsakt. Das Datum ist der Nummer des Dokuments entnommen."
  }
 }

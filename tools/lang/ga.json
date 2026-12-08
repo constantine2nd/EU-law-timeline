@@ -196,6 +196,9 @@
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "An Gníomh um an Intleacht Shaorga agus gníomhartha AE a bhaineann leis, a roghnaíodh de láimh agus atá liostaithe in “Gníomh”: ní dlí iomlán an AE.",
   "What it does not do": "Cad nach ndéanann sé",
   "It holds no legal text and does not compare versions of a text: each consolidated version links to its text on EUR-Lex. Earlier states of the data are kept in the project's history, not on the page. Nothing here has legal effect: the act's text on EUR-Lex decides.": "Níl aon téacs dlí ann agus ní chuireann sé leaganacha de théacs i gcomparáid: déanann gach leagan comhdhlúite nasc chuig a théacs ar EUR-Lex. Coimeádtar staideanna níos luaithe de na sonraí i stair an tionscadail, ní ar an leathanach. Níl éifeacht dhlíthiúil le haon ní anseo: is é téacs an ghnímh ar EUR-Lex a chinneann.",
-  "The project, its code and its history on GitHub": "An tionscadal, a chód agus a stair ar GitHub"
+  "The project, its code and its history on GitHub": "An tionscadal, a chód agus a stair ar GitHub",
+  "From Cellar: the act's field {field}.": "Ó Cellar: réimse {field} an ghnímh.",
+  "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Ó Cellar: is é réimse {field} an doiciméid an dáta, agus nascann an gaol {relation} an doiciméad leis an ngníomh.",
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Ó Cellar: nascann an gaol {relation} an doiciméad leis an ngníomh. Tógtar an dáta ó uimhir an doiciméid."
  }
 }

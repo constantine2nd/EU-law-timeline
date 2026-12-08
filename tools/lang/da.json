@@ -196,6 +196,9 @@
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "AI-forordningen og de EU-retsakter, der hører omkring den, udvalgt manuelt og opført i »Retsakt«: ikke al EU-ret.",
   "What it does not do": "Hvad den ikke gør",
   "It holds no legal text and does not compare versions of a text: each consolidated version links to its text on EUR-Lex. Earlier states of the data are kept in the project's history, not on the page. Nothing here has legal effect: the act's text on EUR-Lex decides.": "Den indeholder ingen retstekst og sammenligner ikke udgaver af en tekst: hver konsolideret udgave linker til sin tekst på EUR-Lex. Tidligere tilstande af dataene gemmes i projektets historik, ikke på siden. Intet her har retsvirkning: retsaktens tekst på EUR-Lex er afgørende.",
-  "The project, its code and its history on GitHub": "Projektet, dets kode og dets historik på GitHub"
+  "The project, its code and its history on GitHub": "Projektet, dets kode og dets historik på GitHub",
+  "From Cellar: the act's field {field}.": "Fra Cellar: retsaktens felt {field}.",
+  "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Fra Cellar: datoen er dokumentets felt {field}, og relationen {relation} knytter dokumentet til retsakten.",
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Fra Cellar: relationen {relation} knytter dokumentet til retsakten. Datoen er taget fra dokumentets nummer."
  }
 }

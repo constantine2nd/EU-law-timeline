@@ -13,6 +13,9 @@ import os
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fetch_ai_acts  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "ai-acts.json"
 TEMPLATE = pathlib.Path(__file__).resolve().with_name("timeline.template.html")
@@ -151,6 +154,8 @@ def build():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     for problem in add_provisions(data):
         print(f"{PROVISIONS.name}: {problem}", file=sys.stderr)
+    # where each kind of mark comes from in Cellar: the page says it in a mark's details
+    data["sources"] = fetch_ai_acts.SOURCES
     # "</" must not appear inside a script element: a title could contain it.
     embedded = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     languages = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in sorted(LANGUAGES.glob("*.json"))}

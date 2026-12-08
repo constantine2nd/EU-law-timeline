@@ -158,6 +158,7 @@
   #panel h2 { display: flex; align-items: center; gap: .45rem; }
   #panel h2 svg { flex: none; }
   #panel .meta { color: var(--text-secondary); font-size: .875rem; margin-top: .15rem; }
+  #panel .source { margin-top: .5rem; overflow-wrap: anywhere; }
   #panel .title { margin-top: .6rem; }
   /* The title is in another language than the page: a notice that cannot be missed, with a sign and a border as well
      as its colour. It pulses twice when it appears, slowly, and not at all for a reader who asked for less motion. */
@@ -385,6 +386,15 @@
     return T("Read from the act's text: {source}.", { source: T(from.source) }) +
       (from.version_date ? " " + T("Consolidated version of {date}.", { date: nice(from.version_date) }) : "") +
       " " + T("A summary written for this page: it is not from Cellar, has no legal effect and leaves out transitional rules.");
+  }
+  // Where a mark comes from in Cellar: the field that holds its date and, for a linked document, the relation that
+  // links it to the act (DATA.sources, from the script that fetches the data). Nothing for a date from the act's text.
+  function cellarSource(item) {
+    var from = (DATA.sources || {})[item.kind];
+    if (!from) return null;
+    if (!from.field) return T("From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.", { relation: from.relation });
+    if (from.relation) return T("From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.", { field: from.field, relation: from.relation });
+    return T("From Cellar: the act's field {field}.", { field: from.field });
   }
   var ALL_LANGUAGES = 24;
 
@@ -1109,6 +1119,8 @@
       }
       if (!itemTitle.text && item.doc) panel.appendChild(el("p", { "class": "title" }, T("Cellar holds no title for this document.")));
       panel.appendChild(el("p", { "class": "note" }, T(KINDS[item.kind].note) + (item.date > TODAY ? T(" This date is still ahead.") : "")));
+      var cellar = cellarSource(item);
+      if (cellar) panel.appendChild(el("p", { "class": "meta source" }, cellar));
       if (item.provision) {
         panel.appendChild(el("h3", {}, T(item.kind === "replaced" ? "What the date was for" : "What starts to apply")));
         panel.appendChild(el("p", { "class": "provision" }, noteText(item.provision.text)));

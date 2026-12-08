@@ -31,6 +31,10 @@ EARLIEST, LATEST = "1950-01-01", "2200-01-01"
 # Cellar refuses a long query (HTTP 403 somewhere between 150 and 300 CELEX numbers), so each query asks about
 # at most this many documents at a time.
 BATCH = 100
+# Cellar's fields for the dates on the timeline.
+DOCUMENT_DATE = "work_date_document"
+APPLIES_FROM = "resource_legal_date_entry-into-force"
+TRANSPOSITION = "directive_date_transposition"
 END_OF_VALIDITY = "resource_legal_date_end-of-validity"
 
 # (celex, short name, priority): the acts on the timeline, in the order of the page's list. The priority (1 to 3) is the
@@ -92,6 +96,22 @@ LANGUAGE_CODES = {
     "BUL": "bg", "CES": "cs", "DAN": "da", "DEU": "de", "ELL": "el", "ENG": "en", "SPA": "es", "EST": "et",
     "FIN": "fi", "FRA": "fr", "GLE": "ga", "HRV": "hr", "HUN": "hu", "ITA": "it", "LIT": "lt", "LAV": "lv",
     "MLT": "mt", "NLD": "nl", "POL": "pl", "POR": "pt", "RON": "ro", "SLK": "sk", "SLV": "sl", "SWE": "sv",
+}
+
+
+# Where each kind of mark on the timeline comes from, for the page to say so: the field of Cellar that holds its date
+# and, for a linked document, the relation that links it to the act. A consolidated version has no field: its date is
+# read from its number (version_date). A date from the act's text (tools/provisions.json) is not from Cellar and not here.
+ADOPTS = "resource_legal_adopts_resource_legal"
+SOURCES = {
+    "adopted": {"field": DOCUMENT_DATE},
+    "force": {"field": APPLIES_FROM}, "applies": {"field": APPLIES_FROM}, "early": {"field": APPLIES_FROM},
+    "replaced": {"field": APPLIES_FROM},
+    "transposition": {"field": TRANSPOSITION},
+    "ended": {"field": END_OF_VALIDITY},
+    "proposal": {"field": DOCUMENT_DATE, "relation": ADOPTS},
+    "version": {"relation": CONSOLIDATES},
+    **{kind: {"field": DOCUMENT_DATE, "relation": relation} for relation, kind in CHANGED_BY.items()},
 }
 
 
@@ -170,8 +190,8 @@ def fetch_links(celex_numbers):
  { ?other ?relation ?act . BIND("in" AS ?direction) FILTER(?relation IN (INCOMING)) }
  UNION { ?act ?relation ?other . BIND("out" AS ?direction) FILTER(?relation IN (OUTGOING)) }
  ?other cdm:resource_legal_id_celex ?celex .
- OPTIONAL { ?other cdm:work_date_document ?date }
-}""".replace("INCOMING", incoming).replace("OUTGOING", outgoing))
+ OPTIONAL { ?other cdm:DOCUMENT_DATE ?date }
+}""".replace("INCOMING", incoming).replace("OUTGOING", outgoing).replace("DOCUMENT_DATE", DOCUMENT_DATE))
     for row in rows:
         if "date" in row and not real(row["date"]):
             del row["date"]
@@ -318,18 +338,18 @@ def main(arguments=None):
         if not own:
             print(f"Cellar returned nothing for {celex} ({short_name}); nothing was written.", file=sys.stderr)
             return 1
-        act = document(celex, only(own.get("work_date_document")), languages) | {
+        act = document(celex, only(own.get(DOCUMENT_DATE)), languages) | {
             "short_name": short_name,
             "priority": priority,
             "type": {"R": "Regulation", "L": "Directive", "D": "Decision"}.get(celex[5], "Act"),
             "published": only(own.get("official-journal-act_date_publication")),
             # None: Cellar gave no flag, which is not the same as "not in force".
             "in_force": only(own["resource_legal_in-force"]) in ("1", "true") if own.get("resource_legal_in-force") else None,
-            "application_dates": sorted(own.get("resource_legal_date_entry-into-force", ())),
+            "application_dates": sorted(own.get(APPLIES_FROM, ())),
             # Cellar also lists the dates on which single provisions ended. The act itself has ended only when
             # "no end" is not among the values; its end is then the last of them.
             "end_of_validity": None if own.get(END_OF_VALIDITY + " open") else max(own.get(END_OF_VALIDITY, ()), default=None),
-            "transposition_date": only(own.get("directive_date_transposition")),
+            "transposition_date": only(own.get(TRANSPOSITION)),
             "deadlines": sorted(own.get("resource_legal_date_deadline", ())),
             "proposal": None, "later_proposals": [], "versions": [], "changes": [], "amends": [], "repeals": [],
         }

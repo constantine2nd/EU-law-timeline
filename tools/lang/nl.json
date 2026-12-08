@@ -196,6 +196,9 @@
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "De AI-verordening en de EU-handelingen eromheen, met de hand gekozen en vermeld in “Handeling”: niet het hele EU-recht.",
   "What it does not do": "Wat de pagina niet doet",
   "It holds no legal text and does not compare versions of a text: each consolidated version links to its text on EUR-Lex. Earlier states of the data are kept in the project's history, not on the page. Nothing here has legal effect: the act's text on EUR-Lex decides.": "Ze bevat geen juridische tekst en vergelijkt geen versies van een tekst: elke geconsolideerde versie linkt naar haar tekst op EUR-Lex. Eerdere standen van de gegevens worden bewaard in de geschiedenis van het project, niet op de pagina. Niets hier heeft rechtsgevolgen: de tekst van de handeling op EUR-Lex is beslissend.",
-  "The project, its code and its history on GitHub": "Het project, de code en de geschiedenis ervan op GitHub"
+  "The project, its code and its history on GitHub": "Het project, de code en de geschiedenis ervan op GitHub",
+  "From Cellar: the act's field {field}.": "Uit Cellar: het veld {field} van de handeling.",
+  "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Uit Cellar: de datum is het veld {field} van het document, en de relatie {relation} verbindt het document met de handeling.",
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Uit Cellar: de relatie {relation} verbindt het document met de handeling. De datum is afgeleid uit het nummer van het document."
  }
 }

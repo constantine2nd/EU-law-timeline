@@ -6,6 +6,7 @@ import filecmp
 import io
 import json
 import pathlib
+import re
 import tempfile
 import unittest
 from unittest import mock
@@ -43,6 +44,15 @@ class Built(unittest.TestCase):
         self.assertEqual(sorted(path.name for path in committed.iterdir()), names)
         _, different, missing = filecmp.cmpfiles(built, committed, names, shallow=False)
         self.assertEqual((different, missing), ([], []), "run python3 tools/build_timeline.py")
+
+
+class Sources(unittest.TestCase):
+    def test_every_kind_of_mark_of_the_page_has_a_source_but_the_date_from_the_acts_text(self):
+        template = (ROOT / "tools" / "timeline.template.html").read_text(encoding="utf-8")
+        kinds = set(re.findall(r"^    (\w+): \{ label: ", template, re.MULTILINE))
+        self.assertGreater(len(kinds), 10)
+        # "text": a date from tools/provisions.json, which the page says is not from Cellar
+        self.assertEqual(kinds - {"text"}, set(fetch.SOURCES))
 
 
 class Published(unittest.TestCase):

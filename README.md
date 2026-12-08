@@ -33,6 +33,12 @@ Selecting a mark shows its details and a link to EUR-Lex; selecting the act's na
 document that is on the timeline of two acts (the Digital Omnibus on AI is also the AI Act's amendment) has a link in its
 details to the other timeline. The table under the timeline lists the same documents.
 
+The details of a mark also say where it comes from in Cellar: the field that holds its date (for an application date,
+`resource_legal_date_entry-into-force`) and, for a linked document, the relation that links it to the act (for an
+amendment, `resource_legal_amends_resource_legal`). The date of a consolidated version is read from the document's
+number, and the details say so. The names are the `SOURCES` of `tools/fetch_ai_acts.py`, the same the queries use. A
+date from the act's text names its article instead (see "What applies from when").
+
 "About this page", under the page's title, opens a short help for a new reader: how to read the timeline, where the
 data comes from, what is written by hand (the notes and the translations), how the page stays up to date, what it
 covers and what it does not do. It is closed when the page opens.

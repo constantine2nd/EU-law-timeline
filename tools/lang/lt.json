@@ -196,6 +196,9 @@
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Dirbtinio intelekto aktas ir su juo susiję ES aktai, atrinkti rankomis ir pateikti sąraše „Aktas“: ne visa ES teisė.",
   "What it does not do": "Ko nedaro",
   "It holds no legal text and does not compare versions of a text: each consolidated version links to its text on EUR-Lex. Earlier states of the data are kept in the project's history, not on the page. Nothing here has legal effect: the act's text on EUR-Lex decides.": "Jame nėra teisės aktų tekstų ir jis nelygina teksto redakcijų: kiekviena suvestinė redakcija turi nuorodą į savo tekstą svetainėje EUR-Lex. Ankstesnės duomenų būsenos saugomos projekto istorijoje, ne puslapyje. Niekas čia neturi teisinės galios: lemia akto tekstas svetainėje EUR-Lex.",
-  "The project, its code and its history on GitHub": "Projektas, jo kodas ir istorija GitHub"
+  "The project, its code and its history on GitHub": "Projektas, jo kodas ir istorija GitHub",
+  "From Cellar: the act's field {field}.": "Iš Cellar: akto laukas {field}.",
+  "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Iš Cellar: data yra dokumento laukas {field}, o ryšys {relation} sieja dokumentą su aktu.",
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Iš Cellar: ryšys {relation} sieja dokumentą su aktu. Data paimta iš dokumento numerio."
  }
 }

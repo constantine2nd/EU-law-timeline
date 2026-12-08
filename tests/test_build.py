@@ -251,6 +251,11 @@ class Page(unittest.TestCase):
         self.assertIn('var TITLE_LANGS = ["de", "fr"];', page)
         self.assertIn("Akt o veštačkoj inteligenciji", page)
 
+    def test_the_page_holds_where_each_kind_of_mark_comes_from(self):
+        page, _ = self.build()
+        self.assertIn('"sources":{"adopted":{"field":"work_date_document"}', page)
+        self.assertIn('"amendment":{"field":"work_date_document","relation":"resource_legal_amends_resource_legal"}', page)
+
     def test_no_temporary_file_is_left(self):
         self.build()
         self.assertEqual([path.name for path in self.root.rglob("*.tmp")], [])

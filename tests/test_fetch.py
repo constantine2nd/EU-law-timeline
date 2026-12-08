@@ -469,6 +469,28 @@ class TheList(unittest.TestCase):
         self.assertTrue(set(fetch.POINTS_TO.values()) <= {"proposal", "amends", "repeals"})
         self.assertEqual(len(set(fetch.LANGUAGE_CODES.values())), 24)
 
+    def test_every_kind_of_change_names_its_relation_and_the_date_of_the_document_as_its_source(self):
+        for relation, kind in fetch.CHANGED_BY.items():
+            self.assertEqual(fetch.SOURCES[kind], {"field": "work_date_document", "relation": relation})
+
+    def test_the_sources_of_the_other_marks(self):
+        self.assertEqual(fetch.SOURCES["adopted"], {"field": "work_date_document"})
+        for kind in ("force", "applies", "early", "replaced"):
+            self.assertEqual(fetch.SOURCES[kind], {"field": "resource_legal_date_entry-into-force"})
+        self.assertEqual(fetch.SOURCES["transposition"], {"field": "directive_date_transposition"})
+        self.assertEqual(fetch.SOURCES["ended"], {"field": "resource_legal_date_end-of-validity"})
+        self.assertEqual(fetch.SOURCES["proposal"], {"field": "work_date_document",
+                                                     "relation": "resource_legal_adopts_resource_legal"})
+        # the date of a consolidated version is read from its number, not from a field
+        self.assertEqual(fetch.SOURCES["version"], {"relation": "act_consolidated_consolidates_resource_legal"})
+
+    def test_a_source_names_only_fields_and_relations_the_queries_ask_for(self):
+        relations = {*fetch.CHANGED_BY, *fetch.POINTS_TO, fetch.CONSOLIDATES}
+        for kind, source in fetch.SOURCES.items():
+            self.assertIn(source.get("relation", fetch.CONSOLIDATES), relations, kind)
+            # fetch_dates asks for every field of the act with "date" in its name
+            self.assertIn("date", source.get("field", "date"), kind)
+
 
 if __name__ == "__main__":
     unittest.main()

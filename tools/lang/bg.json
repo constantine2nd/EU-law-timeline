@@ -196,6 +196,9 @@
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Акта за изкуствения интелект и свързаните с него актове на ЕС, избрани ръчно и изброени в „Акт“: не цялото право на ЕС.",
   "What it does not do": "Какво не прави",
   "It holds no legal text and does not compare versions of a text: each consolidated version links to its text on EUR-Lex. Earlier states of the data are kept in the project's history, not on the page. Nothing here has legal effect: the act's text on EUR-Lex decides.": "Тя не съдържа правни текстове и не сравнява версии на текст: всяка консолидирана версия води към своя текст в EUR-Lex. По-ранните състояния на данните се пазят в историята на проекта, а не на страницата. Нищо тук няма правно действие: решаващ е текстът на акта в EUR-Lex.",
-  "The project, its code and its history on GitHub": "Проектът, кодът и историята му в GitHub"
+  "The project, its code and its history on GitHub": "Проектът, кодът и историята му в GitHub",
+  "From Cellar: the act's field {field}.": "От Cellar: поле {field} на акта.",
+  "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "От Cellar: датата е поле {field} на документа, а връзката {relation} свързва документа с акта.",
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "От Cellar: връзката {relation} свързва документа с акта. Датата е взета от номера на документа."
  }
 }

@@ -196,6 +196,9 @@
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Tehisintellektimäärust ja sellega seotud ELi õigusakte, mis on valitud käsitsi ja loetletud loendis „Õigusakt“: mitte kogu ELi õigust.",
   "What it does not do": "Mida see ei tee",
   "It holds no legal text and does not compare versions of a text: each consolidated version links to its text on EUR-Lex. Earlier states of the data are kept in the project's history, not on the page. Nothing here has legal effect: the act's text on EUR-Lex decides.": "Leht ei sisalda õigusakte ega võrdle teksti versioone: iga konsolideeritud versioon viitab oma tekstile EUR-Lexis. Andmete varasemad seisud säilitatakse projekti ajaloos, mitte lehel. Miski siin ei oma õiguslikku toimet: otsustav on õigusakti tekst EUR-Lexis.",
-  "The project, its code and its history on GitHub": "Projekt, selle kood ja ajalugu GitHubis"
+  "The project, its code and its history on GitHub": "Projekt, selle kood ja ajalugu GitHubis",
+  "From Cellar: the act's field {field}.": "Cellarist: õigusakti väli {field}.",
+  "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Cellarist: kuupäev on dokumendi väli {field} ning seos {relation} seob dokumendi õigusaktiga.",
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Cellarist: seos {relation} seob dokumendi õigusaktiga. Kuupäev on võetud dokumendi numbrist."
  }
 }

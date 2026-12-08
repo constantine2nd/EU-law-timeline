@@ -196,6 +196,9 @@
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "Tekoälyasetuksen ja siihen liittyvät EU:n säädökset, jotka on valittu käsin ja lueteltu luettelossa ”Säädös”: ei koko EU:n lainsäädäntöä.",
   "What it does not do": "Mitä se ei tee",
   "It holds no legal text and does not compare versions of a text: each consolidated version links to its text on EUR-Lex. Earlier states of the data are kept in the project's history, not on the page. Nothing here has legal effect: the act's text on EUR-Lex decides.": "Sivulla ei ole säädöstekstejä, eikä se vertaa tekstin versioita: jokainen konsolidoitu versio linkittää tekstiinsä EUR-Lexissä. Tietojen aiemmat tilat säilytetään projektin historiassa, ei sivulla. Millään tässä ei ole oikeudellista vaikutusta: ratkaiseva on säädöksen teksti EUR-Lexissä.",
-  "The project, its code and its history on GitHub": "Projekti, sen koodi ja historia GitHubissa"
+  "The project, its code and its history on GitHub": "Projekti, sen koodi ja historia GitHubissa",
+  "From Cellar: the act's field {field}.": "Cellarista: säädöksen kenttä {field}.",
+  "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Cellarista: päivämäärä on asiakirjan kenttä {field}, ja suhde {relation} liittää asiakirjan säädökseen.",
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Cellarista: suhde {relation} liittää asiakirjan säädökseen. Päivämäärä on otettu asiakirjan numerosta."
  }
 }

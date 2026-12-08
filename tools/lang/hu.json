@@ -196,6 +196,9 @@
   "The AI Act and the EU acts around it, chosen by hand and listed in \"Act\": not all EU law.": "A mesterségesintelligencia-rendeletet és a hozzá kapcsolódó uniós jogi aktusokat, kézzel kiválasztva és a „Jogi aktus” listában felsorolva: nem a teljes uniós jogot.",
   "What it does not do": "Mit nem csinál",
   "It holds no legal text and does not compare versions of a text: each consolidated version links to its text on EUR-Lex. Earlier states of the data are kept in the project's history, not on the page. Nothing here has legal effect: the act's text on EUR-Lex decides.": "Nem tartalmaz jogszabályszöveget, és nem hasonlítja össze egy szöveg változatait: minden egységes szerkezetbe foglalt változat a saját szövegére hivatkozik az EUR-Lexen. Az adatok korábbi állapotait a projekt előzményei őrzik, nem az oldal. Semminek nincs itt joghatása: a jogi aktus EUR-Lexen található szövege az irányadó.",
-  "The project, its code and its history on GitHub": "A projekt, a kódja és az előzményei a GitHubon"
+  "The project, its code and its history on GitHub": "A projekt, a kódja és az előzményei a GitHubon",
+  "From Cellar: the act's field {field}.": "A Cellarból: a jogi aktus {field} mezője.",
+  "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "A Cellarból: a dátum a dokumentum {field} mezője, a {relation} kapcsolat pedig a dokumentumot a jogi aktushoz köti.",
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "A Cellarból: a {relation} kapcsolat a dokumentumot a jogi aktushoz köti. A dátum a dokumentum számából származik."
  }
 }
