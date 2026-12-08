@@ -1,0 +1,39 @@
+# Asks EUR-Lex once a month for every document the page links to, and fails when one is not found or could not be
+# checked. The weekly refresh checks the links of new documents only; this one finds a link that stopped working.
+#
+# One request for each document, 10 seconds apart as EUR-Lex asks of robots: about 95 minutes for 565 documents.
+# It changes nothing in the repository. A failed run sends GitHub's usual message to whoever watches the Actions.
+name: Links
+
+on:
+  schedule:
+    - cron: "41 3 2 * *"   # the 2nd of each month, 03:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Ask EUR-Lex for every document
+        run: |
+          code=0
+          python3 tools/check_links.py > "$RUNNER_TEMP/links.md" || code=$?
+          cat "$RUNNER_TEMP/links.md"
+          { echo "### Links to EUR-Lex"; echo; cat "$RUNNER_TEMP/links.md"; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"

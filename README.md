@@ -112,6 +112,7 @@ If Cellar really dropped the documents, run `python3 tools/refresh.py --force`.
 | `tools/lang/*.json` | One file a language: the page's texts and the names of the acts in it |
 | `tools/refresh.py` | Both, in that order |
 | `tools/changes.py` | What a refresh changed, in words: for the pull request of the weekly refresh |
+| `tools/check_links.py` | Asks EUR-Lex whether it has the documents the page links to (see "Links to EUR-Lex") |
 
 ### Every week, on GitHub
 
@@ -132,6 +133,28 @@ Actions to create and approve pull requests".
 To add or remove an act, change the `ACTS` list in `tools/fetch_ai_acts.py`: its CELEX number, the name for the list
 and its priority. Add the act's name to each file in `tools/lang`; the build says so when one is missing. Cellar refuses a long query, so the script asks about 100 documents at a time; a refresh takes about
 15 seconds.
+
+### Links to EUR-Lex
+
+```
+python3 tools/check_links.py
+```
+
+It asks EUR-Lex for every document the page links to and lists the ones that were not found (EUR-Lex answers 404 for a
+document it does not have) or could not be checked (no reply, or another answer, twice). It makes one request for each
+document, at the link stored with it, 10 seconds apart: that is what EUR-Lex asks of robots in its `robots.txt`, so
+all 565 documents take about 95 minutes. With `--new <folder>` it asks only for the documents that
+`<folder>/ai-acts.json` does not have.
+
+On GitHub the weekly refresh checks the links of the new documents and puts the result in its pull request; a link
+that was not found fails the run. The workflow `.github/workflows/links.yml` checks every link on the 2nd of each
+month, and from the button "Run workflow"; it fails when a link is not found or could not be checked, and changes
+nothing in the repository.
+
+What the check does not show: that a link opens the document in the language of the page. For a document in a
+language it does not have, EUR-Lex answers with the document in another language, not with an error; the page takes
+the languages of a document from Cellar and links to one of them. And it does not compare what EUR-Lex shows with
+Cellar's data: it shows only that the document is there.
 
 ## Publishing
 
@@ -164,6 +187,7 @@ take under a second. On GitHub they run on every push to `main` and on every pul
 | `tests/test_build.py` | The faults the build finds in a language file and in the notes, and the page and titles it writes |
 | `tests/test_refresh.py` | That a failed fetch builds nothing |
 | `tests/test_changes.py` | What `tools/changes.py` says about a refresh, and that it says nothing when only the date of the check changed |
+| `tests/test_check_links.py` | Which links are asked for and how far apart, and what counts as not found or not checked; EUR-Lex is never asked |
 | `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html` and `timeline-titles/` are what the build writes, the data holds the acts of the `ACTS` list |
 
 `test_repository.py` fails when the template, a language file, the notes or the data was changed without a build:
