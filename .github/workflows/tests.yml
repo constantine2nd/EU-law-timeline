@@ -1,4 +1,5 @@
 # The tests, on every push to main and on every pull request. Standard library only: nothing is installed.
+# The job "page" opens the built page in the Chrome that GitHub's machine has and checks what its script draws.
 name: Tests
 
 on:
@@ -28,3 +29,16 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python3 -m unittest discover -s tests
+
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: What the page's script draws, against the data
+        env:
+          # the page is the repository's own file: Chrome's sandbox, which cannot start on this machine, is not needed
+          CHROME_FLAGS: --no-sandbox
+        run: python3 tools/check_page.py

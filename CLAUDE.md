@@ -17,7 +17,9 @@ limits; read it before changing anything.
   branch by hand: the workflow replaces it.
 - The page of `main` is public at https://eu-law.tesons.dev/ (GitHub Pages, `.github/workflows/pages.yml`): a merge
   that changes `timeline.html` or `timeline-titles/` is published by itself. Merging is publishing.
-- The page's own script has no tests. Check a change to the page in a browser, at a wide width and at a phone's (420 px; time runs down the page where the drawing has less than 560 px), in
+- The page's own script is checked by `python3 tools/check_page.py` (about 3 seconds, needs Chrome): it must print one
+  line that ends in "no fault". Run it after every build that changed the template or the data. It does not look at
+  the picture, so also check a change to the page in a browser, at a wide width and at a phone's (420 px; time runs down the page where the drawing has less than 560 px), in
   English and one other language. `.claude/skills/timeline-provision-notes/scripts/screenshot.sh` takes the pictures.
 
 ## Rules

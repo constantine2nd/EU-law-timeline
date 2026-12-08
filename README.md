@@ -174,11 +174,28 @@ take under a second. On GitHub they run on every push to `main` and on every pul
 | `tests/test_build.py` | The faults the build finds in a language file and in the notes, and the page and titles it writes |
 | `tests/test_refresh.py` | That a failed fetch builds nothing |
 | `tests/test_changes.py` | What `tools/changes.py` says about a refresh, and that it says nothing when only the date of the check changed |
+| `tests/test_check_page.py` | The marks `tools/check_page.py` expects for an act and the faults it finds in what the page drew; Chrome is never started |
 | `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html` and `timeline-titles/` are what the build writes, the data holds the acts of the `ACTS` list |
 
+### The page's script
+
+```
+python3 tools/check_page.py
+```
+
+The page's own script (the drawing, the details, the languages in the browser) is not covered by the tests above.
+This check opens the built page in headless Chrome three times (wide in English, narrow in English, wide in German),
+chooses every act, selects every mark and compares with the data: the script raises no error, every act is in the
+list, an act has as many marks as the data has dates and dated documents for it, every mark has a label and its
+details a link to EUR-Lex, the links are those of the data and each is in a language Cellar has the document in. It
+takes about 3 seconds, needs Chrome or Chromium (`CHROME` names another one) and asks nothing of the internet. On
+GitHub it runs with the tests, as the job "page".
+
+It does not look at the picture: a mark at the wrong place on the axis, a colour, or a text that is cut off is still
+for a person to see in a browser. `tests/test_check_page.py` tests the check itself, without Chrome.
+
 `test_repository.py` fails when the template, a language file, the notes or the data was changed without a build:
-run `python3 tools/build_timeline.py` and commit the page with the change. The page's own script (the drawing, the
-details, the languages in the browser) has no tests: check it in a browser.
+run `python3 tools/build_timeline.py` and commit the page with the change.
 
 ## Limits
 
