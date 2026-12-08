@@ -121,6 +121,8 @@
   .orderbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
   /* a label that lies on a line (narrow screens): a rim in the background colour keeps it readable */
   svg text.halo { paint-order: stroke; stroke: var(--band); stroke-width: 4px; stroke-linejoin: round; }
+  /* a date: the rim also fills the gaps between its words, where a dot of the line of today would show */
+  svg text.flag.halo { stroke-width: 8px; }
   svg text.today { fill: var(--text-primary); font-weight: 600; }
   .band { fill: var(--band); }
   .grid { stroke: var(--grid); stroke-width: 1; }
@@ -198,6 +200,8 @@
       overscroll-behavior: contain; border-radius: 16px 16px 0 0; border-bottom: 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .28);
       padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
     #panel.sheet .close { display: inline-flex; }
+    /* An act's overview is long and is about no mark that must stay in sight: it may take most of the screen. */
+    #panel.sheet.tall { max-height: 85vh; max-height: 85dvh; }
   }
   .linklike { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
 
@@ -928,7 +932,8 @@
         } else if (row.key === "applies") {
           g.appendChild(svg("rect", { x: m.x - 8, y: m.y - flagH / 2, width: colW.applies - 2, height: flagH, "class": "hit" }));
           g.appendChild(shape(KINDS[i.kind], m.x, m.y));
-          g.appendChild(svg("text", { x: m.x + 12, y: m.y + 3, "class": "flag" }, nice(i.date)));
+          // halo: the line of today runs behind a date that is near today, and must not strike it through
+          g.appendChild(svg("text", { x: m.x + 12, y: m.y + 3, "class": "flag halo" }, nice(i.date)));
           where[i.id] = { x: m.x, y: m.y };
         } else {
           // The click area is as big as the neighbours allow (at most 26 by 26) and never overlaps one of theirs.
@@ -1102,6 +1107,7 @@
     var act = state.selectedAct && actOf(state.selectedAct);
     panel.textContent = "";
     panel.classList.toggle("sheet", !!(item || act));
+    panel.classList.toggle("tall", !!act && !item);
     if (item || act) {
       var close = el("button", { type: "button", "class": "btn close" }, T("Close"));
       close.appendChild(el("span", { "class": "sr-only" }, T(" the details")));
@@ -1321,6 +1327,12 @@
     list.value = state.act;
   }
   document.getElementById("act").addEventListener("change", function () { showAct(this.value); });
+  // Where the details are a sheet over the page, "About this page" would open behind them: the sheet gives way.
+  document.querySelector("details.about").addEventListener("toggle", function () {
+    if (!this.open || getComputedStyle(document.getElementById("panel")).position !== "fixed") return;
+    deselect();
+    this.querySelector("summary").focus({ preventScroll: true });   // deselect() moved the focus to the mark
+  });
   // The texts that are written in the page itself: each keeps its English text and shows it in the language chosen.
   function drawStatic() {
     document.documentElement.lang = language().code || LANG;
