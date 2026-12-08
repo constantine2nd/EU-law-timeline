@@ -1,14 +1,24 @@
-# Asks EUR-Lex once a month for every document the page links to, and fails when one is not found or could not be
-# checked. The weekly refresh checks the links of new documents only; this one finds a link that stopped working.
+# Asks EUR-Lex every week whether it has the documents the page links to, and fails when one is not found or could
+# not be checked. The weekly refresh checks the links of new documents only; this one finds a link that stopped working.
 #
-# One request for each document, 10 seconds apart as EUR-Lex asks of robots: about 95 minutes for 565 documents.
+# Every week: the acts of priority 1, and one part in four of the other acts, so that every link is asked for at
+# least once in four weeks (tools/check_links.py --week). About 185 documents a week, one request each, 10 seconds
+# apart as EUR-Lex asks of robots: a little over half an hour. From "Run workflow" with "all" it asks for every
+# document, which takes over an hour and a half.
+#
+# Thursdays, so that it never runs beside the refresh (Mondays): two checks at once would halve the 10 seconds.
 # It changes nothing in the repository. A failed run sends GitHub's usual message to whoever watches the Actions.
 name: Links
 
 on:
   schedule:
-    - cron: "41 3 2 * *"   # the 2nd of each month, 03:41 UTC
+    - cron: "41 3 * * 4"   # Thursdays, 03:41 UTC
   workflow_dispatch:
+    inputs:
+      all:
+        description: "Every document of every act (over an hour and a half)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -30,10 +40,18 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
-      - name: Ask EUR-Lex for every document
+      - name: Ask EUR-Lex
+        env:
+          ALL: ${{ inputs.all }}
         run: |
+          if [ "$ALL" = true ]; then
+            turn=()
+          else
+            # the ISO week's number without a leading zero
+            turn=(--week "$((10#$(date -u +%V)))")
+          fi
           code=0
-          python3 tools/check_links.py > "$RUNNER_TEMP/links.md" || code=$?
+          python3 tools/check_links.py "${turn[@]}" > "$RUNNER_TEMP/links.md" || code=$?
           cat "$RUNNER_TEMP/links.md"
           { echo "### Links to EUR-Lex"; echo; cat "$RUNNER_TEMP/links.md"; } >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

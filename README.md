@@ -137,19 +137,29 @@ and its priority. Add the act's name to each file in `tools/lang`; the build say
 ### Links to EUR-Lex
 
 ```
-python3 tools/check_links.py
+python3 tools/check_links.py --act 32024R1689
 ```
 
-It asks EUR-Lex for every document the page links to and lists the ones that were not found (EUR-Lex answers 404 for a
-document it does not have) or could not be checked (no reply, or another answer, twice). It makes one request for each
-document, at the link stored with it, 10 seconds apart: that is what EUR-Lex asks of robots in its `robots.txt`, so
-all 565 documents take about 95 minutes. With `--new <folder>` it asks only for the documents that
-`<folder>/ai-acts.json` does not have.
+It asks EUR-Lex for the documents the page links to and lists the ones that were not found (EUR-Lex answers 404 for a
+document it does not have) or could not be checked (no reply, or another answer, twice), then says for each act how
+many links it has and how many of them failed. It makes one request for each document, at the link stored with it,
+10 seconds from one request to the next: that is what EUR-Lex asks of robots in its `robots.txt`. Never run two
+checks at the same time.
+
+| Option | Which documents |
+|---|---|
+| none | Every document of every act: 565 today, over an hour and a half |
+| `--act <CELEX>` | Those of one act (the AI Act has 20: about 3 minutes); can be given more than once |
+| `--week <number>` | The week's turn: the acts of priority 1, and one part in four of the other acts. The parts have about as many documents each (about 185 a week with those of priority 1: a little over half an hour), so four weeks in a row ask for every document |
+| `--new <folder>` | Only the documents that `<folder>/ai-acts.json` does not have; can be combined with the others |
+
+A document on the timeline of two acts is asked for once, and a fault names both acts.
 
 On GitHub the weekly refresh checks the links of the new documents and puts the result in its pull request; a link
-that was not found fails the run. The workflow `.github/workflows/links.yml` checks every link on the 2nd of each
-month, and from the button "Run workflow"; it fails when a link is not found or could not be checked, and changes
-nothing in the repository.
+that was not found fails the run. The workflow `.github/workflows/links.yml` runs the week's turn every Thursday, so
+the acts of priority 1 are checked every week and the others every fourth week. From the button "Run workflow" with
+"all" it asks for every document. It fails when a link is not found or could not be checked, and changes nothing in
+the repository.
 
 What the check does not show: that a link opens the document in the language of the page. For a document in a
 language it does not have, EUR-Lex answers with the document in another language, not with an error; the page takes
@@ -187,7 +197,7 @@ take under a second. On GitHub they run on every push to `main` and on every pul
 | `tests/test_build.py` | The faults the build finds in a language file and in the notes, and the page and titles it writes |
 | `tests/test_refresh.py` | That a failed fetch builds nothing |
 | `tests/test_changes.py` | What `tools/changes.py` says about a refresh, and that it says nothing when only the date of the check changed |
-| `tests/test_check_links.py` | Which links are asked for and how far apart, and what counts as not found or not checked; EUR-Lex is never asked |
+| `tests/test_check_links.py` | Which links are asked for (all, an act's, a week's turn, the new ones) and how far apart, and what counts as not found or not checked; EUR-Lex is never asked |
 | `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html` and `timeline-titles/` are what the build writes, the data holds the acts of the `ACTS` list |
 
 `test_repository.py` fails when the template, a language file, the notes or the data was changed without a build:
