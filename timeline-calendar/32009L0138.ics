@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Solvency II (EU law timeline)
+BEGIN:VEVENT
+UID:32009L0138-2010-01-06-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20100106
+SUMMARY:Solvency II: entry into force
+DESCRIPTION:Entry into force of Solvency II (32009L0138).\n\nThe date is as
+  Cellar\, the database of the EU Publications Office\, records it.\n\nThe 
+ act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32009L0138&m
+ ark=2010-01-06
+URL:https://eu-law.tesons.dev/#act=32009L0138&mark=2010-01-06
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32009L0138-2015-03-31-transposition@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20150331
+SUMMARY:Solvency II: transposition deadline
+DESCRIPTION:Transposition deadline of Solvency II (32009L0138).\n\nThe date
+  is as Cellar\, the database of the EU Publications Office\, records it.\n
+ \nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32009L
+ 0138&mark=2015-03-31
+URL:https://eu-law.tesons.dev/#act=32009L0138&mark=2015-03-31
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32009L0138-2016-01-01-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20160101
+SUMMARY:Solvency II: application date
+DESCRIPTION:Application date of Solvency II (32009L0138).\n\nThe date is as
+  Cellar\, the database of the EU Publications Office\, records it.\n\nThe 
+ act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32009L0138&m
+ ark=2016-01-01
+URL:https://eu-law.tesons.dev/#act=32009L0138&mark=2016-01-01
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

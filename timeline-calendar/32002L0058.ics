@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:ePrivacy Directive (EU law timeline)
+BEGIN:VEVENT
+UID:32002L0058-2002-07-31-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20020731
+SUMMARY:ePrivacy Directive: entry into force
+DESCRIPTION:Entry into force of ePrivacy Directive (32002L0058).\n\nThe dat
+ e is as Cellar\, the database of the EU Publications Office\, records it.\
+ n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32002
+ L0058&mark=2002-07-31
+URL:https://eu-law.tesons.dev/#act=32002L0058&mark=2002-07-31
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

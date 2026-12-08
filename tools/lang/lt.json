@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Projektas, jo kodas ir istorija GitHub",
   "From Cellar: the act's field {field}.": "Iš Cellar: akto laukas {field}.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Iš Cellar: data yra dokumento laukas {field}, o ryšys {relation} sieja dokumentą su aktu.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Iš Cellar: ryšys {relation} sieja dokumentą su aktu. Data paimta iš dokumento numerio."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Iš Cellar: ryšys {relation} sieja dokumentą su aktu. Data paimta iš dokumento numerio.",
+  "What is ahead": "Kas laukia",
+  "No date of this act is ahead.": "Šis aktas neturi būsimų datų.",
+  "next: {date}": "kita: {date}",
+  "Calendar file of this act's dates": "Kalendoriaus failas su šio akto datomis"
  }
 }

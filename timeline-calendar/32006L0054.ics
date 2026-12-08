@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Gender Equality Directive (recast) (EU law timeline)
+BEGIN:VEVENT
+UID:32006L0054-2006-08-15-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20060815
+SUMMARY:Gender Equality Directive (recast): entry into force
+DESCRIPTION:Entry into force of Gender Equality Directive (recast) (32006L0
+ 054).\n\nThe date is as Cellar\, the database of the EU Publications Offic
+ e\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.teson
+ s.dev/#act=32006L0054&mark=2006-08-15
+URL:https://eu-law.tesons.dev/#act=32006L0054&mark=2006-08-15
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32006L0054-2008-08-15-transposition@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20080815
+SUMMARY:Gender Equality Directive (recast): transposition deadline
+DESCRIPTION:Transposition deadline of Gender Equality Directive (recast) (3
+ 2006L0054).\n\nThe date is as Cellar\, the database of the EU Publications
+  Office\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law
+ .tesons.dev/#act=32006L0054&mark=2008-08-15
+URL:https://eu-law.tesons.dev/#act=32006L0054&mark=2008-08-15
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

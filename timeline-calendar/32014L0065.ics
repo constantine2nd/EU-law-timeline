@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:MiFID II (EU law timeline)
+BEGIN:VEVENT
+UID:32014L0065-2014-07-02-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20140702
+SUMMARY:MiFID II: entry into force
+DESCRIPTION:Entry into force of MiFID II (32014L0065).\n\nThe date is as Ce
+ llar\, the database of the EU Publications Office\, records it.\n\nThe act
+ 's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32014L0065&mark
+ =2014-07-02
+URL:https://eu-law.tesons.dev/#act=32014L0065&mark=2014-07-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32014L0065-2016-07-03-transposition@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20160703
+SUMMARY:MiFID II: transposition deadline
+DESCRIPTION:Transposition deadline of MiFID II (32014L0065).\n\nThe date is
+  as Cellar\, the database of the EU Publications Office\, records it.\n\nT
+ he act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32014L006
+ 5&mark=2016-07-03
+URL:https://eu-law.tesons.dev/#act=32014L0065&mark=2016-07-03
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

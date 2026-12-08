@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Digital Markets Act (EU law timeline)
+BEGIN:VEVENT
+UID:32022R1925-2022-11-01-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20221101
+SUMMARY:Digital Markets Act: entry into force
+DESCRIPTION:Entry into force of Digital Markets Act (32022R1925).\n\nThe da
+ te is as Cellar\, the database of the EU Publications Office\, records it.
+ \n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=3202
+ 2R1925&mark=2022-11-01
+URL:https://eu-law.tesons.dev/#act=32022R1925&mark=2022-11-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32022R1925-2023-05-02-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20230502
+SUMMARY:Digital Markets Act: application date
+DESCRIPTION:Application date of Digital Markets Act (32022R1925).\n\nThe da
+ te is as Cellar\, the database of the EU Publications Office\, records it.
+ \n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=3202
+ 2R1925&mark=2023-05-02
+URL:https://eu-law.tesons.dev/#act=32022R1925&mark=2023-05-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32022R1925-2023-06-25-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20230625
+SUMMARY:Digital Markets Act: application date
+DESCRIPTION:Application date of Digital Markets Act (32022R1925).\n\nThe da
+ te is as Cellar\, the database of the EU Publications Office\, records it.
+ \n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=3202
+ 2R1925&mark=2023-06-25
+URL:https://eu-law.tesons.dev/#act=32022R1925&mark=2023-06-25
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

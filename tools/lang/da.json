@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Projektet, dets kode og dets historik på GitHub",
   "From Cellar: the act's field {field}.": "Fra Cellar: retsaktens felt {field}.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Fra Cellar: datoen er dokumentets felt {field}, og relationen {relation} knytter dokumentet til retsakten.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Fra Cellar: relationen {relation} knytter dokumentet til retsakten. Datoen er taget fra dokumentets nummer."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Fra Cellar: relationen {relation} knytter dokumentet til retsakten. Datoen er taget fra dokumentets nummer.",
+  "What is ahead": "Hvad der kommer",
+  "No date of this act is ahead.": "Denne retsakt har ingen kommende datoer.",
+  "next: {date}": "næste: {date}",
+  "Calendar file of this act's dates": "Kalenderfil med denne retsakts datoer"
  }
 }

@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Projekt, njegova koda in zgodovina na GitHubu",
   "From Cellar: the act's field {field}.": "Iz Cellarja: polje {field} akta.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Iz Cellarja: datum je polje {field} dokumenta, razmerje {relation} pa povezuje dokument z aktom.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Iz Cellarja: razmerje {relation} povezuje dokument z aktom. Datum je vzet iz številke dokumenta."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Iz Cellarja: razmerje {relation} povezuje dokument z aktom. Datum je vzet iz številke dokumenta.",
+  "What is ahead": "Kaj sledi",
+  "No date of this act is ahead.": "Ta akt nima nobenega prihodnjega datuma.",
+  "next: {date}": "naslednji: {date}",
+  "Calendar file of this act's dates": "Koledarska datoteka z datumi tega akta"
  }
 }

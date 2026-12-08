@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Het project, de code en de geschiedenis ervan op GitHub",
   "From Cellar: the act's field {field}.": "Uit Cellar: het veld {field} van de handeling.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Uit Cellar: de datum is het veld {field} van het document, en de relatie {relation} verbindt het document met de handeling.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Uit Cellar: de relatie {relation} verbindt het document met de handeling. De datum is afgeleid uit het nummer van het document."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Uit Cellar: de relatie {relation} verbindt het document met de handeling. De datum is afgeleid uit het nummer van het document.",
+  "What is ahead": "Wat eraan komt",
+  "No date of this act is ahead.": "Voor deze handeling staat geen datum meer op komst.",
+  "next: {date}": "volgende: {date}",
+  "Calendar file of this act's dates": "Agendabestand met de data van deze handeling"
  }
 }

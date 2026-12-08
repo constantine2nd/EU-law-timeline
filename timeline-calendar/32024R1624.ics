@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Anti-Money Laundering Regulation (EU law timeline)
+BEGIN:VEVENT
+UID:32024R1624-2024-07-09-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20240709
+SUMMARY:Anti-Money Laundering Regulation: entry into force
+DESCRIPTION:Entry into force of Anti-Money Laundering Regulation (32024R162
+ 4).\n\nThe date is as Cellar\, the database of the EU Publications Office\
+ , records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.
+ dev/#act=32024R1624&mark=2024-07-09
+URL:https://eu-law.tesons.dev/#act=32024R1624&mark=2024-07-09
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R1624-2027-07-10-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270710
+SUMMARY:Anti-Money Laundering Regulation: application date
+DESCRIPTION:Application date of Anti-Money Laundering Regulation (32024R162
+ 4).\n\nThe date is as Cellar\, the database of the EU Publications Office\
+ , records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.
+ dev/#act=32024R1624&mark=2027-07-10
+URL:https://eu-law.tesons.dev/#act=32024R1624&mark=2027-07-10
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R1624-2029-07-10-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20290710
+SUMMARY:Anti-Money Laundering Regulation: application date
+DESCRIPTION:Application date of Anti-Money Laundering Regulation (32024R162
+ 4).\n\nThe date is as Cellar\, the database of the EU Publications Office\
+ , records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.
+ dev/#act=32024R1624&mark=2029-07-10
+URL:https://eu-law.tesons.dev/#act=32024R1624&mark=2029-07-10
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

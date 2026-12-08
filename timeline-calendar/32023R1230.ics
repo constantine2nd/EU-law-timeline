@@ -1,0 +1,66 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Machinery Regulation (EU law timeline)
+BEGIN:VEVENT
+UID:32023R1230-2023-07-19-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20230719
+SUMMARY:Machinery Regulation: entry into force
+DESCRIPTION:Entry into force of Machinery Regulation (32023R1230).\n\nThe d
+ ate is as Cellar\, the database of the EU Publications Office\, records it
+ .\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=320
+ 23R1230&mark=2023-07-19
+URL:https://eu-law.tesons.dev/#act=32023R1230&mark=2023-07-19
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32023R1230-2024-01-20-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20240120
+SUMMARY:Machinery Regulation: application date
+DESCRIPTION:Application date of Machinery Regulation (32023R1230).\n\nThe d
+ ate is as Cellar\, the database of the EU Publications Office\, records it
+ .\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=320
+ 23R1230&mark=2024-01-20
+URL:https://eu-law.tesons.dev/#act=32023R1230&mark=2024-01-20
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32023R1230-2024-07-20-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20240720
+SUMMARY:Machinery Regulation: application date
+DESCRIPTION:Application date of Machinery Regulation (32023R1230).\n\nThe d
+ ate is as Cellar\, the database of the EU Publications Office\, records it
+ .\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=320
+ 23R1230&mark=2024-07-20
+URL:https://eu-law.tesons.dev/#act=32023R1230&mark=2024-07-20
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32023R1230-2026-10-20-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261020
+SUMMARY:Machinery Regulation: application date
+DESCRIPTION:Application date of Machinery Regulation (32023R1230).\n\nThe d
+ ate is as Cellar\, the database of the EU Publications Office\, records it
+ .\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=320
+ 23R1230&mark=2026-10-20
+URL:https://eu-law.tesons.dev/#act=32023R1230&mark=2026-10-20
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32023R1230-2027-01-20-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270120
+SUMMARY:Machinery Regulation: application date
+DESCRIPTION:Application date of Machinery Regulation (32023R1230).\n\nThe d
+ ate is as Cellar\, the database of the EU Publications Office\, records it
+ .\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=320
+ 23R1230&mark=2027-01-20
+URL:https://eu-law.tesons.dev/#act=32023R1230&mark=2027-01-20
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

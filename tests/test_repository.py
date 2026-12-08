@@ -24,6 +24,7 @@ class Built(unittest.TestCase):
         cls.folder = tempfile.TemporaryDirectory()
         out = pathlib.Path(cls.folder.name)
         with mock.patch.object(build, "OUT", out / "timeline.html"), mock.patch.object(build, "TITLES_OUT", out / "timeline-titles"), \
+                mock.patch.object(build, "CALENDARS_OUT", out / "timeline-calendar"), \
                 mock.patch.object(build, "ROOT", out), faults() as cls.said, contextlib.redirect_stdout(io.StringIO()):
             cls.page = build.build()
 
@@ -46,6 +47,14 @@ class Built(unittest.TestCase):
         self.assertEqual((different, missing), ([], []), "run python3 tools/build_timeline.py")
 
 
+    def test_the_committed_calendars_are_the_built_ones(self):
+        built, committed = self.page.with_name("timeline-calendar"), ROOT / "timeline-calendar"
+        names = sorted(path.name for path in built.iterdir())
+        self.assertEqual(sorted(path.name for path in committed.iterdir()), names)
+        _, different, missing = filecmp.cmpfiles(built, committed, names, shallow=False)
+        self.assertEqual((different, missing), ([], []), "run python3 tools/build_timeline.py")
+
+
 class Sources(unittest.TestCase):
     def test_every_kind_of_mark_of_the_page_has_a_source_but_the_date_from_the_acts_text(self):
         template = (ROOT / "tools" / "timeline.template.html").read_text(encoding="utf-8")
@@ -57,6 +66,18 @@ class Sources(unittest.TestCase):
 
 class Published(unittest.TestCase):
     """What goes online with the page."""
+
+    def test_the_workflow_publishes_the_calendars_the_page_links_to(self):
+        workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        self.assertIn("cp -r timeline-calendar _site/", workflow)
+        self.assertIn("- timeline-calendar/**", workflow)
+        self.assertIn('href: "timeline-calendar/"', (ROOT / "tools" / "timeline.template.html").read_text(encoding="utf-8"))
+
+    def test_a_calendar_calls_a_date_what_the_page_calls_its_mark(self):
+        template = (ROOT / "tools" / "timeline.template.html").read_text(encoding="utf-8")
+        labels = dict(re.findall(r'^    (\w+): \{ label: "([^"]+)"', template, re.MULTILINE))
+        for kind, label in build.CALENDAR_KINDS.items():
+            self.assertEqual(labels[kind], label)
 
     def test_the_preview_picture_is_the_size_the_page_says(self):
         picture = (ROOT / "preview.png").read_bytes()

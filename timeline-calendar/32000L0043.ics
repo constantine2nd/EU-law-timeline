@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Racial Equality Directive (EU law timeline)
+BEGIN:VEVENT
+UID:32000L0043-2000-07-19-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20000719
+SUMMARY:Racial Equality Directive: entry into force
+DESCRIPTION:Entry into force of Racial Equality Directive (32000L0043).\n\n
+ The date is as Cellar\, the database of the EU Publications Office\, recor
+ ds it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#ac
+ t=32000L0043&mark=2000-07-19
+URL:https://eu-law.tesons.dev/#act=32000L0043&mark=2000-07-19
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32000L0043-2003-07-19-transposition@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20030719
+SUMMARY:Racial Equality Directive: transposition deadline
+DESCRIPTION:Transposition deadline of Racial Equality Directive (32000L0043
+ ).\n\nThe date is as Cellar\, the database of the EU Publications Office\,
+  records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.d
+ ev/#act=32000L0043&mark=2003-07-19
+URL:https://eu-law.tesons.dev/#act=32000L0043&mark=2003-07-19
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

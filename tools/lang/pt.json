@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "O projeto, o seu código e o seu histórico no GitHub",
   "From Cellar: the act's field {field}.": "Do Cellar: o campo {field} do ato.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Do Cellar: a data é o campo {field} do documento, e a relação {relation} liga o documento ao ato.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Do Cellar: a relação {relation} liga o documento ao ato. A data é retirada do número do documento."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Do Cellar: a relação {relation} liga o documento ao ato. A data é retirada do número do documento.",
+  "What is ahead": "O que está para vir",
+  "No date of this act is ahead.": "Este ato não tem nenhuma data por vir.",
+  "next: {date}": "próxima: {date}",
+  "Calendar file of this act's dates": "Ficheiro de calendário com as datas deste ato"
  }
 }

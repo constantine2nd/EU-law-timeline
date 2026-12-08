@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Unfair Commercial Practices Directive (EU law timeline)
+BEGIN:VEVENT
+UID:32005L0029-2005-06-12-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20050612
+SUMMARY:Unfair Commercial Practices Directive: entry into force
+DESCRIPTION:Entry into force of Unfair Commercial Practices Directive (3200
+ 5L0029).\n\nThe date is as Cellar\, the database of the EU Publications Of
+ fice\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.te
+ sons.dev/#act=32005L0029&mark=2005-06-12
+URL:https://eu-law.tesons.dev/#act=32005L0029&mark=2005-06-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32005L0029-2007-06-12-transposition@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20070612
+SUMMARY:Unfair Commercial Practices Directive: transposition deadline
+DESCRIPTION:Transposition deadline of Unfair Commercial Practices Directive
+  (32005L0029).\n\nThe date is as Cellar\, the database of the EU Publicati
+ ons Office\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-
+ law.tesons.dev/#act=32005L0029&mark=2007-06-12
+URL:https://eu-law.tesons.dev/#act=32005L0029&mark=2007-06-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32005L0029-2007-12-12-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20071212
+SUMMARY:Unfair Commercial Practices Directive: application date
+DESCRIPTION:Application date of Unfair Commercial Practices Directive (3200
+ 5L0029).\n\nThe date is as Cellar\, the database of the EU Publications Of
+ fice\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.te
+ sons.dev/#act=32005L0029&mark=2007-12-12
+URL:https://eu-law.tesons.dev/#act=32005L0029&mark=2007-12-12
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

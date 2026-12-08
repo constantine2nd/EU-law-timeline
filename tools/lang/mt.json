@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Il-proġett, il-kodiċi tiegħu u l-istorja tiegħu fuq GitHub",
   "From Cellar: the act's field {field}.": "Minn Cellar: il-qasam {field} tal-att.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Minn Cellar: id-data hija l-qasam {field} tad-dokument, u r-relazzjoni {relation} torbot id-dokument mal-att.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Minn Cellar: ir-relazzjoni {relation} torbot id-dokument mal-att. Id-data hija meħuda min-numru tad-dokument."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Minn Cellar: ir-relazzjoni {relation} torbot id-dokument mal-att. Id-data hija meħuda min-numru tad-dokument.",
+  "What is ahead": "X'ġej",
+  "No date of this act is ahead.": "Dan l-att m'għandu l-ebda data li ġejja.",
+  "next: {date}": "li jmiss: {date}",
+  "Calendar file of this act's dates": "Fajl tal-kalendarju bid-dati ta' dan l-att"
  }
 }

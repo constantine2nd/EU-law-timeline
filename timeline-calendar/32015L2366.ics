@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Payment Services Directive 2 (EU law timeline)
+BEGIN:VEVENT
+UID:32015L2366-2016-01-12-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20160112
+SUMMARY:Payment Services Directive 2: entry into force
+DESCRIPTION:Entry into force of Payment Services Directive 2 (32015L2366).\
+ n\nThe date is as Cellar\, the database of the EU Publications Office\, re
+ cords it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/
+ #act=32015L2366&mark=2016-01-12
+URL:https://eu-law.tesons.dev/#act=32015L2366&mark=2016-01-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32015L2366-2018-01-13-transposition@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20180113
+SUMMARY:Payment Services Directive 2: transposition deadline
+DESCRIPTION:Transposition deadline of Payment Services Directive 2 (32015L2
+ 366).\n\nThe date is as Cellar\, the database of the EU Publications Offic
+ e\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.teson
+ s.dev/#act=32015L2366&mark=2018-01-13
+URL:https://eu-law.tesons.dev/#act=32015L2366&mark=2018-01-13
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

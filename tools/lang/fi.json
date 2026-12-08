@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Projekti, sen koodi ja historia GitHubissa",
   "From Cellar: the act's field {field}.": "Cellarista: säädöksen kenttä {field}.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Cellarista: päivämäärä on asiakirjan kenttä {field}, ja suhde {relation} liittää asiakirjan säädökseen.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Cellarista: suhde {relation} liittää asiakirjan säädökseen. Päivämäärä on otettu asiakirjan numerosta."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Cellarista: suhde {relation} liittää asiakirjan säädökseen. Päivämäärä on otettu asiakirjan numerosta.",
+  "What is ahead": "Mitä on tulossa",
+  "No date of this act is ahead.": "Tällä säädöksellä ei ole tulevia päivämääriä.",
+  "next: {date}": "seuraava: {date}",
+  "Calendar file of this act's dates": "Kalenteritiedosto tämän säädöksen päivämääristä"
  }
 }

@@ -1,0 +1,54 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Cyber Resilience Act (EU law timeline)
+BEGIN:VEVENT
+UID:32024R2847-2024-12-10-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20241210
+SUMMARY:Cyber Resilience Act: entry into force
+DESCRIPTION:Entry into force of Cyber Resilience Act (32024R2847).\n\nThe d
+ ate is as Cellar\, the database of the EU Publications Office\, records it
+ .\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=320
+ 24R2847&mark=2024-12-10
+URL:https://eu-law.tesons.dev/#act=32024R2847&mark=2024-12-10
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R2847-2026-06-11-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260611
+SUMMARY:Cyber Resilience Act: application date
+DESCRIPTION:Application date of Cyber Resilience Act (32024R2847).\n\nThe d
+ ate is as Cellar\, the database of the EU Publications Office\, records it
+ .\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=320
+ 24R2847&mark=2026-06-11
+URL:https://eu-law.tesons.dev/#act=32024R2847&mark=2026-06-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R2847-2026-09-11-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260911
+SUMMARY:Cyber Resilience Act: application date
+DESCRIPTION:Application date of Cyber Resilience Act (32024R2847).\n\nThe d
+ ate is as Cellar\, the database of the EU Publications Office\, records it
+ .\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=320
+ 24R2847&mark=2026-09-11
+URL:https://eu-law.tesons.dev/#act=32024R2847&mark=2026-09-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R2847-2027-12-11-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20271211
+SUMMARY:Cyber Resilience Act: application date
+DESCRIPTION:Application date of Cyber Resilience Act (32024R2847).\n\nThe d
+ ate is as Cellar\, the database of the EU Publications Office\, records it
+ .\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=320
+ 24R2847&mark=2027-12-11
+URL:https://eu-law.tesons.dev/#act=32024R2847&mark=2027-12-11
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

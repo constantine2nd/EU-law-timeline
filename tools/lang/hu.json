@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "A projekt, a kódja és az előzményei a GitHubon",
   "From Cellar: the act's field {field}.": "A Cellarból: a jogi aktus {field} mezője.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "A Cellarból: a dátum a dokumentum {field} mezője, a {relation} kapcsolat pedig a dokumentumot a jogi aktushoz köti.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "A Cellarból: a {relation} kapcsolat a dokumentumot a jogi aktushoz köti. A dátum a dokumentum számából származik."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "A Cellarból: a {relation} kapcsolat a dokumentumot a jogi aktushoz köti. A dátum a dokumentum számából származik.",
+  "What is ahead": "Mi következik",
+  "No date of this act is ahead.": "Ennek a jogi aktusnak nincs hátralévő dátuma.",
+  "next: {date}": "következő: {date}",
+  "Calendar file of this act's dates": "Naptárfájl a jogi aktus dátumaival"
  }
 }

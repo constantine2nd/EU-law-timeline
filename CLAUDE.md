@@ -16,7 +16,7 @@ limits; read it before changing anything.
   proposes a refresh as a pull request from the branch `refresh` when Cellar's data changed. Never push to that
   branch by hand: the workflow replaces it.
 - The page of `main` is public at https://eu-law.tesons.dev/ (GitHub Pages, `.github/workflows/pages.yml`): a merge
-  that changes `timeline.html` or `timeline-titles/` is published by itself. Merging is publishing.
+  that changes `timeline.html`, `timeline-titles/` or `timeline-calendar/` is published by itself. Merging is publishing.
 - The page's own script is checked by `python3 tools/check_page.py` (about 3 seconds, needs Chrome): it must print one
   line that ends in "no fault". Run it after every build that changed the template or the data. It does not look at
   the picture, so also check a change to the page in a browser, at a wide width and at a phone's (420 px; time runs down the page where the drawing has less than 560 px), in
@@ -24,7 +24,7 @@ limits; read it before changing anything.
 
 ## Rules
 
-- `timeline.html` and `timeline-titles/*.js` are built. Change `tools/timeline.template.html`, `tools/lang/*.json`,
+- `timeline.html`, `timeline-titles/*.js` and `timeline-calendar/*.ics` are built. Change `tools/timeline.template.html`, `tools/lang/*.json`,
   `tools/provisions.json` or the fetch script, then build. Both the source and the built page are committed.
 - `data/*.json` comes from Cellar, through the refresh only. Never edit it by hand, and never "correct" a date in it:
   the page shows Cellar's data as Cellar records it and says where it looks wrong.

@@ -33,6 +33,20 @@ Selecting a mark shows its details and a link to EUR-Lex; selecting the act's na
 document that is on the timeline of two acts (the Digital Omnibus on AI is also the AI Act's amendment) has a link in its
 details to the other timeline. The table under the timeline lists the same documents.
 
+The overview of an act has a list "What is ahead": the act's dates after today, the nearest first, each with the
+days left (in the words of the browser, so with the right plural in every language) and, where the act has notes, what
+starts to apply. Selecting a date in it selects its mark. An act with a date ahead says so in the list "Act"
+("AI Act · next: 2 Dec 2027"), so a reader sees where something is coming without the acts being put on one
+timeline: every act stays on its own. A date the act's text no longer has is not ahead. Cellar's "Other deadlines",
+which come without saying what they are for, are not in the list.
+
+The overview also links to the act's calendar file, `timeline-calendar/<CELEX number>.ics`: one whole-day entry for
+each date of the row "Applies" and for the end of validity, past ones too, with the note where there is one, in
+English. A calendar can open the file or, online, subscribe to its address
+(`https://eu-law.tesons.dev/timeline-calendar/32024R1689.ics`); a reader who follows three acts subscribes to three
+files. The build writes the files, one for each act that has such a date, and removes the file of an act that left.
+**Keep that folder beside `timeline.html`** too.
+
 The details of a mark also say where it comes from in Cellar: the field that holds its date (for an application date,
 `resource_legal_date_entry-into-force`) and, for a linked document, the relation that links it to the act (for an
 amendment, `resource_legal_amends_resource_legal`). The date of a consolidated version is read from the document's
@@ -119,6 +133,7 @@ If Cellar really dropped the documents, run `python3 tools/refresh.py --force`.
 | `tools/provisions.json` | Kept by hand: which provisions start to apply on which date |
 | `data/titles.json` | The documents' titles in the 23 other languages, from the same refresh |
 | `timeline-titles/*.js` | Built from it: the titles of one language, loaded by the page when it is chosen |
+| `timeline-calendar/*.ics` | Built: the calendar file of one act, which the act's overview links to |
 | `tools/lang/*.json` | One file a language: the page's texts and the names of the acts in it |
 | `tools/refresh.py` | Both, in that order |
 | `tools/changes.py` | What a refresh changed, in words: for the pull request of the weekly refresh |
@@ -146,8 +161,8 @@ and its priority. Add the act's name to each file in `tools/lang`; the build say
 ## Publishing
 
 The workflow `.github/workflows/pages.yml` publishes the page with GitHub Pages at https://eu-law.tesons.dev/ whenever
-`timeline.html` or `timeline-titles/` changes on `main`, so a merged weekly refresh is online a minute later. It
-publishes the page (as `index.html`), its titles and `preview.png` only, after running the tests. The address of an act stays the
+`timeline.html`, `timeline-titles/` or `timeline-calendar/` changes on `main`, so a merged weekly refresh is online a minute later. It
+publishes the page (as `index.html`), its titles, the calendar files and `preview.png` only, after running the tests. The address of an act stays the
 same in form: `https://eu-law.tesons.dev/#act=32016R0679&lang=de`.
 
 A link to the page shows in a chat or on a network with a title, a description and the picture `preview.png`
@@ -171,10 +186,10 @@ take under a second. On GitHub they run on every push to `main` and on every pul
 | File | What |
 |---|---|
 | `tests/test_fetch.py` | What the fetch makes of Cellar's rows, and that a failed, cut-short or smaller reply leaves the stored data as it was |
-| `tests/test_build.py` | The faults the build finds in a language file and in the notes, and the page and titles it writes |
+| `tests/test_build.py` | The faults the build finds in a language file and in the notes, and the page, titles and calendar files it writes |
 | `tests/test_refresh.py` | That a failed fetch builds nothing |
 | `tests/test_changes.py` | What `tools/changes.py` says about a refresh, and that it says nothing when only the date of the check changed |
-| `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html` and `timeline-titles/` are what the build writes, the data holds the acts of the `ACTS` list |
+| `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html`, `timeline-titles/` and `timeline-calendar/` are what the build writes, the data holds the acts of the `ACTS` list |
 | `tests/test_check_page.py` | The marks `tools/check_page.py` expects for an act and the faults it finds in what the page drew; Chrome is never started |
 
 ### The page's script
@@ -187,7 +202,9 @@ The page's own script (the drawing, the details, the languages in the browser) i
 This check opens the built page in headless Chrome three times (wide in English, narrow in English, wide in German),
 chooses every act, selects every mark and compares with the data: the script raises no error, every act is in the
 list, an act has as many marks as the data has dates and dated documents for it, every mark has a label and its
-details a link to EUR-Lex, the links are those of the data and each is in a language Cellar has the document in. It
+details a link to EUR-Lex, the links are those of the data and each is in a language Cellar has the document in, an
+act's overview lists the dates the data has after today, the list "Act" names the nearest, and the overview links to
+the act's calendar file. It
 takes about 3 seconds, needs Chrome or Chromium (`CHROME` names another one) and asks nothing of the internet. On
 GitHub it runs with the tests, as the job "page".
 

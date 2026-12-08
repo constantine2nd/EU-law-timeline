@@ -1,0 +1,150 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:AI Act (EU law timeline)
+BEGIN:VEVENT
+UID:32024R1689-2024-08-01-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20240801
+SUMMARY:AI Act: entry into force
+DESCRIPTION:Entry into force of AI Act (32024R1689).\n\nThe act enters into
+  force\, on the twentieth day after its publication in the Official Journa
+ l. Its provisions start to apply on the later dates.\n\nRead from the act'
+ s text: Article 113\, as amended by Regulation (EU) 2026/1744. A summary w
+ ritten for the EU law timeline: it is not from Cellar\, has no legal effec
+ t and leaves out transitional rules.\n\nThe date is as Cellar\, the databa
+ se of the EU Publications Office\, records it.\n\nThe act's text on EUR-Le
+ x decides. https://eu-law.tesons.dev/#act=32024R1689&mark=2024-08-01
+URL:https://eu-law.tesons.dev/#act=32024R1689&mark=2024-08-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R1689-2025-02-02-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20250202
+SUMMARY:AI Act: application date
+DESCRIPTION:Application date of AI Act (32024R1689).\n\nChapter I (general 
+ provisions) and Chapter II (prohibited AI practices). Not yet: the prohibi
+ tions in Article 5(1)\, first subparagraph\, points (ba) and (bb)\, with A
+ rticle 5(1a) and (1b)\, which apply from 2 Dec 2026.\n\nRead from the act'
+ s text: Article 113\, as amended by Regulation (EU) 2026/1744. A summary w
+ ritten for the EU law timeline: it is not from Cellar\, has no legal effec
+ t and leaves out transitional rules.\n\nThe date is as Cellar\, the databa
+ se of the EU Publications Office\, records it.\n\nThe act's text on EUR-Le
+ x decides. https://eu-law.tesons.dev/#act=32024R1689&mark=2025-02-02
+URL:https://eu-law.tesons.dev/#act=32024R1689&mark=2025-02-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R1689-2025-08-02-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20250802
+SUMMARY:AI Act: application date
+DESCRIPTION:Application date of AI Act (32024R1689).\n\nChapter III\, Secti
+ on 4 (notifying authorities and notified bodies)\, Chapter V (general-purp
+ ose AI models)\, Chapter VII (governance)\, Chapter XII (penalties) and Ar
+ ticle 78 (confidentiality). Not yet: Article 101 (fines for providers of g
+ eneral-purpose AI models).\n\nRead from the act's text: Article 113\, as a
+ mended by Regulation (EU) 2026/1744. A summary written for the EU law time
+ line: it is not from Cellar\, has no legal effect and leaves out transitio
+ nal rules.\n\nThe date is as Cellar\, the database of the EU Publications 
+ Office\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.
+ tesons.dev/#act=32024R1689&mark=2025-08-02
+URL:https://eu-law.tesons.dev/#act=32024R1689&mark=2025-08-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R1689-2026-07-27-text@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260727
+SUMMARY:AI Act: application date from the act's text
+DESCRIPTION:Application date from the act's text of AI Act (32024R1689).\n\
+ nArticles 102 to 110: the amendments the act makes to other Union acts.\n\
+ nRead from the act's text: Article 113\, as amended by Regulation (EU) 202
+ 6/1744. A summary written for the EU law timeline: it is not from Cellar\,
+  has no legal effect and leaves out transitional rules.\n\nThe act's text 
+ on EUR-Lex decides. https://eu-law.tesons.dev/#act=32024R1689&mark=2026-07
+ -27
+URL:https://eu-law.tesons.dev/#act=32024R1689&mark=2026-07-27
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R1689-2026-08-02-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260802
+SUMMARY:AI Act: application date
+DESCRIPTION:Application date of AI Act (32024R1689).\n\nThe general date: e
+ very provision for which Article 113 sets no other date. Among them Articl
+ e 6(5)\, Chapter III\, Section 5 (standards\, conformity assessment\, cert
+ ificates\, registration)\, Chapter IV (transparency obligations for provid
+ ers and deployers of certain AI systems)\, Chapter VI (measures in support
+  of innovation)\, Chapter VIII (EU database for high-risk AI systems)\, Ar
+ ticle 101\, and Chapter IX (post-market monitoring\, information sharing a
+ nd market surveillance) except Article 78.\n\nRead from the act's text: Ar
+ ticle 113\, as amended by Regulation (EU) 2026/1744. A summary written for
+  the EU law timeline: it is not from Cellar\, has no legal effect and leav
+ es out transitional rules.\n\nThe date is as Cellar\, the database of the 
+ EU Publications Office\, records it.\n\nThe act's text on EUR-Lex decides.
+  https://eu-law.tesons.dev/#act=32024R1689&mark=2026-08-02
+URL:https://eu-law.tesons.dev/#act=32024R1689&mark=2026-08-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R1689-2026-12-02-text@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20261202
+SUMMARY:AI Act: application date from the act's text
+DESCRIPTION:Application date from the act's text of AI Act (32024R1689).\n\
+ nTwo prohibitions added by Regulation (EU) 2026/1744: Article 5(1)\, first
+  subparagraph\, points (ba) and (bb)\, with Article 5(1a) and (1b). Point 
+ (ba) is about AI systems that generate or manipulate realistic intimate or
+  sexually explicit material of an identifiable person without that person'
+ s consent\; point (bb) is about AI systems that generate or manipulate mat
+ erial or performances within the meaning of Article 2\, points (c) and (e)
+ \, of Directive 2011/93/EU (on combating the sexual abuse and sexual explo
+ itation of children).\n\nRead from the act's text: Article 113\, as amende
+ d by Regulation (EU) 2026/1744. A summary written for the EU law timeline:
+  it is not from Cellar\, has no legal effect and leaves out transitional r
+ ules.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act
+ =32024R1689&mark=2026-12-02
+URL:https://eu-law.tesons.dev/#act=32024R1689&mark=2026-12-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R1689-2027-12-02-text@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20271202
+SUMMARY:AI Act: application date from the act's text
+DESCRIPTION:Application date from the act's text of AI Act (32024R1689).\n\
+ nChapter III\, Sections 1\, 2 and 3 (classification of AI systems as high-
+ risk\, requirements for high-risk AI systems\, obligations of providers an
+ d deployers of high-risk AI systems and other parties)\, except Article 6(
+ 5)\, for AI systems that are high-risk under Article 6(2) and Annex III.\n
+ \nRead from the act's text: Article 113\, as amended by Regulation (EU) 20
+ 26/1744. A summary written for the EU law timeline: it is not from Cellar\
+ , has no legal effect and leaves out transitional rules.\n\nThe act's text
+  on EUR-Lex decides. https://eu-law.tesons.dev/#act=32024R1689&mark=2027-1
+ 2-02
+URL:https://eu-law.tesons.dev/#act=32024R1689&mark=2027-12-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32024R1689-2028-08-02-text@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20280802
+SUMMARY:AI Act: application date from the act's text
+DESCRIPTION:Application date from the act's text of AI Act (32024R1689).\n\
+ nChapter III\, Sections 1\, 2 and 3 (classification of AI systems as high-
+ risk\, requirements for high-risk AI systems\, obligations of providers an
+ d deployers of high-risk AI systems and other parties)\, except Article 6(
+ 5)\, for AI systems that are high-risk under Article 6(1) and Annex I.\n\n
+ Read from the act's text: Article 113\, as amended by Regulation (EU) 2026
+ /1744. A summary written for the EU law timeline: it is not from Cellar\, 
+ has no legal effect and leaves out transitional rules.\n\nThe act's text o
+ n EUR-Lex decides. https://eu-law.tesons.dev/#act=32024R1689&mark=2028-08-
+ 02
+URL:https://eu-law.tesons.dev/#act=32024R1689&mark=2028-08-02
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

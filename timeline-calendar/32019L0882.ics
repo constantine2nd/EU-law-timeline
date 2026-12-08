@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:European Accessibility Act (EU law timeline)
+BEGIN:VEVENT
+UID:32019L0882-2019-06-27-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20190627
+SUMMARY:European Accessibility Act: entry into force
+DESCRIPTION:Entry into force of European Accessibility Act (32019L0882).\n\
+ nThe date is as Cellar\, the database of the EU Publications Office\, reco
+ rds it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#a
+ ct=32019L0882&mark=2019-06-27
+URL:https://eu-law.tesons.dev/#act=32019L0882&mark=2019-06-27
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32019L0882-2022-06-28-transposition@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20220628
+SUMMARY:European Accessibility Act: transposition deadline
+DESCRIPTION:Transposition deadline of European Accessibility Act (32019L088
+ 2).\n\nThe date is as Cellar\, the database of the EU Publications Office\
+ , records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.
+ dev/#act=32019L0882&mark=2022-06-28
+URL:https://eu-law.tesons.dev/#act=32019L0882&mark=2022-06-28
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

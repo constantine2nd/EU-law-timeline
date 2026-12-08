@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:eIDAS Regulation (EU law timeline)
+BEGIN:VEVENT
+UID:32014R0910-2014-09-17-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20140917
+SUMMARY:eIDAS Regulation: entry into force
+DESCRIPTION:Entry into force of eIDAS Regulation (32014R0910).\n\nThe date 
+ is as Cellar\, the database of the EU Publications Office\, records it.\n\
+ nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32014R0
+ 910&mark=2014-09-17
+URL:https://eu-law.tesons.dev/#act=32014R0910&mark=2014-09-17
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32014R0910-2016-07-01-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20160701
+SUMMARY:eIDAS Regulation: application date
+DESCRIPTION:Application date of eIDAS Regulation (32014R0910).\n\nThe date 
+ is as Cellar\, the database of the EU Publications Office\, records it.\n\
+ nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32014R0
+ 910&mark=2016-07-01
+URL:https://eu-law.tesons.dev/#act=32014R0910&mark=2016-07-01
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

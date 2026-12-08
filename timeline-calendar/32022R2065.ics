@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Digital Services Act (EU law timeline)
+BEGIN:VEVENT
+UID:32022R2065-2022-02-17-early@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20220217
+SUMMARY:Digital Services Act: application date before adoption
+DESCRIPTION:Application date before adoption of Digital Services Act (32022
+ R2065).\n\nThe date is as Cellar\, the database of the EU Publications Off
+ ice\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tes
+ ons.dev/#act=32022R2065&mark=2022-02-17
+URL:https://eu-law.tesons.dev/#act=32022R2065&mark=2022-02-17
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32022R2065-2022-11-16-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20221116
+SUMMARY:Digital Services Act: entry into force
+DESCRIPTION:Entry into force of Digital Services Act (32022R2065).\n\nThe d
+ ate is as Cellar\, the database of the EU Publications Office\, records it
+ .\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=320
+ 22R2065&mark=2022-11-16
+URL:https://eu-law.tesons.dev/#act=32022R2065&mark=2022-11-16
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

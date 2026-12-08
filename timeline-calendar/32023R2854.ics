@@ -1,0 +1,54 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Data Act (EU law timeline)
+BEGIN:VEVENT
+UID:32023R2854-2024-01-11-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20240111
+SUMMARY:Data Act: entry into force
+DESCRIPTION:Entry into force of Data Act (32023R2854).\n\nThe date is as Ce
+ llar\, the database of the EU Publications Office\, records it.\n\nThe act
+ 's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32023R2854&mark
+ =2024-01-11
+URL:https://eu-law.tesons.dev/#act=32023R2854&mark=2024-01-11
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32023R2854-2025-09-12-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20250912
+SUMMARY:Data Act: application date
+DESCRIPTION:Application date of Data Act (32023R2854).\n\nThe date is as Ce
+ llar\, the database of the EU Publications Office\, records it.\n\nThe act
+ 's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32023R2854&mark
+ =2025-09-12
+URL:https://eu-law.tesons.dev/#act=32023R2854&mark=2025-09-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32023R2854-2026-09-12-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260912
+SUMMARY:Data Act: application date
+DESCRIPTION:Application date of Data Act (32023R2854).\n\nThe date is as Ce
+ llar\, the database of the EU Publications Office\, records it.\n\nThe act
+ 's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32023R2854&mark
+ =2026-09-12
+URL:https://eu-law.tesons.dev/#act=32023R2854&mark=2026-09-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32023R2854-2027-09-12-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270912
+SUMMARY:Data Act: application date
+DESCRIPTION:Application date of Data Act (32023R2854).\n\nThe date is as Ce
+ llar\, the database of the EU Publications Office\, records it.\n\nThe act
+ 's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32023R2854&mark
+ =2027-09-12
+URL:https://eu-law.tesons.dev/#act=32023R2854&mark=2027-09-12
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:GDPR (EU law timeline)
+BEGIN:VEVENT
+UID:32016R0679-2016-05-24-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20160524
+SUMMARY:GDPR: entry into force
+DESCRIPTION:Entry into force of GDPR (32016R0679).\n\nThe date is as Cellar
+ \, the database of the EU Publications Office\, records it.\n\nThe act's t
+ ext on EUR-Lex decides. https://eu-law.tesons.dev/#act=32016R0679&mark=201
+ 6-05-24
+URL:https://eu-law.tesons.dev/#act=32016R0679&mark=2016-05-24
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32016R0679-2018-05-25-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20180525
+SUMMARY:GDPR: application date
+DESCRIPTION:Application date of GDPR (32016R0679).\n\nThe date is as Cellar
+ \, the database of the EU Publications Office\, records it.\n\nThe act's t
+ ext on EUR-Lex decides. https://eu-law.tesons.dev/#act=32016R0679&mark=201
+ 8-05-25
+URL:https://eu-law.tesons.dev/#act=32016R0679&mark=2018-05-25
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -12,6 +12,7 @@ on:
     paths:
       - timeline.html
       - timeline-titles/**
+      - timeline-calendar/**
       - preview.png
       - .github/workflows/pages.yml
   workflow_dispatch:
@@ -44,6 +45,8 @@ jobs:
           mkdir _site
           cp timeline.html _site/index.html
           cp -r timeline-titles _site/
+          # the calendar file of each act, which the act's overview links to
+          cp -r timeline-calendar _site/
           # the picture a chat shows for a link to the page (og:image)
           cp preview.png _site/
       - uses: actions/configure-pages@v6

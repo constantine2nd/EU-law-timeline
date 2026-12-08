@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Projekt, selle kood ja ajalugu GitHubis",
   "From Cellar: the act's field {field}.": "Cellarist: õigusakti väli {field}.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Cellarist: kuupäev on dokumendi väli {field} ning seos {relation} seob dokumendi õigusaktiga.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Cellarist: seos {relation} seob dokumendi õigusaktiga. Kuupäev on võetud dokumendi numbrist."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Cellarist: seos {relation} seob dokumendi õigusaktiga. Kuupäev on võetud dokumendi numbrist.",
+  "What is ahead": "Mis on ees",
+  "No date of this act is ahead.": "Sellel õigusaktil ei ole ühtegi eesseisvat kuupäeva.",
+  "next: {date}": "järgmine: {date}",
+  "Calendar file of this act's dates": "Kalendrifail selle õigusakti kuupäevadega"
  }
 }

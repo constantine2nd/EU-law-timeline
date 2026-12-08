@@ -12,6 +12,8 @@ with data/ai-acts.json and tools/provisions.json:
 - an act has as many marks as the data has dates and dated documents for it;
 - every mark has a label (it is a button) and its details have a link to EUR-Lex;
 - the links are those of the data, each in a language Cellar has the document in;
+- an act's overview lists as many dates ahead as the data has after today, the list "Act" names the nearest of
+  them, and the overview links to the act's calendar file where the build wrote one;
 - the wide page draws time across and the narrow one down.
 
 Prints one line when all is well, else one line a fault. Exit code 0: no fault. 1: a fault. 2: no Chrome was found
@@ -29,6 +31,7 @@ import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_timeline  # noqa: E402
+import datetime  # noqa: E402
 
 BROWSERS = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome")
 NARROW = 560  # as in the page: the drawing's box under this width draws time down the page
@@ -61,6 +64,13 @@ AFTER = """<script>window.addEventListener("load", function () { setTimeout(func
           var link = document.querySelector('#panel a[href*="eur-lex.europa.eu"]');
           if (link) found.links.push(link.getAttribute("href")); else found.unlinked++;
         });
+        // the overview of the act: what is ahead, and its calendar file
+        document.querySelector("#chart g.actname").dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        found.ahead = document.querySelectorAll("#panel ul.ahead > li").length;
+        var calendar = document.querySelector("#panel a.calendar");
+        found.calendar = calendar ? calendar.getAttribute("href") : null;
+        var entry = [].filter.call(list.querySelectorAll("option"), function (option) { return option.value === celex; })[0];
+        found.entry = entry.textContent;
       } catch (error) { out.faults.push(celex + ": " + error); }
     });
   } catch (error) { out.faults.push(String(error)); }
@@ -95,9 +105,21 @@ def expected(act):
     return marks
 
 
-def compare(data, got, run):
+def ahead(act, today):
+    """The dates of an act's marks after today, the nearest first, without the ones its text no longer has."""
+    dates = [date for date, kind in build_timeline.applies(act) if kind != "replaced"]
+    dates += [document["date"] for document in [act.get("proposal"), *act.get("later_proposals", []),
+                                                *act.get("versions", []), *act.get("changes", [])]
+              if document and document.get("date")]
+    if act.get("date"):
+        dates.append(act["date"])
+    return sorted(date for date in dates if date > today)
+
+
+def compare(data, got, run, today=None):
     """What one run of the page shows that the data does not say, as a list of sentences."""
     name, width, _ = run
+    today = today or datetime.date.today().isoformat()
     faults = [f"{name}: the script failed: {fault}" for fault in got.get("faults", [])]
     acts = {act["celex"]: act for act in data["acts"]}
     if got.get("order") != list(acts):
@@ -117,6 +139,17 @@ def compare(data, got, run):
             faults.append(f"{who}: {found['unlabelled']} marks without a label")
         if found["unlinked"]:
             faults.append(f"{who}: the details of {found['unlinked']} marks have no link to EUR-Lex")
+        coming = ahead(act, today)
+        if found.get("ahead") != len(coming):
+            faults.append(f"{who}: the overview lists {found.get('ahead')} dates ahead, the data has {len(coming)}")
+        # the nearest date is in the entry of the list "Act" with its year; an act with none has only its name there
+        if coming and coming[0][:4] not in found.get("entry", "").split("·", 1)[-1]:
+            faults.append(f"{who}: its entry in the list \"Act\" does not name the next date, {coming[0]}")
+        if not coming and "·" in found.get("entry", ""):
+            faults.append(f"{who}: its entry in the list \"Act\" names a next date, and the data has none")
+        wanted = f"{build_timeline.CALENDARS_OUT.name}/{celex}.ics" if celex in data.get("calendars", []) else None
+        if found.get("calendar") != wanted:
+            faults.append(f"{who}: the overview links to the calendar file {found.get('calendar')}, not to {wanted}")
         links, languages = [neutral(link) for link in found["links"]], {}
         for link, known in marks:
             languages.setdefault(link, set()).update(known)
@@ -169,7 +202,12 @@ def main():
         return 2
     data = json.loads(build_timeline.DATA.read_text(encoding="utf-8"))
     build_timeline.add_provisions(data)
-    faults, marks = [], sum(len(expected(act)) for act in data["acts"])
+    # the acts that have a calendar file beside the page, as the build tells the page
+    data["calendars"] = sorted(path.stem for path in build_timeline.CALENDARS_OUT.glob("*.ics"))
+    due = {act["celex"] for act in data["acts"] if build_timeline.calendar(act, data["checked_on"])}
+    faults = [f"{build_timeline.CALENDARS_OUT.name}/{celex}.ics is missing, or is the file of an act without a date for it"
+              for celex in sorted(set(data["calendars"]) ^ due)]
+    marks = sum(len(expected(act)) for act in data["acts"])
     with tempfile.TemporaryDirectory() as folder:
         folder = pathlib.Path(folder)
         (folder / "page.html").write_text(prepared(build_timeline.OUT.read_text(encoding="utf-8")), encoding="utf-8")

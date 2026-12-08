@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:General Product Safety Regulation (EU law timeline)
+BEGIN:VEVENT
+UID:32023R0988-2023-06-12-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20230612
+SUMMARY:General Product Safety Regulation: entry into force
+DESCRIPTION:Entry into force of General Product Safety Regulation (32023R09
+ 88).\n\nThe date is as Cellar\, the database of the EU Publications Office
+ \, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons
+ .dev/#act=32023R0988&mark=2023-06-12
+URL:https://eu-law.tesons.dev/#act=32023R0988&mark=2023-06-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32023R0988-2024-12-13-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20241213
+SUMMARY:General Product Safety Regulation: application date
+DESCRIPTION:Application date of General Product Safety Regulation (32023R09
+ 88).\n\nThe date is as Cellar\, the database of the EU Publications Office
+ \, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons
+ .dev/#act=32023R0988&mark=2024-12-13
+URL:https://eu-law.tesons.dev/#act=32023R0988&mark=2024-12-13
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

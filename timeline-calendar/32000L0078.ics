@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Employment Equality Directive (EU law timeline)
+BEGIN:VEVENT
+UID:32000L0078-2000-12-02-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20001202
+SUMMARY:Employment Equality Directive: entry into force
+DESCRIPTION:Entry into force of Employment Equality Directive (32000L0078).
+ \n\nThe date is as Cellar\, the database of the EU Publications Office\, r
+ ecords it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev
+ /#act=32000L0078&mark=2000-12-02
+URL:https://eu-law.tesons.dev/#act=32000L0078&mark=2000-12-02
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32000L0078-2003-12-02-transposition@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20031202
+SUMMARY:Employment Equality Directive: transposition deadline
+DESCRIPTION:Transposition deadline of Employment Equality Directive (32000L
+ 0078).\n\nThe date is as Cellar\, the database of the EU Publications Offi
+ ce\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.teso
+ ns.dev/#act=32000L0078&mark=2003-12-02
+URL:https://eu-law.tesons.dev/#act=32000L0078&mark=2003-12-02
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

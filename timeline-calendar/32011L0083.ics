@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Consumer Rights Directive (EU law timeline)
+BEGIN:VEVENT
+UID:32011L0083-2011-12-12-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20111212
+SUMMARY:Consumer Rights Directive: entry into force
+DESCRIPTION:Entry into force of Consumer Rights Directive (32011L0083).\n\n
+ The date is as Cellar\, the database of the EU Publications Office\, recor
+ ds it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#ac
+ t=32011L0083&mark=2011-12-12
+URL:https://eu-law.tesons.dev/#act=32011L0083&mark=2011-12-12
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32011L0083-2013-12-13-transposition@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20131213
+SUMMARY:Consumer Rights Directive: transposition deadline
+DESCRIPTION:Transposition deadline of Consumer Rights Directive (32011L0083
+ ).\n\nThe date is as Cellar\, the database of the EU Publications Office\,
+  records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.d
+ ev/#act=32011L0083&mark=2013-12-13
+URL:https://eu-law.tesons.dev/#act=32011L0083&mark=2013-12-13
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

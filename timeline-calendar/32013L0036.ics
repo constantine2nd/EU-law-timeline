@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Capital Requirements Directive (EU law timeline)
+BEGIN:VEVENT
+UID:32013L0036-2013-07-17-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20130717
+SUMMARY:Capital Requirements Directive: entry into force
+DESCRIPTION:Entry into force of Capital Requirements Directive (32013L0036)
+ .\n\nThe date is as Cellar\, the database of the EU Publications Office\, 
+ records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.de
+ v/#act=32013L0036&mark=2013-07-17
+URL:https://eu-law.tesons.dev/#act=32013L0036&mark=2013-07-17
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32013L0036-2013-12-31-transposition@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20131231
+SUMMARY:Capital Requirements Directive: transposition deadline
+DESCRIPTION:Transposition deadline of Capital Requirements Directive (32013
+ L0036).\n\nThe date is as Cellar\, the database of the EU Publications Off
+ ice\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tes
+ ons.dev/#act=32013L0036&mark=2013-12-31
+URL:https://eu-law.tesons.dev/#act=32013L0036&mark=2013-12-31
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

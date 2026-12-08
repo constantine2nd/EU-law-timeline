@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Whistleblower Protection Directive (EU law timeline)
+BEGIN:VEVENT
+UID:32019L1937-2019-12-16-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20191216
+SUMMARY:Whistleblower Protection Directive: entry into force
+DESCRIPTION:Entry into force of Whistleblower Protection Directive (32019L1
+ 937).\n\nThe date is as Cellar\, the database of the EU Publications Offic
+ e\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.teson
+ s.dev/#act=32019L1937&mark=2019-12-16
+URL:https://eu-law.tesons.dev/#act=32019L1937&mark=2019-12-16
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32019L1937-2021-12-17-transposition@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20211217
+SUMMARY:Whistleblower Protection Directive: transposition deadline
+DESCRIPTION:Transposition deadline of Whistleblower Protection Directive (3
+ 2019L1937).\n\nThe date is as Cellar\, the database of the EU Publications
+  Office\, records it.\n\nThe act's text on EUR-Lex decides. https://eu-law
+ .tesons.dev/#act=32019L1937&mark=2021-12-17
+URL:https://eu-law.tesons.dev/#act=32019L1937&mark=2021-12-17
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

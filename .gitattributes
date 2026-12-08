@@ -1,0 +1,2 @@
+# Calendar files end their lines with CR LF, as the format asks: git must not change that.
+timeline-calendar/*.ics -text

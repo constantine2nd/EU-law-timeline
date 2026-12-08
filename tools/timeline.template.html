@@ -92,9 +92,9 @@
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: .6rem; }
 
   /* the act shown: one at a time, chosen from a list */
-  .pick { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
+  .pick { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; max-width: 100%; }
   .pick label { color: var(--text-secondary); font-size: .875rem; }
-  .pick select { min-height: 2.75rem; min-width: 0; max-width: 100%; padding: 0 .6rem; border: 1px solid var(--control); border-radius: 10px;
+  .pick select { min-height: 2.75rem; min-width: 0; max-width: 32rem; flex: 0 1 auto; padding: 0 .6rem; border: 1px solid var(--control); border-radius: 10px;
     background: var(--surface-1); color: var(--text-primary); font: inherit; font-weight: 600; }
 
   /* a switch: when it is on it has a tick and a heavier border, never colour alone */
@@ -173,6 +173,10 @@
   #panel .said:empty { display: none; }
   #panel h3 { font-size: .875rem; font-weight: 700; margin-top: 1rem; }
   #panel ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+  #panel ul.ahead { list-style: none; padding-left: 0; }
+  #panel ul.ahead li + li { margin-top: .6rem; }
+  #panel ul.ahead .meta { margin: 0; }
+  #panel ul.ahead .provision { margin-top: .15rem; }
   #panel li { margin: .2rem 0; font-size: .9375rem; }
   #panel dl { margin: .6rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; font-size: .9375rem; }
   #panel dt { color: var(--text-secondary); }
@@ -538,6 +542,19 @@
     a.changes.forEach(function (c) { dated("changes", c.kind, c); });
     if (a.end_of_validity) add(a, "life", "ended", a.end_of_validity, { celex: a.celex, url: a.url });
   });
+  // What is still ahead for an act: its marks after today, the nearest first. A date the act's text no longer has
+  // is not ahead for anyone.
+  function ahead(act) {
+    return items.filter(function (i) { return i.act === act && i.date > TODAY && i.kind !== "replaced"; })
+      .sort(function (p, q) { return p.date < q.date ? -1 : p.date > q.date ? 1 : 0; });
+  }
+  // "in 236 days", in the language of the page and with its plural, from the browser; nothing where it has no such words.
+  function inDays(iso) {
+    try {
+      var days = Math.round((day(iso) - day(TODAY)) / 864e5);
+      return new Intl.RelativeTimeFormat(language().code || LANG, { numeric: "always" }).format(days, "day");
+    } catch (e) { return ""; }
+  }
   function sameDoc(item) {
     return item.doc ? items.filter(function (o) { return o !== item && o.doc === item.doc; }) : [];
   }
@@ -1168,6 +1185,21 @@
       panel.appendChild(dl);
       if (act.deadlines.length) panel.appendChild(el("p", { "class": "note" },
         T("Deadlines are dates the act sets for something to be done, as Cellar lists them, without saying for what. They are not drawn on the timeline.")));
+      panel.appendChild(el("h3", {}, T("What is ahead")));
+      var coming = ahead(act);
+      if (!coming.length) panel.appendChild(el("p", { "class": "note" }, T("No date of this act is ahead.")));
+      else {
+        var comingList = el("ul", { "class": "ahead" });
+        coming.forEach(function (i) {
+          var li = el("li"), go = el("button", { type: "button", "class": "linklike" }, nice(i.date) + " · " + T(KINDS[i.kind].label)), left = inDays(i.date);
+          go.addEventListener("click", function () { goTo(i); });
+          li.appendChild(go);
+          if (left) li.appendChild(el("span", { "class": "meta" }, " (" + left + ")"));
+          if (i.provision) li.appendChild(el("p", { "class": "provision" }, noteText(i.provision.text)));
+          comingList.appendChild(li);
+        });
+        panel.appendChild(comingList);
+      }
       if (act.provisions) {
         panel.appendChild(el("h3", {}, T("What applies from when")));
         var when = el("dl", { "class": "when" });
@@ -1188,6 +1220,9 @@
       });
       var actActions = el("div", { "class": "actions" });
       actActions.appendChild(eurlex(linkOf(act.url, act.languages)));
+      // the act's dates as a calendar file, written by the build beside the page
+      if ((DATA.calendars || []).indexOf(act.celex) >= 0) actActions.appendChild(
+        el("a", { "class": "btn calendar", href: "timeline-calendar/" + encodeURIComponent(act.celex) + ".ics" }, T("Calendar file of this act's dates")));
       panel.appendChild(actActions);
       shareButton(actActions);
       return;
@@ -1271,7 +1306,9 @@
         into = groups[a.priority];
         if (!into) { into = groups[a.priority] = el("optgroup", { label: T("Priority {n}", { n: a.priority }) }); list.appendChild(into); }
       }
-      into.appendChild(el("option", { value: a.celex }, actName(a)));
+      // an act with a date ahead says so in the list: the reader sees where something is coming
+      var next = ahead(a)[0];
+      into.appendChild(el("option", { value: a.celex }, actName(a) + (next ? " · " + T("next: {date}", { date: nice(next.date) }) : "")));
     });
     list.value = state.act;
   }

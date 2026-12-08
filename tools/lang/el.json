@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Το έργο, ο κώδικάς του και το ιστορικό του στο GitHub",
   "From Cellar: the act's field {field}.": "Από το Cellar: το πεδίο {field} της πράξης.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Από το Cellar: η ημερομηνία είναι το πεδίο {field} του εγγράφου, και η σχέση {relation} συνδέει το έγγραφο με την πράξη.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Από το Cellar: η σχέση {relation} συνδέει το έγγραφο με την πράξη. Η ημερομηνία λαμβάνεται από τον αριθμό του εγγράφου."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Από το Cellar: η σχέση {relation} συνδέει το έγγραφο με την πράξη. Η ημερομηνία λαμβάνεται από τον αριθμό του εγγράφου.",
+  "What is ahead": "Τι ακολουθεί",
+  "No date of this act is ahead.": "Δεν υπάρχει επικείμενη ημερομηνία για αυτή την πράξη.",
+  "next: {date}": "επόμενη: {date}",
+  "Calendar file of this act's dates": "Αρχείο ημερολογίου με τις ημερομηνίες αυτής της πράξης"
  }
 }

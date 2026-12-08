@@ -31,6 +31,14 @@ OUT = ROOT / "timeline.html"
 # page, which the page loads when that language is chosen. (A page opened from disk may load a script, not a JSON file.)
 TITLES = ROOT / "data" / "titles.json"
 TITLES_OUT = ROOT / "timeline-titles"
+# One calendar file an act, with the dates of its row "Applies": beside the page, which links to its act's file.
+CALENDARS_OUT = ROOT / "timeline-calendar"
+SITE = "https://eu-law.tesons.dev/"
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+# What each kind of date is called in a calendar: the labels of the page's marks.
+CALENDAR_KINDS = {"force": "Entry into force", "applies": "Application date", "early": "Application date before adoption",
+                  "text": "Application date from the act's text", "transposition": "Transposition deadline",
+                  "ended": "End of validity"}
 
 
 def add_provisions(data):
@@ -127,6 +135,95 @@ def problems(language, data, template):
     return found
 
 
+def applies(act):
+    """The dates of an act's row "Applies", and the end of its validity, each with its kind, as the page draws them:
+    [(date, kind)]. The first application date from the act's adoption on is the entry into force. Needs the act's
+    notes (add_provisions) for the dates its text sets and for the ones it no longer has ("replaced")."""
+    notes, found, in_force = (act.get("provisions") or {}).get("dates", {}), [], False
+    for date in act.get("application_dates", []):
+        if act.get("date") and date < act["date"]:
+            kind = "early"
+        elif not in_force:
+            kind, in_force = "force", True
+        else:
+            kind = "replaced" if notes.get(date, {}).get("replaced") else "applies"
+        found.append((date, kind))
+    found += [(date, "text") for date in sorted(notes) if date not in act.get("application_dates", [])]
+    if act.get("transposition_date"):
+        found.append((act["transposition_date"], "transposition"))
+    if act.get("end_of_validity"):
+        found.append((act["end_of_validity"], "ended"))
+    return found
+
+
+def english(date):
+    """2026-12-02 -> 2 Dec 2026, as the page writes a date in English."""
+    year, month, day = date.split("-")
+    return f"{int(day)} {MONTHS[int(month) - 1]} {year}"
+
+
+def calendar_line(name, value):
+    """One line of a calendar file: the text escaped, and a long line folded at 75 bytes, as RFC 5545 asks."""
+    text = name + ":" + value.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    lines, line = [], ""
+    for character in text:
+        if len((line + character).encode("utf-8")) > (75 if not lines else 74):
+            lines.append(line)
+            line = ""
+        line += character
+    return "\r\n ".join(lines + [line])
+
+
+def calendar(act, checked_on):
+    """The calendar file of an act: one whole-day entry for each date of its row "Applies" and for the end of its
+    validity, or None when it has none. A date the act's text no longer has is left out. In English."""
+    marks = [(date, kind) for date, kind in applies(act) if kind != "replaced"]
+    if not marks:
+        return None
+    notes, of_act = (act.get("provisions") or {}).get("dates", {}), act.get("provisions") or {}
+    stamp = checked_on.replace("-", "") + "T000000Z"
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//EU law timeline//EN", "CALSCALE:GREGORIAN",
+             calendar_line("X-WR-CALNAME", f"{act['short_name']} (EU law timeline)")]
+    for date, kind in sorted(marks):
+        # the mark's name in the page's address: its date, with its kind where two marks of the act share the date
+        twins = sum(1 for other, _ in applies(act) if other == date) > 1
+        link = f"{SITE}#act={act['celex']}&mark={date}{'~' + kind if twins else ''}"
+        about = [f"{CALENDAR_KINDS[kind]} of {act['short_name']} ({act['celex']})."]
+        if kind == "text" or (date in notes and kind != "early"):
+            note = re.sub(r"\{(\d{4}-\d\d-\d\d)\}", lambda found: english(found.group(1)), notes[date]["text"])
+            about += [note, f"Read from the act's text: {of_act['source']}. A summary written for the EU law timeline: "
+                            "it is not from Cellar, has no legal effect and leaves out transitional rules."]
+        if kind != "text":
+            about.append("The date is as Cellar, the database of the EU Publications Office, records it.")
+        about.append("The act's text on EUR-Lex decides. " + link)
+        year, month, day = (int(part) for part in date.split("-"))
+        lines += ["BEGIN:VEVENT", f"UID:{act['celex']}-{date}-{kind}@eu-law.tesons.dev", f"DTSTAMP:{stamp}",
+                  f"DTSTART;VALUE=DATE:{date.replace('-', '')}",
+                  calendar_line("SUMMARY", f"{act['short_name']}: {CALENDAR_KINDS[kind].lower()}"),
+                  calendar_line("DESCRIPTION", "\n\n".join(about)), calendar_line("URL", link).replace("\\,", ",").replace("\\;", ";"),
+                  "TRANSP:TRANSPARENT", "END:VEVENT"]
+    return "\r\n".join(lines + ["END:VCALENDAR"]) + "\r\n"
+
+
+def write_calendars(data):
+    """Write timeline-calendar/<CELEX>.ics for each act that has a date for it, remove the files of acts that left,
+    and return the CELEX numbers of the acts that have a file."""
+    CALENDARS_OUT.mkdir(exist_ok=True)
+    written = []
+    for act in data["acts"]:
+        text = calendar(act, data["checked_on"])
+        if text is None:
+            continue
+        temporary = CALENDARS_OUT / (act["celex"] + ".ics.tmp")
+        temporary.write_bytes(text.encode("utf-8"))
+        os.replace(temporary, CALENDARS_OUT / (act["celex"] + ".ics"))
+        written.append(act["celex"])
+    for old in CALENDARS_OUT.glob("*.ics"):
+        if old.stem not in written:
+            old.unlink()
+    return written
+
+
 def write_titles():
     """Write timeline-titles/<language>.js from data/titles.json and return the languages that have one."""
     try:
@@ -154,6 +251,8 @@ def build():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     for problem in add_provisions(data):
         print(f"{PROVISIONS.name}: {problem}", file=sys.stderr)
+    # the acts that have a calendar file: the page links to it in the act's overview
+    data["calendars"] = write_calendars(data)
     # where each kind of mark comes from in Cellar: the page says it in a mark's details
     data["sources"] = fetch_ai_acts.SOURCES
     # "</" must not appear inside a script element: a title could contain it.

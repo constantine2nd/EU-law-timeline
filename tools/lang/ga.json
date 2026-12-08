@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "An tionscadal, a chód agus a stair ar GitHub",
   "From Cellar: the act's field {field}.": "Ó Cellar: réimse {field} an ghnímh.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Ó Cellar: is é réimse {field} an doiciméid an dáta, agus nascann an gaol {relation} an doiciméad leis an ngníomh.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Ó Cellar: nascann an gaol {relation} an doiciméad leis an ngníomh. Tógtar an dáta ó uimhir an doiciméid."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Ó Cellar: nascann an gaol {relation} an doiciméad leis an ngníomh. Tógtar an dáta ó uimhir an doiciméid.",
+  "What is ahead": "A bhfuil le teacht",
+  "No date of this act is ahead.": "Níl aon dáta de chuid an ghnímh seo le teacht.",
+  "next: {date}": "an chéad cheann eile: {date}",
+  "Calendar file of this act's dates": "Comhad féilire le dátaí an ghnímh seo"
  }
 }

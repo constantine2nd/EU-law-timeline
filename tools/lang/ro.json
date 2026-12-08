@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Proiectul, codul și istoricul său pe GitHub",
   "From Cellar: the act's field {field}.": "Din Cellar: câmpul {field} al actului.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Din Cellar: data este câmpul {field} al documentului, iar relația {relation} leagă documentul de act.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Din Cellar: relația {relation} leagă documentul de act. Data este preluată din numărul documentului."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Din Cellar: relația {relation} leagă documentul de act. Data este preluată din numărul documentului.",
+  "What is ahead": "Ce urmează",
+  "No date of this act is ahead.": "Acest act nu are nicio dată viitoare.",
+  "next: {date}": "următoarea: {date}",
+  "Calendar file of this act's dates": "Fișier calendar cu datele acestui act"
  }
 }

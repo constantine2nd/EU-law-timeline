@@ -211,6 +211,116 @@ class Notes(unittest.TestCase):
                          ["Article 113", "Enters into force.", "Chapters I and II, not yet {2026-12-02}."])
 
 
+def with_notes(of_data, of_notes):
+    """The data with its notes put with their acts, as the build does it."""
+    with tempfile.TemporaryDirectory() as folder:
+        path = pathlib.Path(folder) / "provisions.json"
+        path.write_text(json.dumps(of_notes), encoding="utf-8")
+        with mock.patch.object(build, "PROVISIONS", path):
+            build.add_provisions(of_data)
+    return of_data
+
+
+class Applies(unittest.TestCase):
+    """applies(): the dates of the row "Applies" with their kinds, as the page draws them."""
+
+    def kinds(self, of_notes=None, **changed):
+        of_data = data(**changed)
+        if of_notes:
+            with_notes(of_data, of_notes)
+        return build.applies(of_data["acts"][0])
+
+    def test_the_first_date_is_the_entry_into_force_and_the_later_ones_application_dates(self):
+        self.assertEqual(self.kinds(), [("2024-08-01", "force"), ("2025-02-02", "applies")])
+
+    def test_a_date_before_the_adoption_is_not_the_entry_into_force(self):
+        self.assertEqual(self.kinds(application_dates=["2022-02-17", "2024-08-01"]),
+                         [("2022-02-17", "early"), ("2024-08-01", "force")])
+
+    def test_a_date_of_the_notes_that_cellar_does_not_list(self):
+        of_notes = notes({"date": "2024-08-01", "text": "In force."}, {"date": "2025-02-02", "text": "Chapter I."},
+                         {"date": "2027-12-02", "text": "Chapter III."})
+        self.assertEqual(self.kinds(of_notes)[-1], ("2027-12-02", "text"))
+
+    def test_a_date_the_text_no_longer_has(self):
+        of_notes = notes({"date": "2024-08-01", "text": "In force."}, {"date": "2025-02-02", "text": "Once.", "replaced": True})
+        self.assertEqual(self.kinds(of_notes), [("2024-08-01", "force"), ("2025-02-02", "replaced")])
+
+    def test_the_transposition_deadline_and_the_end_of_validity(self):
+        self.assertEqual(self.kinds(transposition_date="2026-12-09", end_of_validity="2030-01-01")[2:],
+                         [("2026-12-09", "transposition"), ("2030-01-01", "ended")])
+
+
+class Calendar(unittest.TestCase):
+    """calendar(): the calendar file of an act."""
+
+    def text(self, of_notes=None, **changed):
+        of_data = data(**changed)
+        if of_notes:
+            with_notes(of_data, of_notes)
+        return build.calendar(of_data["acts"][0], of_data["checked_on"])
+
+    def entries(self, *arguments, **changed):
+        text = self.text(*arguments, **changed).replace("\r\n ", "")   # unfolded
+        return [dict(line.split(":", 1) for line in entry.split("\r\n") if ":" in line)
+                for entry in text.split("BEGIN:VEVENT")[1:]]
+
+    def test_one_whole_day_entry_a_date(self):
+        first, second = self.entries()
+        self.assertEqual(first["DTSTART;VALUE=DATE"], "20240801")
+        self.assertEqual(first["SUMMARY"], "AI Act: entry into force")
+        self.assertEqual(second["SUMMARY"], "AI Act: application date")
+        self.assertEqual(second["URL"], "https://eu-law.tesons.dev/#act=32024R1689&mark=2025-02-02")
+
+    def test_the_file_is_a_calendar_with_the_acts_name(self):
+        text = self.text()
+        self.assertTrue(text.startswith("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n"))
+        self.assertTrue(text.endswith("END:VEVENT\r\nEND:VCALENDAR\r\n"))
+        self.assertIn("X-WR-CALNAME:AI Act (EU law timeline)\r\n", text)
+
+    def test_every_line_ends_as_the_format_asks_and_has_at_most_75_bytes(self):
+        text = self.text(notes())
+        self.assertEqual(text.count("\n"), text.count("\r\n"))
+        self.assertTrue(all(len(line.encode("utf-8")) <= 75 for line in text.split("\r\n")))
+
+    def test_an_entry_keeps_its_name_from_one_build_to_the_next(self):
+        self.assertEqual(self.entries()[1]["UID"], "32024R1689-2025-02-02-applies@eu-law.tesons.dev")
+        self.assertEqual(self.entries()[1]["DTSTAMP"], "20261204T000000Z")   # the date of the check, not of the build
+
+    def test_a_note_is_in_the_entry_with_its_dates_in_words_and_what_it_is_not(self):
+        about = self.entries(notes())[1]["DESCRIPTION"]
+        self.assertIn("Chapters I and II\\, not yet 2 Dec 2026.", about)
+        self.assertIn("Read from the act's text: Article 113.", about)
+        self.assertIn("has no legal effect", about)
+        self.assertIn("The act's text on EUR-Lex decides.", about)
+
+    def test_a_date_from_the_acts_text_does_not_say_it_is_cellars(self):
+        of_notes = notes({"date": "2024-08-01", "text": "In force."}, {"date": "2025-02-02", "text": "Chapter I."},
+                         {"date": "2027-12-02", "text": "Chapter III."})
+        entries = self.entries(of_notes)
+        self.assertEqual(entries[2]["SUMMARY"], "AI Act: application date from the act's text")
+        self.assertNotIn("as Cellar", entries[2]["DESCRIPTION"])
+        self.assertIn("as Cellar", entries[1]["DESCRIPTION"])
+
+    def test_a_date_the_text_no_longer_has_is_left_out(self):
+        of_notes = notes({"date": "2024-08-01", "text": "In force."}, {"date": "2025-02-02", "text": "Once.", "replaced": True})
+        self.assertEqual([entry["DTSTART;VALUE=DATE"] for entry in self.entries(of_notes)], ["20240801"])
+
+    def test_two_marks_on_one_date_carry_their_kind_in_the_link(self):
+        entries = self.entries(transposition_date="2025-02-02")
+        self.assertEqual([entry["URL"].split("mark=")[1] for entry in entries[1:]],
+                         ["2025-02-02~applies", "2025-02-02~transposition"])
+
+    def test_an_act_without_a_date_has_no_calendar(self):
+        self.assertIsNone(self.text(application_dates=[]))
+
+    def test_a_comma_a_semicolon_and_a_long_text_in_a_line(self):
+        self.assertEqual(build.calendar_line("SUMMARY", "a, b; c"), "SUMMARY:a\\, b\\; c")
+        folded = build.calendar_line("DESCRIPTION", "é" * 100)
+        self.assertEqual(folded.replace("\r\n ", ""), "DESCRIPTION:" + "é" * 100)
+        self.assertTrue(all(len(line.encode("utf-8")) <= 75 for line in folded.split("\r\n")))
+
+
 class Page(unittest.TestCase):
     """build(): the page and the titles' files, in a folder of its own."""
 
@@ -222,7 +332,8 @@ class Page(unittest.TestCase):
         (self.root / "lang").mkdir()
         places = {"ROOT": self.root, "DATA": self.root / "data" / "ai-acts.json", "TITLES": self.root / "data" / "titles.json",
                   "TEMPLATE": self.root / "template.html", "LANGUAGES": self.root / "lang", "OUT": self.root / "timeline.html",
-                  "TITLES_OUT": self.root / "timeline-titles", "PROVISIONS": self.root / "provisions.json"}
+                  "TITLES_OUT": self.root / "timeline-titles", "PROVISIONS": self.root / "provisions.json",
+                  "CALENDARS_OUT": self.root / "timeline-calendar"}
         for name, value in places.items():
             patch = mock.patch.object(build, name, value)
             patch.start()
@@ -255,6 +366,19 @@ class Page(unittest.TestCase):
         page, _ = self.build()
         self.assertIn('"sources":{"adopted":{"field":"work_date_document"}', page)
         self.assertIn('"amendment":{"field":"work_date_document","relation":"resource_legal_amends_resource_legal"}', page)
+
+    def test_one_calendar_file_an_act_and_the_page_knows_which_acts_have_one(self):
+        page, _ = self.build()
+        self.assertEqual([path.name for path in build.CALENDARS_OUT.iterdir()], ["32024R1689.ics"])
+        self.assertIn('"calendars":["32024R1689"]', page)
+
+    def test_the_calendar_of_an_act_that_left_or_lost_its_dates_is_removed(self):
+        self.build()
+        (build.CALENDARS_OUT / "32016R0679.ics").write_text("old", encoding="utf-8")
+        self.write(build.DATA, data(application_dates=[]))
+        page, _ = self.build()
+        self.assertEqual(list(build.CALENDARS_OUT.iterdir()), [])
+        self.assertIn('"calendars":[]', page)
 
     def test_no_temporary_file_is_left(self):
         self.build()

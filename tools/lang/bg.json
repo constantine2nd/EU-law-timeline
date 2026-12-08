@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Проектът, кодът и историята му в GitHub",
   "From Cellar: the act's field {field}.": "От Cellar: поле {field} на акта.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "От Cellar: датата е поле {field} на документа, а връзката {relation} свързва документа с акта.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "От Cellar: връзката {relation} свързва документа с акта. Датата е взета от номера на документа."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "От Cellar: връзката {relation} свързва документа с акта. Датата е взета от номера на документа.",
+  "What is ahead": "Какво предстои",
+  "No date of this act is ahead.": "Няма предстояща дата за този акт.",
+  "next: {date}": "следва: {date}",
+  "Calendar file of this act's dates": "Календарен файл с датите на този акт"
  }
 }

@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Projekt, jeho kód a historie na GitHubu",
   "From Cellar: the act's field {field}.": "Z Cellaru: pole {field} aktu.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "Z Cellaru: datum je pole {field} dokumentu a vztah {relation} spojuje dokument s aktem.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Z Cellaru: vztah {relation} spojuje dokument s aktem. Datum je převzato z čísla dokumentu."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "Z Cellaru: vztah {relation} spojuje dokument s aktem. Datum je převzato z čísla dokumentu.",
+  "What is ahead": "Co nás čeká",
+  "No date of this act is ahead.": "Tento akt nemá žádné nadcházející datum.",
+  "next: {date}": "další: {date}",
+  "Calendar file of this act's dates": "Kalendářový soubor s daty tohoto aktu"
  }
 }

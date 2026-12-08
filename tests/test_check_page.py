@@ -13,6 +13,7 @@ import check_page as check
 
 ACT = "32024R1689"
 WIDE, NARROW = ("wide, English", 1400, "en"), ("narrow, English", 500, "en")
+TODAY = "2024-12-08"   # between the act's two application dates: one of them is ahead
 
 
 def url(celex, language="EN"):
@@ -39,7 +40,8 @@ def shown(of_act, language="en", **changed):
     where the document is in it, else in the first language it is in."""
     links = [link.replace("/XX/", f"/{(language if language in known else known[0]).upper()}/")
              for link, known in check.expected(of_act)]
-    return {"marks": len(links), "unlabelled": 0, "unlinked": 0, "links": links} | changed
+    return {"marks": len(links), "unlabelled": 0, "unlinked": 0, "links": links, "ahead": 4,
+            "entry": "AI Act · next: 1 Jan 2025", "calendar": "timeline-calendar/32024R1689.ics"} | changed
 
 
 def got(of_act=None, width=1400, **changed):
@@ -77,8 +79,31 @@ class Expected(unittest.TestCase):
 
 
 class Compare(unittest.TestCase):
-    def faults(self, page, run=WIDE, **changed):
-        return check.compare({"acts": [act(**changed)]}, page, run)
+    def faults(self, page, run=WIDE, calendars=(ACT,), **changed):
+        return check.compare({"acts": [act(**changed)], "calendars": list(calendars)}, page, run, TODAY)
+
+    def test_the_dates_ahead_are_those_after_today_the_nearest_first(self):
+        # the proposal, the version and the corrigendum of 1 Jan 2025 and the application date of 2 Feb 2025
+        self.assertEqual(check.ahead(act(), TODAY), ["2025-01-01", "2025-01-01", "2025-01-01", "2025-02-02"])
+        self.assertEqual(check.ahead(act(), "2025-02-02"), [])
+
+    def test_a_date_the_text_no_longer_has_is_not_ahead(self):
+        replaced = act(provisions={"dates": {"2025-02-02": {"text": "…", "replaced": True}}})
+        self.assertNotIn("2025-02-02", check.ahead(replaced, TODAY))
+
+    def test_an_overview_with_a_date_ahead_too_few(self):
+        self.assertEqual(self.faults(got(acts={ACT: shown(act(), ahead=2)})),
+                         ["wide, English: AI Act (32024R1689): the overview lists 2 dates ahead, the data has 4"])
+
+    def test_the_entry_in_the_list_must_name_the_next_date_and_only_where_there_is_one(self):
+        self.assertEqual(self.faults(got(acts={ACT: shown(act(), ahead=4, entry="AI Act")})),
+                         ['wide, English: AI Act (32024R1689): its entry in the list "Act" does not name the next date, 2025-01-01'])
+        late = check.compare({"acts": [act()], "calendars": [ACT]}, got(acts={ACT: shown(act(), ahead=0)}), WIDE, "2026-01-01")
+        self.assertEqual(late, ['wide, English: AI Act (32024R1689): its entry in the list "Act" names a next date, and the data has none'])
+
+    def test_the_calendar_link_must_be_there_where_the_act_has_a_file_and_only_there(self):
+        self.assertIn("the overview links to the calendar file None", self.faults(got(acts={ACT: shown(act(), ahead=4, calendar=None)}))[0])
+        self.assertIn("not to None", self.faults(got(acts={ACT: shown(act(), ahead=4)}), calendars=())[0])
 
     def test_the_page_as_the_data_says_has_no_fault(self):
         self.assertEqual(self.faults(got()), [])

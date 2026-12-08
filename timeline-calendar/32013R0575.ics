@@ -1,0 +1,66 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Capital Requirements Regulation (EU law timeline)
+BEGIN:VEVENT
+UID:32013R0575-2013-06-28-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20130628
+SUMMARY:Capital Requirements Regulation: entry into force
+DESCRIPTION:Entry into force of Capital Requirements Regulation (32013R0575
+ ).\n\nThe date is as Cellar\, the database of the EU Publications Office\,
+  records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.d
+ ev/#act=32013R0575&mark=2013-06-28
+URL:https://eu-law.tesons.dev/#act=32013R0575&mark=2013-06-28
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32013R0575-2014-01-01-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20140101
+SUMMARY:Capital Requirements Regulation: application date
+DESCRIPTION:Application date of Capital Requirements Regulation (32013R0575
+ ).\n\nThe date is as Cellar\, the database of the EU Publications Office\,
+  records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.d
+ ev/#act=32013R0575&mark=2014-01-01
+URL:https://eu-law.tesons.dev/#act=32013R0575&mark=2014-01-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32013R0575-2014-12-31-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20141231
+SUMMARY:Capital Requirements Regulation: application date
+DESCRIPTION:Application date of Capital Requirements Regulation (32013R0575
+ ).\n\nThe date is as Cellar\, the database of the EU Publications Office\,
+  records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.d
+ ev/#act=32013R0575&mark=2014-12-31
+URL:https://eu-law.tesons.dev/#act=32013R0575&mark=2014-12-31
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32013R0575-2015-01-01-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20150101
+SUMMARY:Capital Requirements Regulation: application date
+DESCRIPTION:Application date of Capital Requirements Regulation (32013R0575
+ ).\n\nThe date is as Cellar\, the database of the EU Publications Office\,
+  records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.d
+ ev/#act=32013R0575&mark=2015-01-01
+URL:https://eu-law.tesons.dev/#act=32013R0575&mark=2015-01-01
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:32013R0575-2016-01-01-applies@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20160101
+SUMMARY:Capital Requirements Regulation: application date
+DESCRIPTION:Application date of Capital Requirements Regulation (32013R0575
+ ).\n\nThe date is as Cellar\, the database of the EU Publications Office\,
+  records it.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.d
+ ev/#act=32013R0575&mark=2016-01-01
+URL:https://eu-law.tesons.dev/#act=32013R0575&mark=2016-01-01
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

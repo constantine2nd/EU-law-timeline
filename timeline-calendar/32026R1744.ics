@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EU law timeline//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Digital Omnibus on AI (EU law timeline)
+BEGIN:VEVENT
+UID:32026R1744-2026-07-27-force@eu-law.tesons.dev
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20260727
+SUMMARY:Digital Omnibus on AI: entry into force
+DESCRIPTION:Entry into force of Digital Omnibus on AI (32026R1744).\n\nThe 
+ date is as Cellar\, the database of the EU Publications Office\, records i
+ t.\n\nThe act's text on EUR-Lex decides. https://eu-law.tesons.dev/#act=32
+ 026R1744&mark=2026-07-27
+URL:https://eu-law.tesons.dev/#act=32026R1744&mark=2026-07-27
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

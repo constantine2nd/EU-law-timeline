@@ -199,6 +199,10 @@
   "The project, its code and its history on GitHub": "Projekts, tā kods un vēsture GitHub",
   "From Cellar: the act's field {field}.": "No Cellar: akta lauks {field}.",
   "From Cellar: the date is the document's field {field}, and the relation {relation} links the document to the act.": "No Cellar: datums ir dokumenta lauks {field}, un saikne {relation} saista dokumentu ar aktu.",
-  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "No Cellar: saikne {relation} saista dokumentu ar aktu. Datums ņemts no dokumenta numura."
+  "From Cellar: the relation {relation} links the document to the act. The date is read from the document's number.": "No Cellar: saikne {relation} saista dokumentu ar aktu. Datums ņemts no dokumenta numura.",
+  "What is ahead": "Kas gaidāms",
+  "No date of this act is ahead.": "Šim aktam nav gaidāmu datumu.",
+  "next: {date}": "nākamais: {date}",
+  "Calendar file of this act's dates": "Kalendāra fails ar šā akta datumiem"
  }
 }
