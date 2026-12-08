@@ -29,8 +29,7 @@ env:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    # the links of new documents are asked for 10 seconds apart: a refresh with many of them takes its time
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -64,7 +63,7 @@ jobs:
             echo "Nothing changed besides the date of the check: no pull request." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Links of the new documents
+      - name: The new documents at the Publications Office
         id: links
         if: steps.changes.outputs.found == 'true'
         # A failure does not stop the run: the pull request is still opened and says so. The last step fails the run.
@@ -108,7 +107,7 @@ jobs:
               echo "None."
             fi
             echo
-            echo "## Links to EUR-Lex of the new documents"
+            echo "## The new documents at the Publications Office"
             echo
             if [ -s "$RUNNER_TEMP/links.md" ]; then
               cat "$RUNNER_TEMP/links.md"
@@ -117,7 +116,7 @@ jobs:
             fi
             if [ "$LINKS" != success ]; then
               echo
-              echo "**Do not merge before each link named here opens on EUR-Lex.**"
+              echo "**Do not merge before each document named here is found: open its link on EUR-Lex.**"
             fi
             echo
             echo "## Tests"
@@ -148,5 +147,5 @@ jobs:
       - name: Fail the run when the tests or the links failed
         if: steps.changes.outputs.found == 'true' && (steps.tests.outcome != 'success' || steps.links.outcome != 'success')
         run: |
-          echo "The tests failed on the refreshed data, or a link of a new document was not found: see the pull request." >&2
+          echo "The tests failed on the refreshed data, or a new document was not found: see the pull request." >&2
           exit 1

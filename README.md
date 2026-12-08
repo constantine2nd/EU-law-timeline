@@ -112,7 +112,7 @@ If Cellar really dropped the documents, run `python3 tools/refresh.py --force`.
 | `tools/lang/*.json` | One file a language: the page's texts and the names of the acts in it |
 | `tools/refresh.py` | Both, in that order |
 | `tools/changes.py` | What a refresh changed, in words: for the pull request of the weekly refresh |
-| `tools/check_links.py` | Asks EUR-Lex whether it has the documents the page links to (see "Links to EUR-Lex") |
+| `tools/check_links.py` | Asks the Publications Office whether it has the documents the page links to (see "The documents the page links to") |
 
 ### Every week, on GitHub
 
@@ -134,37 +134,36 @@ To add or remove an act, change the `ACTS` list in `tools/fetch_ai_acts.py`: its
 and its priority. Add the act's name to each file in `tools/lang`; the build says so when one is missing. Cellar refuses a long query, so the script asks about 100 documents at a time; a refresh takes about
 15 seconds.
 
-### Links to EUR-Lex
+### The documents the page links to
 
 ```
-python3 tools/check_links.py --act 32024R1689
+python3 tools/check_links.py
 ```
 
-It asks EUR-Lex for the documents the page links to and lists the ones that were not found (EUR-Lex answers 404 for a
-document it does not have) or could not be checked (no reply, or another answer, twice), then says for each act how
-many links it has and how many of them failed. It makes one request for each document, at the link stored with it,
-10 seconds from one request to the next: that is what EUR-Lex asks of robots in its `robots.txt`. Never run two
-checks at the same time.
+It asks the Publications Office whether it knows the number (the CELEX number) of every document the page links to,
+at `https://publications.europa.eu/resource/celex/<number>`, the address the Office keeps for programs: 303 for a
+number it has, 404 for one it does not. It lists the documents that were not found or could not be checked (no
+reply, or another answer, twice) and says for each act how many it has and how many failed. One request for each
+document, half a second apart: about 5 minutes for the 565 of today.
 
 | Option | Which documents |
 |---|---|
-| none | Every document of every act: 565 today, over an hour and a half |
-| `--act <CELEX>` | Those of one act (the AI Act has 20: about 3 minutes); can be given more than once |
-| `--week <number>` | The week's turn: the acts of priority 1, and one part in four of the other acts. The parts have about as many documents each (about 185 a week with those of priority 1: a little over half an hour), so four weeks in a row ask for every document |
-| `--new <folder>` | Only the documents that `<folder>/ai-acts.json` does not have; can be combined with the others |
+| none | Every document of every act |
+| `--act <CELEX>` | Those of one act; can be given more than once |
+| `--new <folder>` | Only the documents that `<folder>/ai-acts.json` does not have; can be combined with `--act` |
 
 A document on the timeline of two acts is asked for once, and a fault names both acts.
 
-On GitHub the weekly refresh checks the links of the new documents and puts the result in its pull request; a link
-that was not found fails the run. The workflow `.github/workflows/links.yml` runs the week's turn every Thursday, so
-the acts of priority 1 are checked every week and the others every fourth week. From the button "Run workflow" with
-"all" it asks for every document. It fails when a link is not found or could not be checked, and changes nothing in
-the repository.
+On GitHub the weekly refresh checks the new documents and puts the result in its pull request; a document that was
+not found fails the run. The workflow `.github/workflows/links.yml` checks every document on Thursdays, and from the
+button "Run workflow". It fails when a document is not found or could not be checked, and changes nothing in the
+repository.
 
-What the check does not show: that a link opens the document in the language of the page. For a document in a
-language it does not have, EUR-Lex answers with the document in another language, not with an error; the page takes
-the languages of a document from Cellar and links to one of them. And it does not compare what EUR-Lex shows with
-Cellar's data: it shows only that the document is there.
+**EUR-Lex itself is not checked.** EUR-Lex answers a program with a challenge that only a browser passes (status
+202 with `x-amzn-waf-action: challenge`): a run that asked it for all 565 links, 10 seconds apart as its `robots.txt`
+asks, got that answer for 430 of them and a page for 135, none of them missing. So the check shows that the number
+behind each link exists at the source EUR-Lex shows its documents from, not that the page on EUR-Lex opens, nor in
+which language. That is for a person to see.
 
 ## Publishing
 
@@ -197,7 +196,7 @@ take under a second. On GitHub they run on every push to `main` and on every pul
 | `tests/test_build.py` | The faults the build finds in a language file and in the notes, and the page and titles it writes |
 | `tests/test_refresh.py` | That a failed fetch builds nothing |
 | `tests/test_changes.py` | What `tools/changes.py` says about a refresh, and that it says nothing when only the date of the check changed |
-| `tests/test_check_links.py` | Which links are asked for (all, an act's, a week's turn, the new ones) and how far apart, and what counts as not found or not checked; EUR-Lex is never asked |
+| `tests/test_check_links.py` | Which documents are asked for (all, an act's, the new ones) and how far apart, and what counts as not found or not checked; the Publications Office is never asked |
 | `tests/test_repository.py` | The repository as committed: the build finds no fault, `timeline.html` and `timeline-titles/` are what the build writes, the data holds the acts of the `ACTS` list |
 
 `test_repository.py` fails when the template, a language file, the notes or the data was changed without a build:
