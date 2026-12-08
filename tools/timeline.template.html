@@ -764,9 +764,10 @@
             });
             g.appendChild(svg("rect", { x: m.px - hx, y: py - hy, width: 2 * hx, height: 2 * hy, "class": "hit" }));
             g.appendChild(shape(kind, m.px, py));
+            // halo: the lines of other dates and of today run behind a label, and must not strike it through
             if (row.key === "applies") g.appendChild(m.flip ?
-              svg("text", { x: m.px - 5, y: py + 3, "class": "flag", "text-anchor": "end" }, nice(i.date)) :
-              svg("text", { x: m.px + 12, y: py + 3, "class": "flag" }, nice(i.date)));
+              svg("text", { x: m.px - 5, y: py + 3, "class": "flag halo", "text-anchor": "end" }, nice(i.date)) :
+              svg("text", { x: m.px + 12, y: py + 3, "class": "flag halo" }, nice(i.date)));
             where[i.id] = { x: m.px, y: py };
           }
           g.addEventListener("click", function () { select(i); });
