@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-04",
+ "checked_on": "2026-12-16",
  "source": "https://publications.europa.eu/webapi/rdf/sparql",
  "acts": [
   {
@@ -302,6 +302,17 @@
      ],
      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744",
      "kind": "amendment"
+    },
+    {
+     "celex": "52026PC1184",
+     "date": "2026-12-10",
+     "title": "Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL establishing rules for product compliance, accreditation, and market surveillance, amending Regulations (EU) No 305/2011, (EU) 2016/425, (EU) 2016/426, (EU) 2019/1009, (EU) 2023/988, (EU) 2023/1230, (EU) 2023/1542, (EU) 2024/1689, (EU) 2024/1781, (EU) 2024/3015, (EU) 2024/3110, (EU) 2025/2509, (EU) 2026/405 and (EU) 2026/2108, and repealing Decision No 768/2008/EC, and Regulations (EC) No 765/2008 and (EU) 2019/1020",
+     "title_language": "en",
+     "languages": [
+      "en"
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1184",
+     "kind": "proposal_amend"
     }
    ],
    "amends": [
@@ -2175,6 +2186,17 @@
       "sl"
      ],
      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022R2065R%2811%29",
+     "kind": "corrigendum"
+    },
+    {
+     "celex": "32022R2065R(12)",
+     "date": "2026-12-15",
+     "title": "Sprostowanie do rozporządzenia Parlamentu Europejskiego i Rady (UE) 2022/2065 z dnia 19 października 2022 r. w sprawie jednolitego rynku usług cyfrowych oraz zmiany dyrektywy 2000/31/WE (akt o usługach cyfrowych) (Dz.U. L 277 z 27.10.2022)",
+     "title_language": "pl",
+     "languages": [
+      "pl"
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32022R2065R%2812%29",
      "kind": "corrigendum"
     }
    ],
@@ -12054,7 +12076,8 @@
      "languages": [
       "et",
       "fi",
-      "fr"
+      "fr",
+      "hr"
      ],
      "url": "https://eur-lex.europa.eu/legal-content/ET/TXT/?uri=CELEX:02019L0882-20190607"
     }
@@ -12862,6 +12885,17 @@
      ],
      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0780",
      "kind": "proposal_amend"
+    },
+    {
+     "celex": "52026PC1184",
+     "date": "2026-12-10",
+     "title": "Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL establishing rules for product compliance, accreditation, and market surveillance, amending Regulations (EU) No 305/2011, (EU) 2016/425, (EU) 2016/426, (EU) 2019/1009, (EU) 2023/988, (EU) 2023/1230, (EU) 2023/1542, (EU) 2024/1689, (EU) 2024/1781, (EU) 2024/3015, (EU) 2024/3110, (EU) 2025/2509, (EU) 2026/405 and (EU) 2026/2108, and repealing Decision No 768/2008/EC, and Regulations (EC) No 765/2008 and (EU) 2019/1020",
+     "title_language": "en",
+     "languages": [
+      "en"
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1184",
+     "kind": "proposal_amend"
     }
    ],
    "amends": [
@@ -13470,6 +13504,28 @@
       "fr"
      ],
      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32023R1230R%2806%29",
+     "kind": "corrigendum"
+    },
+    {
+     "celex": "52026PC1184",
+     "date": "2026-12-10",
+     "title": "Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL establishing rules for product compliance, accreditation, and market surveillance, amending Regulations (EU) No 305/2011, (EU) 2016/425, (EU) 2016/426, (EU) 2019/1009, (EU) 2023/988, (EU) 2023/1230, (EU) 2023/1542, (EU) 2024/1689, (EU) 2024/1781, (EU) 2024/3015, (EU) 2024/3110, (EU) 2025/2509, (EU) 2026/405 and (EU) 2026/2108, and repealing Decision No 768/2008/EC, and Regulations (EC) No 765/2008 and (EU) 2019/1020",
+     "title_language": "en",
+     "languages": [
+      "en"
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC1184",
+     "kind": "proposal_amend"
+    },
+    {
+     "celex": "32023R1230R(07)",
+     "date": "2026-12-15",
+     "title": "Rättelse till Europaparlamentets och rådets förordning (EU) 2023/1230 av den 14 juni 2023 om maskiner och om upphävande av Europaparlamentets och rådets direktiv 2006/42/EG och rådets direktiv 73/361/EEG (EUT L 165, 29.6.2023)",
+     "title_language": "sv",
+     "languages": [
+      "sv"
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32023R1230R%2807%29",
      "kind": "corrigendum"
     }
    ],
@@ -16431,6 +16487,17 @@
       "bg"
      ],
      "url": "https://eur-lex.europa.eu/legal-content/BG/TXT/?uri=CELEX:32000L0043R%2806%29",
+     "kind": "corrigendum"
+    },
+    {
+     "celex": "32000L0043R(07)",
+     "date": "2026-12-11",
+     "title": "Labojums Padomes Direktīvā 2000/43/EK (2000. gada 29. jūnijs), ar ko ievieš vienādas attieksmes principu pret personām neatkarīgi no rasu vai etniskās piederības (OV L 180, 19.7.2000.) (Īpašais izdevums latviešu valodā, 20. nodaļa, 1. sējums, 23. lpp.)",
+     "title_language": "lv",
+     "languages": [
+      "lv"
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/LV/TXT/?uri=CELEX:32000L0043R%2807%29",
      "kind": "corrigendum"
     }
    ],

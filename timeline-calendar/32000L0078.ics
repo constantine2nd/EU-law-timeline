@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Employment Equality Directive (EU law timeline)
 BEGIN:VEVENT
 UID:32000L0078-2000-12-02-force@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20001202
 SUMMARY:Employment Equality Directive: entry into force
 DESCRIPTION:Entry into force of Employment Equality Directive (32000L0078).
@@ -17,7 +17,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:32000L0078-2003-12-02-transposition@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20031202
 SUMMARY:Employment Equality Directive: transposition deadline
 DESCRIPTION:Transposition deadline of Employment Equality Directive (32000L

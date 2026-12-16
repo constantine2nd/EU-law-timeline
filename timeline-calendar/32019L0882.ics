@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:European Accessibility Act (EU law timeline)
 BEGIN:VEVENT
 UID:32019L0882-2019-06-27-force@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20190627
 SUMMARY:European Accessibility Act: entry into force
 DESCRIPTION:Entry into force of European Accessibility Act (32019L0882).\n\
@@ -17,7 +17,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:32019L0882-2022-06-28-transposition@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20220628
 SUMMARY:European Accessibility Act: transposition deadline
 DESCRIPTION:Transposition deadline of European Accessibility Act (32019L088
