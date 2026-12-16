@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Consumer Rights Directive (EU law timeline)
 BEGIN:VEVENT
 UID:32011L0083-2011-12-12-force@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20111212
 SUMMARY:Consumer Rights Directive: entry into force
 DESCRIPTION:Entry into force of Consumer Rights Directive (32011L0083).\n\n
@@ -17,7 +17,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:32011L0083-2013-12-13-transposition@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20131213
 SUMMARY:Consumer Rights Directive: transposition deadline
 DESCRIPTION:Transposition deadline of Consumer Rights Directive (32011L0083

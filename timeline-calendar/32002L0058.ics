@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:ePrivacy Directive (EU law timeline)
 BEGIN:VEVENT
 UID:32002L0058-2002-07-31-force@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20020731
 SUMMARY:ePrivacy Directive: entry into force
 DESCRIPTION:Entry into force of ePrivacy Directive (32002L0058).\n\nThe dat

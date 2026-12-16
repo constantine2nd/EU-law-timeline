@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Whistleblower Protection Directive (EU law timeline)
 BEGIN:VEVENT
 UID:32019L1937-2019-12-16-force@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20191216
 SUMMARY:Whistleblower Protection Directive: entry into force
 DESCRIPTION:Entry into force of Whistleblower Protection Directive (32019L1
@@ -17,7 +17,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:32019L1937-2021-12-17-transposition@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20211217
 SUMMARY:Whistleblower Protection Directive: transposition deadline
 DESCRIPTION:Transposition deadline of Whistleblower Protection Directive (3

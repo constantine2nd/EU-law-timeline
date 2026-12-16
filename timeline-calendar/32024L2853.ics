@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Product Liability Directive (EU law timeline)
 BEGIN:VEVENT
 UID:32024L2853-2024-12-08-force@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20241208
 SUMMARY:Product Liability Directive: entry into force
 DESCRIPTION:Entry into force of Product Liability Directive (32024L2853).\n
@@ -17,7 +17,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:32024L2853-2026-12-09-transposition@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20261209
 SUMMARY:Product Liability Directive: transposition deadline
 DESCRIPTION:Transposition deadline of Product Liability Directive (32024L28

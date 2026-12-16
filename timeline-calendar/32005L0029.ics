@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Unfair Commercial Practices Directive (EU law timeline)
 BEGIN:VEVENT
 UID:32005L0029-2005-06-12-force@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20050612
 SUMMARY:Unfair Commercial Practices Directive: entry into force
 DESCRIPTION:Entry into force of Unfair Commercial Practices Directive (3200
@@ -17,7 +17,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:32005L0029-2007-06-12-transposition@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20070612
 SUMMARY:Unfair Commercial Practices Directive: transposition deadline
 DESCRIPTION:Transposition deadline of Unfair Commercial Practices Directive
@@ -29,7 +29,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:32005L0029-2007-12-12-applies@eu-law.tesons.dev
-DTSTAMP:20261204T000000Z
+DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20071212
 SUMMARY:Unfair Commercial Practices Directive: application date
 DESCRIPTION:Application date of Unfair Commercial Practices Directive (3200
